@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tablero OTT San José Chiapa · Grupo Alaris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;padding:0}
+:root{
+  --bg:#F3F1EC; --panel:#FFFFFF; --panel2:#ECE9E2; --line:#D9D4C9; --fg:#201E1F; --muted:#6B655C;
+  --gold:#A9843C; --gold-soft:#E9DDC3;
+  --ok:#1E9E5A; --late:#D93A3F; --done:#2F6FDB; --idle:#9A948A; --warn:#C27A12;
+  --ok-bg:#E2F3E9; --late-bg:#FBE3E3; --done-bg:#E2EBFB; --idle-bg:#ECEAE5; --warn-bg:#F8EAD3;
+  --ground:#DCD6CA; --green3d:#9CC59A; --ghost:#C9C3B8;
+  --f-disp:"Archivo","Arial Narrow",Arial,sans-serif; --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#161415; --panel:#201E1F; --panel2:#2A2728; --line:#3A3637; --fg:#F1ECE3; --muted:#A79F93;
+  --gold:#D1AE6C; --gold-soft:#3A3226;
+  --ok:#3CC47A; --late:#F2555A; --done:#5B93F0; --idle:#7D776E; --warn:#E3A33F;
+  --ok-bg:#16301F; --late-bg:#3A1A1B; --done-bg:#172540; --idle-bg:#2A2728; --warn-bg:#3A2C15;
+  --ground:#2E2B2A; --green3d:#3E6B47; --ghost:#55504B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#161415; --panel:#201E1F; --panel2:#2A2728; --line:#3A3637; --fg:#F1ECE3; --muted:#A79F93;
+  --gold:#D1AE6C; --gold-soft:#3A3226;
+  --ok:#3CC47A; --late:#F2555A; --done:#5B93F0; --idle:#7D776E; --warn:#E3A33F;
+  --ok-bg:#16301F; --late-bg:#3A1A1B; --done-bg:#172540; --idle-bg:#2A2728; --warn-bg:#3A2C15;
+  --ground:#2E2B2A; --green3d:#3E6B47; --ghost:#55504B; color-scheme:dark}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px;max-width:1440px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:12px 0;display:flex;flex-direction:column;gap:10px}
+.brandrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;justify-content:space-between}
+.brand .eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.brand h1{font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-.01em}
+.brand .sub{font-size:12px;color:var(--muted)}
+.corte{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.corte label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.corte input[type=range]{width:min(320px,52vw);accent-color:var(--gold)}
+.corte .fecha{font-family:var(--f-mono);font-weight:500;min-width:96px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:5px 10px;cursor:pointer;font-size:12px}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.linkbtn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12px}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{padding:10px 14px;text-decoration:none;color:var(--muted);font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--gold)}
+main{display:block;padding-top:18px}
+section.view{display:flex;flex-direction:column;gap:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px 2px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.s-ok{color:var(--ok);background:var(--ok-bg)} .s-late{color:var(--late);background:var(--late-bg)} .s-done{color:var(--done);background:var(--done-bg)} .s-idle{color:var(--idle);background:var(--idle-bg)} .s-warn{color:var(--warn);background:var(--warn-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{font-family:var(--f-disp);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .foot{font-size:12px;color:var(--muted)}
+.kpi.late .val{color:var(--late)} .kpi.ok .val{color:var(--ok)} .kpi.done .val{color:var(--done)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.panel h2{font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.panel h2 small{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.scene{position:relative;width:100%;aspect-ratio:16/8;border-radius:10px;overflow:hidden;background:var(--panel2);margin-top:10px;touch-action:none}
+@media (max-width:600px){.scene{aspect-ratio:4/3}}
+.scene canvas{display:block;width:100%;height:100%}
+.scene .hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--muted);pointer-events:none}
+.scene .nogl{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);padding:20px;text-align:center}
+.edpanel{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.edpanel .row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.bar{position:relative;height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;min-width:80px}
+.bar .p{position:absolute;inset:0 auto 0 0;background:var(--ghost)}
+.bar .r{position:absolute;inset:0 auto 0 0;height:4px;top:2px;border-radius:2px}
+.list{display:flex;flex-direction:column}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.li:last-child{border-bottom:0}
+.li .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li .d{font-size:12px;color:var(--muted)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{position:sticky;top:0;background:var(--panel2);text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 10px;white-space:nowrap}
+td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;background:var(--panel2)}
+.qty{width:88px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-align:right;font-family:var(--f-mono)}
+.qty.saved{border-color:var(--ok)} .qty.err{border-color:var(--late)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters select,.filters input[type=search]{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);max-width:100%}
+.counts{display:flex;flex-wrap:wrap;gap:8px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.hcard{border:1px solid var(--line);border-left:5px solid var(--idle);border-radius:10px;padding:10px 12px;background:var(--panel);display:flex;flex-direction:column;gap:6px;min-width:0}
+.hcard.ok{border-left-color:var(--ok)} .hcard.late{border-left-color:var(--late)} .hcard.done{border-left-color:var(--done)}
+.hcard .h{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.hcard .h b{font-family:var(--f-disp);font-size:15px}
+.hcard .meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.crit{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;color:var(--late);border:1px solid var(--late);border-radius:4px;padding:0 4px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.rcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);display:flex;flex-direction:column;gap:8px;min-width:0}
+.rcard .who{display:flex;align-items:center;gap:10px;min-width:0}
+.rcard img{width:32px;height:32px;border-radius:50%}
+.picker{position:relative}
+.picker input{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:170px;max-width:100%}
+.picker .menu{position:absolute;z-index:20;left:0;top:100%;margin-top:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:260px;overflow:auto}
+.picker .menu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;padding:7px 10px;cursor:pointer}
+.picker .menu button:hover{background:var(--panel2)}
+.picker .menu img{width:22px;height:22px;border-radius:50%}
+.person{display:inline-flex;align-items:center;gap:6px}
+.person img{width:20px;height:20px;border-radius:50%}
+.tin{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:100%;min-width:120px}
+.btn{border:1px solid var(--fg);background:var(--fg);color:var(--bg);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.notice{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:13px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.formgrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.formgrid input{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.ocard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.ocard .h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ocard .h b{font-family:var(--f-mono)}
+.ocard select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.chart{position:relative;width:100%;margin-top:8px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);min-width:190px;z-index:3}
+.tip .r{display:flex;justify-content:space-between;gap:12px}
+.toast{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;z-index:30;max-width:min(420px,calc(100vw - 32px))}
+.gate{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
+.gate .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px 28px;max-width:440px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.gate .eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.gate h2{font-family:var(--f-disp);font-size:24px;font-weight:800}
+.gate .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);border-radius:10px;padding:12px 18px;font-size:16px;font-weight:600;cursor:pointer}
+.gate .gbtn svg{width:20px;height:20px;background:#fff;border-radius:50%;padding:2px}
+.gate small{color:var(--muted);font-size:12px}
+</style></head><body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="brand">
+        <div class="eyebrow">Grupo Alaris · Construcción virtual · ALR-2026-010</div>
+        <h1>Oficina de Transferencia de Tecnología · Control de obra</h1>
+        <div class="sub">Ciudad Modelo, San José Chiapa · Licitación SPFA-OP-LPE-2026-115 · Precio alzado, 13 actividades · Programa de la propuesta: 11-nov-26 → 08-feb-27 (90 días)</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+      <div id="authBox" class="corte" style="padding:6px 10px"><span class="muted" id="authTxt">Conectando…</span><button class="linkbtn" id="authBtn" type="button" hidden>Entrar con Google</button></div>
+      <div class="corte" role="group" aria-label="Fecha de corte">
+        <label for="slider">Corte</label>
+        <input type="range" id="slider" step="1">
+        <span class="fecha" id="fechaTxt">—</span>
+        <button class="linkbtn" id="hoyBtn" type="button">Hoy</button>
+        <div class="seg" role="group" aria-label="Qué mostrar">
+          <button type="button" id="mReal" aria-pressed="true">Real</button>
+          <button type="button" id="mProg" aria-pressed="false">Programado</button>
+        </div>
+      </div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Secciones">
+      <a href="#resumen">Resumen</a><a href="#actividades">Actividades</a><a href="#captura">Captura de avance</a><a href="#responsables">Responsables</a><a href="#estimaciones">Estimaciones</a><a href="#validacion">Validación</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-resumen">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="panel">
+        <h2>Edificio en 3D <small>Volumetría esquemática sobre el polígono del KML · se sustituye por el modelo del proyecto ejecutivo</small></h2>
+        <div class="legend" style="margin-top:8px">
+          <span class="chip s-ok">A tiempo</span><span class="chip s-late">Atrasado</span><span class="chip s-done">Terminado</span><span class="chip s-idle">Por iniciar</span>
+          <span class="muted" style="font-size:12px;align-self:center">Niveles sólidos = avance de Estructura (Act. 3)</span>
+        </div>
+        <div class="scene" id="scene"><span class="hint">Arrastra para girar · rueda o pellizco para acercar · clic en el edificio para su detalle</span><button class="linkbtn" id="homeBtn" type="button" style="position:absolute;right:10px;top:10px;background:var(--panel)">Vista general</button></div>
+        <div class="edpanel" id="edpanel"></div>
+      </div>
+      <div class="panel">
+        <h2>Requieren atención <small id="attnCount"></small></h2>
+        <div class="list" id="attn" style="margin-top:6px"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Curva S <small>Programado según cédula de avances y pagos (DP-14) vs. ejecutado, estimado y cobrado</small></h2>
+      <div class="legend" id="curvaLegend" style="margin-top:6px"></div>
+      <div class="chart" id="curva"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-actividades" hidden>
+    <div class="panel">
+      <h2>Actividades del catálogo <small>Precio alzado · cada actividad se paga como ACTIVIDAD según la cédula de avance</small></h2>
+      <div class="counts" id="aCounts" style="margin:8px 0"></div>
+      <div class="hgrid" id="aCards"></div>
+    </div>
+    <div class="panel">
+      <h2>Cédula de avances y pagos programados <small>DP-14 · importes sin IVA</small></h2>
+      <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Actividad</th><th class="num">Nov-26</th><th class="num">Dic-26</th><th class="num">Ene-27</th><th class="num">Feb-27</th><th class="num">Total</th><th class="num">Peso</th></tr></thead><tbody id="cedBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-captura" hidden>
+    <div class="panel">
+      <h2>Captura de avance <small id="tCountTxt"></small></h2>
+      <div class="filters" style="margin-top:10px">
+        <select id="fGrupo" aria-label="Grupo"><option value="">Todos los grupos</option></select>
+        <select id="fEstatus" aria-label="Estatus"><option value="">Todos los estatus</option><option value="late">Atrasado</option><option value="ok">A tiempo</option><option value="done">Terminado</option><option value="idle">Por iniciar</option></select>
+      </div>
+      <div class="notice" id="capNotice" style="margin-top:10px"></div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Estatus</th><th>Actividad</th><th>Responsable</th><th>Programa</th><th class="num">Importe</th><th class="num">Avance ejecutado (%)</th><th>Real vs prog.</th><th class="num">Monto ejecutado</th><th class="num">Por ejercer</th></tr></thead>
+        <tbody id="tBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="view" id="v-responsables" hidden>
+    <div class="panel">
+      <h2>Líderes <small>Avance de lo que tiene asignado cada líder al corte</small></h2>
+      <div class="rgrid" id="rCards" style="margin-top:10px"></div>
+    </div>
+    <div class="panel">
+      <h2>Asignación por actividad <small id="asigHint"></small></h2>
+      <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Actividad</th><th>Grupo</th><th>Equipo</th><th>Líder</th></tr></thead><tbody id="aBody"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h2>Personas registradas <small>Cualquiera que entre con su cuenta de Google queda registrado aquí; solo captura avance en las actividades donde es líder</small></h2>
+      <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Registro</th><th>Actividades como líder</th></tr></thead><tbody id="pBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-estimaciones" hidden>
+    <div class="kpis" id="eKpis"></div>
+    <div class="panel" id="eFormPanel">
+      <h2>Registrar estimación <small>Periodos no mayores a un mes (bases) · amortización de anticipo al 30 %</small></h2>
+      <form id="eForm" class="formgrid" style="margin-top:10px">
+        <label>No.<input id="eNo" type="text" required placeholder="E-01"></label>
+        <label>Periodo del<input id="eIni" type="date" required></label>
+        <label>al<input id="eFin" type="date" required></label>
+        <label>Monto estimado sin IVA ($)<input id="eMonto" type="number" min="0" step="0.01" required></label>
+        <label>Monto cobrado ($)<input id="eCobrado" type="number" min="0" step="0.01"></label>
+        <label>Fecha de cobro<input id="eFCobro" type="date"></label>
+        <label style="grid-column:1/-1">Nota<input id="eNota" type="text" placeholder="Opcional"></label>
+        <div style="display:flex;gap:8px"><button class="btn" type="submit" id="eSave">Guardar</button><button class="btn ghost" type="button" id="eCancel" hidden>Cancelar edición</button></div>
+      </form>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>No.</th><th>Periodo</th><th class="num">Estimado</th><th class="num">Amort. anticipo 30 %</th><th class="num">Neto</th><th class="num">Cobrado</th><th>Fecha de cobro</th><th>Nota</th><th></th></tr></thead><tbody id="eBody"></tbody></table></div>
+  </section>
+
+  <section class="view" id="v-validacion" hidden>
+    <div class="panel">
+      <h2>Observaciones de validación <small>Constructibilidad dentro del Sistema ALARIS · no es dictamen de DRO</small></h2>
+      <div class="counts" id="oCounts" style="margin:8px 0"></div>
+      <div style="display:flex;flex-direction:column;gap:10px" id="oList"></div>
+    </div>
+  </section>
+</main>
+<div class="gate" id="gate" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="gateT">
+    <div class="eyebrow">Grupo Alaris · Construcción virtual</div>
+    <h2 id="gateT">Oficina de Transferencia de Tecnología</h2>
+    <div class="muted">Control de obra · San José Chiapa</div>
+    <div>Entra con tu cuenta de Google. La primera vez quedas registrado y el administrador te asigna tus actividades para que captures equipo y avance.</div>
+    <button class="gbtn" id="gateBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17z"/><path fill="#FBBC05" d="M10.6 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.2-8.5 2.2-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Entrar con Google</button>
+    <small>Solo se guarda tu nombre y correo para identificar quién captura.</small>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="application/json" id="data">{"d0":"2026-11-01","acts":[["ACT-01",1,"PROYECTO EJECUTIVO","PE",10,29,533631.66,[533631.66,0,0,0],"—",1],["ACT-02",2,"PRELIMINARES","OC",30,39,185721.39,[0,185721.39,0,0],"1",1],["ACT-03",3,"ESTRUCTURA","OC",40,79,9665897.53,[0,5074596.2,4591301.33,0],"2",1],["ACT-04",4,"ALBAÑILERÍA","OC",40,79,1579951.22,[0,829474.39,750476.83,0],"2, 3 (SS+5d)",0],["ACT-05",5,"ACABADOS","AC",80,99,3350667.82,[0,0,2010400.69,1340267.13],"3, 4",1],["ACT-06",6,"HERRERÍA, CANCELERÍA Y CARPINTERÍA","AC",80,99,3800623.76,[0,0,2280374.26,1520249.5],"3, 4",0],["ACT-07",7,"INSTALACIÓN HIDROSANITARIA","IN",40,99,927369.92,[0,324579.47,479141.13,123649.32],"2, 3 (SS)",0],["ACT-08",8,"INSTALACIÓN PLUVIAL","IN",40,99,143506.1,[0,50227.14,74144.82,19134.14],"2, 3 (SS)",0],["ACT-09",9,"INSTALACIONES ELÉCTRICAS, ALUMBRADO E ILUMINACIÓN","IN",40,99,4645385.67,[0,1625884.98,2400115.94,619384.75],"2, 3 (SS)",0],["ACT-10",10,"INSTALACIONES ESPECIALES","IN",40,99,2762513.28,[0,966879.65,1427298.54,368335.09],"2, 3 (SS)",0],["ACT-11",11,"SEÑALÉTICA INTERIOR","AC",92,99,53453.07,[0,0,0,53453.07],"5",0],["ACT-12",12,"OBRAS INDUCIDAS","OC",30,91,96573.93,[0,48286.97,48286.96,0],"1",0],["ACT-13",13,"LIMPIEZA","OC",30,99,31221.45,[0,13826.64,13826.64,3568.17],"2 (SS)",0]],"obs":[["OTT-001","alta","Plazo","Los Términos de Referencia fijan un plazo total de 150 días naturales con proyecto ejecutivo en máximo 30 días; la propuesta (DP-05, DP-13) programa 90 días (11-nov-26 al 08-feb-27) con proyecto ejecutivo en 20 días.","Confirmar plazo y fechas en el contrato firmado. El tablero usa el programa de la propuesta hasta tenerlo."],["OTT-002","alta","Control por cantidad","Contrato a precio alzado con 13 actividades en unidad ACTIVIDAD (cantidad 1). Sin desglose no se puede controlar por cantidad ejecutada ni ligar el modelo.","Pedir los generadores de obra del proyecto ejecutivo (los exigen los TdR) y la cédula de avance por subactividad; cargarlos como conceptos medibles con ALR_Clave."],["OTT-003","media","Programa","Estructura (40 días) y albañilería corren en paralelo del 11-dic-26 al 19-ene-27, sobre el periodo vacacional. Acabados y herrería concentran .15 M (25.7 % del contrato) en 20 días.","Revisar ruta crítica y carga de personal del periodo dic–ene; pedir programa de suministros de cancelería y acabados."],["OTT-004","media","Insumos","Planos DWG recibidos: arquitectónico, instalación hidráulica, voz y datos, sembrado DI, señalización y accesibilidad. Faltan estructural, eléctrico y alumbrado, pluvial, topografía y mecánica de suelos.","Son entregables de la Actividad 1 (proyecto ejecutivo). Validar constructibilidad al recibirlos."],["OTT-005","media","Anticipo y pagos","Bases: anticipo de 30 % por ejercicio fiscal (2026 y 2027) sobre la proposición; se amortiza proporcionalmente en cada estimación. Estimaciones con periodos no mayores a un mes.","Definir montos de anticipo por ejercicio y fechas de corte en el contrato; registrar estimaciones en el tablero."]],"site":{"lot":[[-28.57,-96.96],[-19.24,-113.78],[-8.03,-132.83],[-7.4,-133.57],[-6.61,-134.15],[-5.71,-134.51],[-4.75,-134.65],[-3.78,-134.56],[-2.86,-134.24],[-2.05,-133.7],[-1.39,-132.99],[-0.92,-132.14],[-0.81,-131.5],[7.75,-91.71],[16.32,-64.21],[24.01,-42.42],[34.8,-16.53],[44.27,3.12],[62.03,34.84],[62.4,35.73],[62.54,36.69],[62.45,37.64],[62.13,38.55],[61.6,39.35],[55.08,46.83],[34.27,73.9],[29.85,79.86],[18.42,96.14],[7.81,82.42],[-1.85,67.52],[-11.33,52.31],[-19.84,36.55],[-27.8,20.51],[-35.18,4.2],[-42.0,-12.36],[-48.23,-29.15],[-53.87,-46.15],[-47.6,-59.55],[-36.0,-82.81],[-28.57,-96.96]],"ang":1.3589},"total":27776516.8}</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+"use strict";
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const D0 = new Date(2026,10,1);            // día 0 = 1-nov-2026
+const DAY = 86400000, TOL = 0.05;
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+const dayIdx = d => Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate()) - D0)/DAY);
+const dateOf = i => new Date(D0.getTime()+i*DAY);
+const fmtD = i => { const d=dateOf(i); return d.getDate()+'-'+MESES[d.getMonth()]+'-'+String(d.getFullYear()).slice(2); };
+const fromIso = s => { if(!s) return null; const [y,m,dd]=s.split('-').map(Number); return dayIdx(new Date(y,m-1,dd)); };
+const money = v => '$'+(v/1e6).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})+' M';
+const moneyFull = v => '$'+v.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct = v => (v*100).toLocaleString('es-MX',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const ST = {ok:['A tiempo','s-ok'],late:['Atrasado','s-late'],done:['Terminado','s-done'],idle:['Por iniciar','s-idle']};
+const chip = s => el('span','chip '+ST[s][1],ST[s][0]);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const GRUPOS = {PE:'Proyecto ejecutivo',OC:'Obra civil',IN:'Instalaciones',AC:'Acabados y herrería'};
+const ANT = 0.30;
+
+/* ---------- actividades ---------- */
+// meses de la cédula: nov, dic, ene, feb (índices de día)
+const MB = [[0,29],[30,60],[61,91],[92,119]];
+const ACTS = DATA.acts.map(a=>{
+  const t={id:a[0], n:a[1], nombre:a[2], g:a[3], ini:a[4], fin:a[5], imp:a[6], mes:a[7], pred:a[8], crit:!!a[9], cant:1, unidad:'ACTIVIDAD'};
+  // perfil diario programado según DP-14: importe del mes repartido en los días de la actividad dentro del mes
+  const daily=new Map();
+  t.mes.forEach((m,i)=>{ if(!m) return; let a0=Math.max(MB[i][0],t.ini), a1=Math.min(MB[i][1],t.fin); if(a1<a0){a0=MB[i][0];a1=MB[i][1];} const n=a1-a0+1; for(let d=a0;d<=a1;d++) daily.set(d,(daily.get(d)||0)+m/n); });
+  const days=[...daily.keys()].sort((x,y)=>x-y); let c=0; t.cum=new Map(); days.forEach(d=>{c+=daily.get(d); t.cum.set(d,c);}); t.d0=days[0]; t.d1=days[days.length-1];
+  return t;
+});
+const TOTAL = ACTS.reduce((s,t)=>s+t.imp,0);
+const MIN_DAY = Math.min(...ACTS.map(t=>t.ini)), MAX_DAY = Math.max(...ACTS.map(t=>t.fin));
+const W0 = MIN_DAY - ((dateOf(MIN_DAY).getDay()+6)%7);
+const NW = Math.ceil((MAX_DAY - W0 + 1)/7) + 1;
+
+/* ---------- estado ---------- */
+const S = { today: dayIdx(new Date()), t: 0, mode:'real', avance:new Map(), hist:new Map(), resp:{}, estim:[], obs:{}, me:null, canEdit:false, canWrite:null, db:null, user:null, sel:false, profiles:{} };
+S.t = Math.min(Math.max(S.today, W0), MAX_DAY+14);
+
+function progAt(t,d){ if(d<t.d0) return 0; if(d>=t.d1) return 1; let v=0; for(let x=d;x>=t.d0;x--){ if(t.cum.has(x)){ v=t.cum.get(x); break; } } return v/t.imp; }
+function qtyAt(t,d){
+  if (d >= S.today) { const a=S.avance.get(t.id); return a ? +a.q||0 : 0; }
+  let best=null, bw=-1;
+  for (const [w,map] of S.hist) if (w<=d && w>bw && map[t.id]!=null){ bw=w; best=map[t.id]; }
+  return best==null?0:+best;
+}
+function realAt(t,d){ return Math.min(1, qtyAt(t,d)/t.cant); }
+function statusOf(list,d){
+  let imp=0,p=0,r=0,overdue=false;
+  for(const t of list){ const pr=progAt(t,d), re=realAt(t,d); imp+=t.imp; p+=pr*t.imp; r+=re*t.imp; if(d>t.fin && re<0.999) overdue=true; }
+  const pp=imp?p/imp:0, rr=imp?r/imp:0; let s;
+  if(rr>=0.999) s='done'; else if(pp===0&&rr===0) s='idle'; else if(overdue||pp-rr>TOL) s='late'; else s='ok';
+  return {s,prog:pp,real:rr,imp,ejec:r,progImp:p};
+}
+function progStatus(list,d){ const st=statusOf(list,d); return {...st, s: st.prog>=0.999?'done':(st.prog>0?'ok':'idle'), real:st.prog}; }
+const stOf = (list,d) => S.mode==='real' ? statusOf(list,d) : progStatus(list,d);
+
+/* ---------- utilidades UI ---------- */
+let toastT;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3400); }
+function respOf(id){ return S.resp[id]||{}; }
+async function resolveProfiles(ids){ if(!S.user) return; ids=[...new Set(ids.filter(Boolean))]; if(!ids.length) return; try{ Object.assign(S.profiles, await S.user.profiles(ids)); }catch(e){} }
+function personNode(id){ const w=el('span','person'); if(!id){ w.append(el('span','muted','Sin asignar')); return w; } const p=S.profiles[id]; if(p){ const img=el('img'); img.src=p.avatarUrl; img.alt=''; w.append(img); } w.append(el('span',null,(p&&p.name)||'Líder asignado')); return w; }
+function barNode(prog,real,s){ const b=el('div','bar'); const p=el('div','p'); p.style.width=(prog*100)+'%'; const r=el('div','r'); r.style.width=(real*100)+'%'; r.style.background='var(--'+s+')'; b.append(p,r); b.title='Real '+pct(real)+' · Programado '+pct(prog); return b; }
+function canCapture(t){ if(S.canEdit) return true; if(!S.me) return false; return respOf(t.id).l===S.me; }
+function kpi(lab,val,foot,cls){ const k=el('div','kpi'+(cls?' '+cls:'')); k.append(el('div','lab',lab),el('div','val',val),el('div','foot',foot)); return k; }
+
+/* ---------- cabecera ---------- */
+const slider=$('slider'); slider.min=W0; slider.max=MAX_DAY+14; slider.value=S.t;
+function setT(v){ S.t=+v; slider.value=S.t; $('fechaTxt').textContent=fmtD(S.t); renderAll(); }
+slider.addEventListener('input',e=>setT(e.target.value));
+$('hoyBtn').addEventListener('click',()=>setT(Math.min(Math.max(S.today,W0),MAX_DAY+14)));
+function setMode(m){ S.mode=m; $('mReal').setAttribute('aria-pressed',m==='real'); $('mProg').setAttribute('aria-pressed',m==='prog'); renderAll(); }
+$('mReal').addEventListener('click',()=>setMode('real')); $('mProg').addEventListener('click',()=>setMode('prog'));
+$('fechaTxt').textContent=fmtD(S.t);
+
+const VIEWS=['resumen','actividades','captura','responsables','estimaciones','validacion'];
+function route(){ const h=(location.hash||'#resumen').slice(1); const v=VIEWS.includes(h)?h:'resumen';
+  VIEWS.forEach(n=>{ $('v-'+n).hidden = n!==v; });
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current', a.getAttribute('href')==='#'+v?'page':'false'));
+  S.view=v; renderView(); if(v==='resumen' && G.ready) G.resize(); }
+window.addEventListener('hashchange',route);
+
+/* ---------- resumen ---------- */
+function estAcum(d){ return S.estim.filter(e=>fromIso(e.fin)!=null && fromIso(e.fin)<=d).reduce((s,e)=>s+(+e.monto||0),0); }
+function cobAcum(d){ return S.estim.filter(e=>fromIso(e.fcobro)!=null && fromIso(e.fcobro)<=d).reduce((s,e)=>s+(+e.cobrado||0),0); }
+function renderKpis(){
+  const st=statusOf(ACTS,S.t); const gap=st.real-st.prog; const box=$('kpis'); box.replaceChildren();
+  const late=ACTS.filter(t=>statusOf([t],S.t).s==='late').length;
+  const rest=Math.max(0,MAX_DAY-S.t); const est=estAcum(S.t), cob=cobAcum(S.t);
+  box.append(
+    kpi('Avance programado',pct(st.prog),money(st.progImp)+' de '+money(TOTAL)),
+    kpi('Avance real',pct(st.real),(gap>=0?'+':'')+(gap*100).toFixed(1)+' pts vs programa',gap< -TOL?'late':(st.real>0?'ok':'')),
+    kpi('Ejecutado',money(st.ejec),'Por ejercer: '+money(TOTAL-st.ejec)),
+    kpi('Actividades atrasadas',String(late),'de 13 actividades',late?'late':''),
+    kpi('Días al término',String(rest),'Fin programado '+fmtD(MAX_DAY)),
+    kpi('Estimado / cobrado',money(est),'Cobrado: '+money(cob),cob>0?'done':''));
+}
+function renderAttn(){
+  const box=$('attn'); box.replaceChildren();
+  const rows=ACTS.map(t=>({t,st:stOf([t],S.t)})).filter(x=>x.st.s!=='done');
+  const late=rows.filter(x=>x.st.s==='late').sort((a,b)=>a.t.fin-b.t.fin);
+  const soon=rows.filter(x=>x.st.s!=='late' && ((x.t.ini>=S.t && x.t.ini<=S.t+21) || (x.t.fin>=S.t && x.t.fin<=S.t+21))).sort((a,b)=>a.t.ini-b.t.ini);
+  $('attnCount').textContent=late.length+' atrasadas · '+soon.length+' inician o vencen en 21 días';
+  const list=[...late,...soon];
+  if(!list.length){ box.append(el('div','notice','Ninguna actividad atrasada ni por iniciar o vencer en los próximos 21 días.')); return; }
+  list.forEach(({t,st})=>{ const li=el('div','li'); li.tabIndex=0; li.setAttribute('role','button');
+    const mid=el('div'); mid.append(el('div','t',t.n+'. '+t.nombre),el('div','d',fmtD(t.ini)+' → '+fmtD(t.fin)+' · real '+pct(st.real)+' / prog '+pct(st.prog)));
+    li.append(chip(st.s),mid,el('div','mono',money(t.imp)));
+    const go=()=>{ location.hash='#captura'; }; li.addEventListener('click',go); li.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+    box.append(li); });
+}
+function renderEdPanel(){
+  const box=$('edpanel'); box.replaceChildren();
+  const st=stOf(ACTS,S.t);
+  const h=el('div','row'); const tt=el('h3',null,'Edificio OTT · 2 niveles · 821.44 m² de desplante'); tt.style.fontSize='16px'; h.append(tt,chip(st.s));
+  const g=el('div','ggrid');
+  Object.keys(GRUPOS).forEach(k=>{ const ls=ACTS.filter(t=>t.g===k); const s=stOf(ls,S.t); const sr=statusOf(ls,S.t); const c=el('div');
+    const r=el('div','row'); r.append(el('b',null,GRUPOS[k]),chip(s.s)); c.append(r,barNode(sr.prog,sr.real,sr.s),el('div','muted mono','Real '+pct(sr.real)+' / prog '+pct(sr.prog)+' · '+money(sr.imp))); c.lastChild.style.fontSize='12px'; g.append(c); });
+  box.append(h,g, el('div','muted','Explanada 229.04 m² · área verde 41.13 m² · estacionamiento y vialidad 2,645.88 m² (48 cajones mín.) · polígono 12,760.80 m² (TdR).'));
+}
+
+/* ---------- curva S ---------- */
+function renderCurva(){
+  const box=$('curva'); box.replaceChildren();
+  const W=Math.max(320,box.clientWidth||800), H=Math.round(Math.min(340,Math.max(220,W*0.36)));
+  const m={l:46,r:14,t:12,b:28};
+  const xs=[]; for(let i=0;i<NW;i++) xs.push(W0+i*7+6);
+  const prog=xs.map(d=>ACTS.reduce((s,t)=>s+progAt(t,d)*t.imp,0)/TOTAL);
+  const real=xs.map(d=> d<=S.today+6 ? ACTS.reduce((s,t)=>s+realAt(t,Math.min(d,S.today))*t.imp,0)/TOTAL : null);
+  const estA=xs.map(d=>estAcum(d)/TOTAL), cobA=xs.map(d=>cobAcum(d)/TOTAL); const hasEst=S.estim.length>0;
+  const X=d=>m.l+(d-W0)/((W0+NW*7)-W0)*(W-m.l-m.r), Y=v=>m.t+(1-v)*(H-m.t-m.b);
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('width','100%'); svg.setAttribute('role','img'); svg.setAttribute('aria-label','Curva S programado, ejecutado, estimado y cobrado');
+  const mk=(n,a)=>{const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); return e;};
+  [0,.25,.5,.75,1].forEach(v=>{ svg.append(mk('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:cssv('--line'),'stroke-width':1}));
+    const tx=mk('text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:cssv('--muted'),'font-family':'IBM Plex Mono, monospace'}); tx.textContent=(v*100)+'%'; svg.append(tx); });
+  for(let mth=0;mth<6;mth++){ const d=new Date(2026,10+mth,1); const i=dayIdx(d); if(i<W0||i>W0+NW*7) continue;
+    svg.append(mk('line',{x1:X(i),x2:X(i),y1:H-m.b,y2:H-m.b+4,stroke:cssv('--muted')}));
+    const tx=mk('text',{x:X(i)+2,y:H-m.b+16,'font-size':11,fill:cssv('--muted')}); tx.textContent=MESES[d.getMonth()]+' '+String(d.getFullYear()).slice(2); svg.append(tx); }
+  const line=(arr,color,w,dash)=>{ let ds='',on=false; arr.forEach((v,i)=>{ if(v==null){on=false;return;} ds+=(on?'L':'M')+X(xs[i]).toFixed(1)+','+Y(v).toFixed(1); on=true; }); if(ds) svg.append(mk('path',{d:ds,fill:'none',stroke:color,'stroke-width':w,'stroke-dasharray':dash||'','stroke-linejoin':'round'})); };
+  let area='M'+X(xs[0])+','+Y(0); prog.forEach((v,i)=>area+='L'+X(xs[i]).toFixed(1)+','+Y(v).toFixed(1)); area+='L'+X(xs[xs.length-1])+','+Y(0)+'Z';
+  svg.append(mk('path',{d:area,fill:cssv('--gold'),opacity:.12}));
+  line(prog,cssv('--gold'),2.5); if(hasEst){ line(estA,cssv('--muted'),2,'6 4'); line(cobA,cssv('--done'),2.5); } line(real,cssv('--ok'),2.5);
+  svg.append(mk('line',{x1:X(S.t),x2:X(S.t),y1:m.t,y2:H-m.b,stroke:cssv('--fg'),'stroke-width':1,'stroke-dasharray':'3 3'}));
+  const ct=mk('text',{x:X(S.t)+4,y:m.t+10,'font-size':11,fill:cssv('--fg')}); ct.textContent='Corte '+fmtD(S.t); svg.append(ct);
+  box.append(svg);
+  const lg=$('curvaLegend'); lg.replaceChildren();
+  const sw=(c,t,dash)=>{ const s=el('span','person'); const i=el('span'); i.style.cssText=`display:inline-block;width:18px;height:0;border-top:3px ${dash?'dashed':'solid'} ${c}`; s.append(i,el('span',null,t)); return s; };
+  lg.append(sw(cssv('--gold'),'Programado'),sw(cssv('--ok'),'Ejecutado (capturado)'),sw(cssv('--muted'),'Estimado',1),sw(cssv('--done'),'Cobrado'));
+  if(!hasEst) lg.append(el('span','muted','Estimado y cobrado aparecen al registrar la primera estimación.'));
+  const tip=el('div','tip'); tip.hidden=true; box.append(tip);
+  svg.addEventListener('pointermove',e=>{ const rc=svg.getBoundingClientRect(); const x=(e.clientX-rc.left)/rc.width*W; let best=0; xs.forEach((d,i)=>{ if(Math.abs(X(d)-x)<Math.abs(X(xs[best])-x)) best=i; });
+    const row=(a,b)=>{const r=el('div','r'); r.append(el('span','muted',a),el('span','mono',b)); return r;};
+    tip.replaceChildren(el('b',null,'Semana al '+fmtD(xs[best])), row('Programado',pct(prog[best])+' · '+money(prog[best]*TOTAL)));
+    if(real[best]!=null) tip.append(row('Ejecutado',pct(real[best])+' · '+money(real[best]*TOTAL)));
+    if(hasEst) tip.append(row('Estimado',money(estA[best]*TOTAL)),row('Cobrado',money(cobA[best]*TOTAL)));
+    tip.hidden=false; const px=(X(xs[best])/W)*rc.width; tip.style.left=Math.min(Math.max(0,px+12),rc.width-210)+'px'; tip.style.top='8px'; });
+  svg.addEventListener('pointerleave',()=>tip.hidden=true);
+}
+
+/* ---------- actividades ---------- */
+function renderActividades(){
+  const box=$('aCards'); box.replaceChildren(); const cnt={late:0,ok:0,done:0,idle:0};
+  ACTS.forEach(t=>{ const s=stOf([t],S.t), sr=statusOf([t],S.t); cnt[s.s]++;
+    const c=el('div','hcard '+s.s); const hh=el('div','h'); const b=el('b',null,t.n+'. '+t.nombre); hh.append(b,chip(s.s)); c.append(hh);
+    const m1=el('div','meta'); m1.append(el('span','mono',fmtD(t.ini)+' → '+fmtD(t.fin)+' · '+(t.fin-t.ini+1)+' d'), el('span','mono',money(t.imp)+' · '+pct(t.imp/TOTAL)));
+    const m2=el('div','meta'); const pr=el('span',null,'Predecesoras: '+t.pred); m2.append(pr); if(t.crit) m2.append(el('span','crit','RUTA CRÍTICA'));
+    const m3=el('div','meta'); m3.append(el('span',null,GRUPOS[t.g]),el('span','mono','Real '+pct(sr.real)+' / prog '+pct(sr.prog)));
+    c.append(m1,barNode(sr.prog,sr.real,sr.s),m3,m2); box.append(c); });
+  $('aCounts').replaceChildren(...['late','ok','done','idle'].map(s=>{const c=chip(s); c.textContent=ST[s][0]+': '+cnt[s]; return c;}));
+  const tb=$('cedBody'); tb.replaceChildren(); const tm=[0,0,0,0];
+  ACTS.forEach(t=>{ const tr=el('tr'); tr.append(el('td',null,t.n+'. '+t.nombre)); t.mes.forEach((v,i)=>{ tm[i]+=v; tr.append(el('td','num',v?moneyFull(v):'—')); }); tr.append(el('td','num',moneyFull(t.imp)),el('td','num',pct(t.imp/TOTAL))); tb.append(tr); });
+  const tr=el('tr','tot'); tr.append(el('td',null,'Total sin IVA')); tm.forEach(v=>tr.append(el('td','num',moneyFull(v)))); tr.append(el('td','num',moneyFull(TOTAL)),el('td','num','100%')); tb.append(tr);
+  const tr2=el('tr'); tr2.append(el('td','muted','% del contrato')); tm.forEach(v=>tr2.append(el('td','num',pct(v/TOTAL)))); tr2.append(el('td'),el('td')); tb.append(tr2);
+}
+
+/* ---------- captura ---------- */
+(function(){ const s=$('fGrupo'); Object.entries(GRUPOS).forEach(([k,v])=>{const o=el('option',null,v); o.value=k; s.append(o);}); })();
+async function saveQty(t,input){
+  let v=input.value.trim()===''?0:Number(input.value);
+  if(!isFinite(v)||v<0||v>100){ input.classList.add('err'); toast('Captura un porcentaje entre 0 y 100.'); return; }
+  if(!S.db){ toast('No hay conexión con la base de datos del tablero.'); return; }
+  const q=v/100, at=new Date().toISOString();
+  try{
+    await S.db.doc('avance/'+t.id).set({q,at,by:S.me||''});
+    const wk=S.today-((dateOf(S.today).getDay()+6)%7);
+    await S.db.doc('historial/w'+wk+'_'+t.id).set({w:wk,act:t.id,q,at,by:S.me||''});
+    input.classList.remove('err'); input.classList.add('saved'); toast('Guardado: '+t.nombre+' = '+v+' %');
+  }catch(e){ input.classList.add('err'); if(e&&e.code==='permission-denied') toast('Solo el líder asignado a esta actividad o el administrador pueden capturar.'); else toast('No se pudo guardar. Intenta de nuevo.'); }
+}
+async function renderCaptura(){
+  const g=$('fGrupo').value, es=$('fEstatus').value;
+  const list=ACTS.filter(t=>(!g||t.g===g)&&(!es||statusOf([t],S.t).s===es));
+  await resolveProfiles(list.map(t=>respOf(t.id).l));
+  const tb=$('tBody'); tb.replaceChildren(); const editable=S.t>=S.today; let te=0,ti=0;
+  list.forEach(t=>{ const s=statusOf([t],S.t); const tr=el('tr'); const q=qtyAt(t,S.t); te+=q*t.imp; ti+=t.imp;
+    const c0=el('td'); c0.append(chip(s.s));
+    const c1=el('td'); c1.append(el('div',null,t.n+'. '+t.nombre),el('div','muted mono',t.id+' · '+GRUPOS[t.g]+(t.crit?' · ruta crítica':''))); c1.style.minWidth='220px';
+    const r=respOf(t.id); const c2=el('td'); c2.append(personNode(r.l)); if(r.e) c2.append(el('div','muted',r.e));
+    const c3=el('td','mono',fmtD(t.ini)+' → '+fmtD(t.fin)); c3.style.whiteSpace='nowrap';
+    const c5=el('td','num');
+    if(editable && canCapture(t)){ const inp=el('input','qty'); inp.type='number'; inp.min='0'; inp.max='100'; inp.step='any'; inp.value=q?String(+(q*100).toFixed(2)):''; inp.placeholder='0'; inp.setAttribute('aria-label','Avance ejecutado '+t.nombre); inp.addEventListener('change',()=>saveQty(t,inp)); c5.append(inp); }
+    else c5.textContent=(q*100).toFixed(1)+' %';
+    const c6=el('td'); const bw=el('div'); bw.style.minWidth='120px'; bw.append(barNode(s.prog,s.real,s.s),el('div','muted mono',pct(s.real)+' / '+pct(s.prog))); bw.lastChild.style.fontSize='11px'; c6.append(bw);
+    tr.append(c0,c1,c2,c3,el('td','num',moneyFull(t.imp)),c5,c6,el('td','num',moneyFull(q*t.imp)),el('td','num',moneyFull(t.imp-q*t.imp))); tb.append(tr); });
+  const tr=el('tr','tot'); tr.append(el('td'),el('td',null,'Total'),el('td'),el('td'),el('td','num',moneyFull(ti)),el('td','num',ti?pct(te/ti):'—'),el('td'),el('td','num',moneyFull(te)),el('td','num',moneyFull(ti-te))); tb.append(tr);
+  $('tCountTxt').textContent=list.length+' actividades · corte '+fmtD(S.t);
+  const n=$('capNotice');
+  if(!S.db) n.textContent='Vista de consulta: entra con tu cuenta de Google (arriba a la derecha) para ver lo capturado y capturar avance.';
+  else if(!editable) n.textContent='Estás viendo una fecha pasada: se muestra lo capturado hasta esa semana. Regresa a "Hoy" para capturar.';
+  else if(!S.canEdit && !ACTS.some(t=>respOf(t.id).l===S.me)) n.textContent='Ya estás registrado. Todavía no eres líder de ninguna actividad: pide al administrador que te asigne para poder capturar.';
+  else n.textContent='Captura el AVANCE EJECUTADO ACUMULADO de cada actividad en % (la unidad del catálogo es ACTIVIDAD: 100 % = actividad terminada). Monto ejecutado = % × importe; por ejercer = importe − ejecutado. Cuando lleguen los generadores del proyecto ejecutivo, cada actividad se desglosa en conceptos medibles.';
+}
+['fGrupo','fEstatus'].forEach(id=>$(id).addEventListener('change',renderCaptura));
+
+/* ---------- responsables ---------- */
+function makePicker(container,onPick){
+  container.replaceChildren(); const inp=el('input'); inp.type='text'; inp.placeholder='Buscar persona'; inp.setAttribute('aria-label','Buscar líder');
+  const menu=el('div','menu'); menu.hidden=true; container.append(inp,menu);
+  const show=async q=>{ if(!S.user) return; let hits=[]; try{ hits=await S.user.search(q); }catch(e){} menu.replaceChildren();
+    const none=el('button',null,'Quitar líder'); none.type='button'; none.addEventListener('mousedown',e=>{e.preventDefault(); menu.hidden=true; inp.value=''; onPick(null);}); menu.append(none);
+    hits.forEach(h=>{ const b=el('button'); b.type='button'; const img=el('img'); img.src=h.avatarUrl; img.alt=''; b.append(img,el('span',null,h.name)); b.addEventListener('mousedown',e=>{e.preventDefault(); S.profiles[h.id]=h; inp.value=h.name; menu.hidden=true; onPick(h.id);}); menu.append(b); });
+    if(!hits.length) menu.append(el('div','muted','  Sin resultados')); menu.hidden=false; };
+  inp.addEventListener('focus',()=>show(inp.value)); inp.addEventListener('input',()=>show(inp.value)); inp.addEventListener('blur',()=>setTimeout(()=>menu.hidden=true,150));
+  return inp;
+}
+async function writeResp(id,patch){
+  if(!S.db) return; const m={[id]:Object.assign({},S.resp[id]||{},patch)};
+  try{ await S.db.doc('config/resp').set({m},{merge:true}); Object.assign(S.resp,m); toast('Asignación guardada.'); renderResp(); }
+  catch(e){ toast('Solo el administrador del tablero asigna líderes.'); }
+}
+async function renderResp(){
+  await resolveProfiles(Object.values(S.resp).map(r=>r.l));
+  const groups=new Map(); ACTS.forEach(t=>{ const r=respOf(t.id); const k=r.l?('l:'+r.l):'none'; if(!groups.has(k)) groups.set(k,{l:r.l||null,acts:[],eqs:new Set()}); const g=groups.get(k); g.acts.push(t); if(r.e) g.eqs.add(r.e); });
+  const box=$('rCards'); box.replaceChildren();
+  [...groups.values()].sort((a,b)=>(a.l?0:1)-(b.l?0:1)).forEach(g=>{ const c=el('div','rcard'); const st=statusOf(g.acts,S.t); const who=el('div','who');
+    if(g.l){ const p=S.profiles[g.l]; const img=el('img'); img.src=p?p.avatarUrl:''; img.alt=''; who.append(img); }
+    const nm=el('div'); nm.append(el('b',null,g.l?((S.profiles[g.l]&&S.profiles[g.l].name)||'Líder asignado'):'Sin líder asignado'),el('div','muted',[...g.eqs].join(', ')||(g.l?'Sin equipo':'Asigna líderes abajo'))); who.append(nm);
+    const r=el('div'); r.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center'; r.append(chip(st.s),el('span','muted',g.acts.length+' actividades'));
+    c.append(who,r,barNode(st.prog,st.real,st.s),el('div','muted mono','Real '+pct(st.real)+' / prog '+pct(st.prog)+' · '+money(st.imp))); box.append(c); });
+  const admin=S.canEdit&&!!S.db; $('asigHint').textContent=admin?'Escribe el equipo y elige el líder de cada actividad':'Solo el administrador asigna líderes';
+  const tb=$('aBody'); tb.replaceChildren();
+  ACTS.forEach(t=>{ const r=respOf(t.id); const tr=el('tr'); const c2=el('td'), c3=el('td');
+    if(admin){ const ti=el('input','tin'); ti.value=r.e||''; ti.placeholder='Equipo'; ti.setAttribute('aria-label','Equipo '+t.nombre); ti.addEventListener('change',()=>writeResp(t.id,{e:ti.value.trim()})); c2.append(ti);
+      const pk=el('span','picker'); const inp=makePicker(pk,id=>writeResp(t.id,{l:id||''})); inp.value=r.l?((S.profiles[r.l]&&S.profiles[r.l].name)||''):''; c3.append(pk); }
+    else { c2.textContent=r.e||'—'; c3.append(personNode(r.l)); }
+    tr.append(el('td',null,t.n+'. '+t.nombre),el('td',null,GRUPOS[t.g]),c2,c3); tb.append(tr); });
+  const pb=$('pBody'); pb.replaceChildren(); const ps=Object.entries(S.profiles).sort((a,b)=>(a[1].name||'').localeCompare(b[1].name||'','es'));
+  ps.forEach(([id,p])=>{ const tr=el('tr'); const acts=ACTS.filter(t=>respOf(t.id).l===id).map(t=>t.n).join(', ')||'—'; tr.append(el('td',null,p.name||'—'),el('td','mono',p.email||''),el('td','mono',p.at?p.at.slice(0,10):''),el('td',null,acts)); pb.append(tr); });
+  if(!ps.length){ const tr=el('tr'); const td=el('td','muted',S.db?'Aún no hay personas registradas.':'Entra con tu cuenta de Google para ver quién está registrado.'); td.colSpan=4; tr.append(td); pb.append(tr); }
+}
+
+/* ---------- estimaciones ---------- */
+let editingE=null;
+function renderEstim(){
+  const tb=$('eBody'); tb.replaceChildren(); const rows=[...S.estim].sort((a,b)=>(a.ini||'').localeCompare(b.ini||'')); let tE=0,tC=0;
+  rows.forEach(e=>{ const mo=+e.monto||0, co=+e.cobrado||0; tE+=mo; tC+=co; const tr=el('tr');
+    const st= co>=mo*(1-ANT)-0.5 && co>0 ? 'done' : (co>0?'ok':'idle');
+    const c0=el('td'); c0.append(el('b',null,e.no||'—'),' ',chip(st));
+    const c8=el('td'); if(S.canEdit){ const b1=el('button','linkbtn','Editar'); b1.type='button'; b1.addEventListener('click',()=>loadE(e)); const b2=el('button','linkbtn','Borrar'); b2.type='button';
+      b2.addEventListener('click',()=>{ if(b2.dataset.c){ S.db.doc('estimaciones/'+e._id).delete().then(()=>toast('Estimación '+e.no+' borrada.')).catch(()=>toast('No se pudo borrar.')); } else { b2.dataset.c='1'; b2.textContent='Confirmar borrado'; setTimeout(()=>{b2.dataset.c='';b2.textContent='Borrar';},4000);} }); c8.append(b1,' ',b2); }
+    tr.append(c0,el('td','mono',(e.ini?fmtD(fromIso(e.ini)):'')+' → '+(e.fin?fmtD(fromIso(e.fin)):'')),el('td','num',moneyFull(mo)),el('td','num',moneyFull(mo*ANT)),el('td','num',moneyFull(mo*(1-ANT))),el('td','num',moneyFull(co)),el('td','mono',e.fcobro?fmtD(fromIso(e.fcobro)):'Pendiente'),el('td',null,e.nota||''),c8); tb.append(tr); });
+  if(!rows.length){ const tr=el('tr'); const td=el('td','muted','Aún no hay estimaciones. Registra la primera: número, periodo y monto estimado sin IVA; al pagarse, agrega el monto cobrado y la fecha.'); td.colSpan=9; tr.append(td); tb.append(tr); }
+  const st=statusOf(ACTS,S.today);
+  $('eKpis').replaceChildren(kpi('Estimado total',money(tE),pct(tE/TOTAL)+' del contrato'),kpi('Amortizado de anticipo',money(tE*ANT),'30 % de lo estimado'),kpi('Cobrado',money(tC),'Neto por cobrar: '+money(Math.max(0,tE*(1-ANT)-tC)),tC>0?'done':''),kpi('Ejecutado sin estimar',money(Math.max(0,st.ejec-tE)),'Ejecutado capturado: '+money(st.ejec)));
+  $('eFormPanel').hidden=!S.canEdit;
+}
+function loadE(e){ editingE=e._id; $('eNo').value=e.no||''; $('eIni').value=e.ini||''; $('eFin').value=e.fin||''; $('eMonto').value=e.monto||''; $('eCobrado').value=e.cobrado||''; $('eFCobro').value=e.fcobro||''; $('eNota').value=e.nota||''; $('eCancel').hidden=false; $('eSave').textContent='Guardar cambios'; $('eNo').focus(); }
+function resetE(){ editingE=null; $('eForm').reset(); $('eCancel').hidden=true; $('eSave').textContent='Guardar'; }
+$('eCancel').addEventListener('click',resetE);
+$('eForm').addEventListener('submit',async ev=>{ ev.preventDefault(); if(!S.db) return;
+  const body={no:$('eNo').value.trim(),ini:$('eIni').value,fin:$('eFin').value,monto:+$('eMonto').value||0,cobrado:+$('eCobrado').value||0,fcobro:$('eFCobro').value||'',nota:$('eNota').value.trim(),at:new Date().toISOString(),by:S.me||''};
+  if(body.fin<body.ini){ toast('La fecha final del periodo es anterior a la inicial.'); return; }
+  try{ if(editingE) await S.db.doc('estimaciones/'+editingE).set(body); else await S.db.collection('estimaciones').add(body); toast('Estimación '+body.no+' guardada.'); resetE(); }
+  catch(e){ toast('Solo el administrador del tablero registra estimaciones.'); } });
+
+/* ---------- validación ---------- */
+const SEV={alta:['Alta','s-late'],media:['Media','s-warn'],baja:['Baja','s-idle']};
+const ESTADOS=['Abierta','En atención','Atendida'];
+function renderObs(){
+  const box=$('oList'); box.replaceChildren(); const cnt={Abierta:0,'En atención':0,Atendida:0};
+  DATA.obs.forEach(o=>{ const est=(S.obs[o[0]]&&S.obs[o[0]].estado)||'Abierta'; cnt[est]=(cnt[est]||0)+1;
+    const c=el('div','ocard'); const h=el('div','h'); h.append(el('b',null,o[0]),el('span','chip '+SEV[o[1]][1],'Severidad '+SEV[o[1]][0]),el('span','muted',o[2]));
+    if(S.canEdit&&S.db){ const sel=el('select'); sel.setAttribute('aria-label','Estado '+o[0]); ESTADOS.forEach(x=>{const op=el('option',null,x); op.value=x; sel.append(op);}); sel.value=est;
+      sel.addEventListener('change',async()=>{ try{ await S.db.doc('obs/'+o[0]).set({estado:sel.value,at:new Date().toISOString(),by:S.me||''}); toast(o[0]+': '+sel.value); }catch(e){ toast('Solo el administrador cambia el estado.'); } }); h.append(sel); }
+    else h.append(el('span','chip '+(est==='Atendida'?'s-done':(est==='En atención'?'s-ok':'s-idle')),est));
+    const a=el('div'); a.append(el('span','muted','Acción: '),o[4]);
+    c.append(h,el('div',null,o[3]),a); box.append(c); });
+  $('oCounts').replaceChildren(...ESTADOS.map(x=>el('span','chip '+(x==='Atendida'?'s-done':(x==='En atención'?'s-ok':'s-idle')),x+': '+(cnt[x]||0))));
+}
+
+/* ---------- 3D ---------- */
+const G={ready:false};
+(function init3D(){
+  const host=$('scene');
+  if(!window.THREE||!THREE.OrbitControls){ host.append(el('div','nogl','El modelo 3D no pudo cargarse en este navegador. El resto del tablero funciona normal.')); return; }
+  let renderer; try{ renderer=new THREE.WebGLRenderer({antialias:true}); }catch(e){ host.append(el('div','nogl','Este dispositivo no tiene WebGL; el modelo 3D no está disponible.')); return; }
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); host.prepend(renderer.domElement);
+  const scene=new THREE.Scene(); const cam=new THREE.PerspectiveCamera(32,2,1,3000);
+  const P=(x,y,z)=>new THREE.Vector3(x, z||0, -y);
+  const HOME=[70,85,120]; cam.position.set(...HOME);
+  const ctl=new THREE.OrbitControls(cam,renderer.domElement); ctl.target.set(0,4,-10); ctl.maxPolarAngle=Math.PI*0.48; ctl.minDistance=20; ctl.maxDistance=600; ctl.screenSpacePanning=true; ctl.update();
+  scene.add(new THREE.HemisphereLight(0xffffff,0x888877,0.85)); const sun=new THREE.DirectionalLight(0xffffff,0.55); sun.position.set(-80,160,100); scene.add(sun);
+  const groundG=new THREE.Group(), dyn=new THREE.Group(); scene.add(groundG,dyn);
+  const mat=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:new THREE.Color(c)},o||{}));
+  const ANG=DATA.site.ang; // orientación del lindero más largo
+  const BW=40.0, BD=821.44/40.0, H1=6.3, H2=4.3, BASE=0.6;
+  const pick=[];
+  function buildStatic(){
+    groundG.clear(); scene.background=new THREE.Color(cssv('--panel2'));
+    const sh=new THREE.Shape(); DATA.site.lot.forEach((p,i)=> i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));
+    const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),mat(cssv('--ground'),{side:THREE.DoubleSide})); m.rotation.x=-Math.PI/2; groundG.add(m);
+    const pts=DATA.site.lot.map(p=>P(p[0],p[1],0.05)); groundG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:new THREE.Color(cssv('--gold'))})));
+  }
+  function slab(z0,z1,c,o,inset){ const i=inset||0; const g=new THREE.BoxGeometry(BW-i,z1-z0,BD-i); const me=new THREE.Mesh(g,mat(c,o)); const grp=new THREE.Group(); grp.rotation.y=ANG; me.position.set(0,(z0+z1)/2,0); grp.add(me); grp.userData.mesh=me; return grp; }
+  function buildDyn(){
+    dyn.clear(); pick.length=0; const d=S.t; const C={ok:cssv('--ok'),late:cssv('--late'),done:cssv('--done'),idle:cssv('--idle'),ghost:cssv('--ghost'),fg:cssv('--fg')};
+    const val=t=> S.mode==='real'? realAt(t,d) : progAt(t,d);
+    const pre=ACTS.find(t=>t.n===2), est=ACTS.find(t=>t.n===3);
+    const all=stOf(ACTS,d); const color=S.mode==='real'?C[all.s]:(all.s==='done'?C.done:(all.s==='ok'?cssv('--gold'):C.idle));
+    // plataforma: preliminares
+    const pv=val(pre); dyn.add(slab(0,BASE,pv>=0.999?'#cfc8bb':(pv>0?'#b59a72':C.ghost),{transparent:pv===0,opacity:pv===0?0.35:1},-6));
+    const f=val(est); const fills=[Math.min(1,f*2),Math.max(0,Math.min(1,f*2-1))]; const lv=[[BASE,BASE+H1],[BASE+H1,BASE+H1+H2]];
+    lv.forEach(([z0,z1],i)=>{ const fr=fills[i];
+      if(fr>0.01){ const g=slab(z0,z0+(z1-z0-0.25)*fr,color,{}); dyn.add(g); pick.push(g.userData.mesh); }
+      if(fr<0.999){ const g=slab(z0,z1-0.25,C.ghost,{transparent:true,opacity:0.22}); dyn.add(g); pick.push(g.userData.mesh); } });
+    const eg=new THREE.EdgesGeometry(new THREE.BoxGeometry(BW,H1+H2,BD)); const ln=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:new THREE.Color(S.sel?C.fg:color),transparent:true,opacity:S.sel?1:0.6}));
+    const lg=new THREE.Group(); lg.rotation.y=ANG; ln.position.set(0,BASE+(H1+H2)/2,0); lg.add(ln); dyn.add(lg);
+    draw();
+  }
+  function draw(){ renderer.render(scene,cam); }
+  function resize(){ const w=host.clientWidth,h=host.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); draw(); }
+  ctl.addEventListener('change',draw); new ResizeObserver(resize).observe(host);
+  const ray=new THREE.Raycaster(); let down=null;
+  renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+  renderer.domElement.addEventListener('pointerup',e=>{ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return; const rc=renderer.domElement.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX-rc.left)/rc.width)*2-1,-((e.clientY-rc.top)/rc.height)*2+1),cam); S.sel=!!ray.intersectObjects(pick,false)[0]; buildDyn(); if(S.sel) $('edpanel').scrollIntoView({block:'nearest',behavior:'smooth'}); });
+  $('homeBtn').addEventListener('click',()=>{cam.position.set(...HOME); ctl.target.set(0,4,-10); ctl.update(); draw();});
+  G.ready=true; G.render=buildDyn; G.restyle=()=>{buildStatic();buildDyn();}; G.resize=resize;
+  buildStatic(); resize(); buildDyn();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{G.restyle(); renderCurva();});
+  new MutationObserver(()=>{G.restyle(); if(S.view==='resumen') renderCurva();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+if(!G.ready){ G.render=()=>{}; G.resize=()=>{}; }
+
+/* ---------- render ---------- */
+function renderView(){
+  if(S.view==='resumen'){ renderKpis(); renderAttn(); renderEdPanel(); renderCurva(); G.render(); }
+  else if(S.view==='actividades') renderActividades();
+  else if(S.view==='captura') renderCaptura();
+  else if(S.view==='responsables') renderResp();
+  else if(S.view==='estimaciones') renderEstim();
+  else if(S.view==='validacion') renderObs();
+}
+let rq=false; function renderAll(){ if(rq) return; rq=true; requestAnimationFrame(()=>{ rq=false; renderView(); }); }
+let cw=0; new ResizeObserver(()=>{ const w=$('curva').clientWidth; if(Math.abs(w-cw)>8){ cw=w; if(S.view==='resumen') renderCurva(); } }).observe($('curva'));
+route();
+
+/* ---------- Firebase (base de datos y acceso con Google) ---------- */
+const FIREBASE_CONFIG = {"apiKey": "AIzaSyCOUfL_ki92-OrbZ-M9PoGM3IcFXmTGZvM", "authDomain": "grupo-alaris-tableros.firebaseapp.com", "projectId": "grupo-alaris-tableros", "storageBucket": "grupo-alaris-tableros.firebasestorage.app", "messagingSenderId": "765715396603", "appId": "1:765715396603:web:a632bf53b1d21df41a7d5e"};
+const ADMINS = ['alv7403@gmail.com','contacto@grupoalaris.mx'];
+(function connect(){
+  const txt=$('authTxt'), btn=$('authBtn');
+  if(!window.firebase || !FIREBASE_CONFIG || !FIREBASE_CONFIG.apiKey){ txt.textContent='Vista de consulta (sin conexión a la base de datos)'; renderAll(); return; }
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const auth=firebase.auth(), fs=firebase.firestore(); const prov=new firebase.auth.GoogleAuthProvider();
+  const unsub=[];
+  btn.addEventListener('click',()=>{ if(auth.currentUser) auth.signOut(); else auth.signInWithPopup(prov).catch(e=>toast('No se pudo entrar: '+(e.message||e.code))); });
+  $('gateBtn').addEventListener('click',()=>auth.signInWithPopup(prov).catch(e=>toast('No se pudo entrar: '+(e.message||e.code))));
+  auth.onAuthStateChanged(async u=>{
+    unsub.splice(0).forEach(f=>f()); btn.hidden=false; $('gate').hidden=!!u;
+    if(!u){ S.db=null; S.me=null; S.canEdit=false; S.user=null; S.avance=new Map(); S.hist=new Map(); S.resp={}; S.estim=[]; S.obs={}; S.profiles={};
+      txt.textContent='Entra para capturar o ver el avance'; btn.textContent='Entrar con Google'; renderAll(); return; }
+    S.me=u.uid; S.canEdit=ADMINS.includes((u.email||'').toLowerCase()); S.db=fs;
+    txt.textContent=(u.displayName||u.email)+(S.canEdit?' · administrador':''); btn.textContent='Salir';
+    try{ await fs.doc('personas/'+u.uid).set({name:u.displayName||u.email,email:u.email||'',avatarUrl:u.photoURL||'',at:new Date().toISOString()},{merge:true}); }catch(e){}
+    S.user={ profiles:async ids=>{ const o={}; ids.forEach(id=>{ if(S.profiles[id]) o[id]=S.profiles[id]; }); return o; },
+             search:async q=>{ q=(q||'').toLowerCase(); return Object.entries(S.profiles).filter(([id,p])=>!q||(p.name||'').toLowerCase().includes(q)||(p.email||'').toLowerCase().includes(q)).slice(0,20).map(([id,p])=>Object.assign({id},p)); } };
+    const err=e=>{ if(e&&e.code==='permission-denied') toast('Sin permiso para leer la base de datos.'); };
+    unsub.push(fs.collection('personas').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); S.profiles=o; renderAll(); },err));
+    unsub.push(fs.collection('avance').onSnapshot(s=>{ const m=new Map(); s.docs.forEach(d=>m.set(d.id,d.data())); S.avance=m; renderAll(); },err));
+    unsub.push(fs.collection('historial').onSnapshot(s=>{ const m=new Map(); s.docs.forEach(d=>{ const b=d.data(); const w=+b.w; if(!m.has(w)) m.set(w,{}); m.get(w)[b.act]=b.q; }); S.hist=m; renderAll(); },err));
+    unsub.push(fs.doc('config/resp').onSnapshot(s=>{ S.resp=(s.exists && s.data().m)||{}; renderAll(); },err));
+    unsub.push(fs.collection('estimaciones').onSnapshot(s=>{ S.estim=s.docs.map(d=>Object.assign({_id:d.id},d.data())); renderAll(); },err));
+    unsub.push(fs.collection('obs').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>o[d.id]=d.data()); S.obs=o; renderAll(); },err));
+    renderAll();
+  });
+})();
+})();
+</script>
+</body></html>
