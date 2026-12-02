@@ -182,6 +182,9 @@ dl.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-siz
 .st.enviada{color:var(--proc);background:var(--proc-bg)}.st.autorizada{color:var(--ok);background:var(--ok-bg)}.st.parcial{color:var(--done);background:var(--done-bg)}.st.rechazada{color:var(--late);background:var(--late-bg)}
 .dic{font-weight:700;white-space:nowrap}.dic.ok{color:var(--ok)}.dic.exc{color:var(--late)}.dic.bajo{color:var(--done)}.dic.na{color:var(--proc)}
 #rqItems select,#rqItems input{padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);max-width:100%}
+.capbtn{display:block;margin-top:4px;padding:2px 10px;border:1px solid var(--gold);border-radius:999px;background:var(--gold-soft);color:var(--fg);font:600 12px var(--f-body);cursor:pointer}
+.capbtn:hover{background:var(--gold);color:#fff}
+tr.clk{cursor:pointer}tr.clk:hover td{background:var(--gold-soft)}
 </style>
 </head>
 <body>
@@ -608,7 +611,7 @@ function renderCompras(){
   pRows().forEach(l=>{if(l.fr!==lf){lf=l.fr;const tr=el('tr','grp');tr.innerHTML=`<td colspan="13">${esc(lf)}</td>`;tb.append(tr)}
     const r=S.compras.get(l.id)||{};const s=stOf(l);const tr=el('tr');
     tr.innerHTML=`<td class="wrap" title="${esc(l.cr)}">${esc(l.ins)}</td><td>${esc(l.u)}</td><td class="num">${num(l.q)}</td><td style="font-size:12px">${esc(l.pres)}${l.qc?' · <b>'+num(l.qc,l.qc%1?2:0)+'</b>':''}</td><td>${l.req?fds(iso2d(l.req)):'—'}</td><td>${l.ped?fds(iso2d(l.ped)):'—'}</td><td class="num">${r.ped?num(r.ped)+(r.uc&&r.uc.f!==1?'<div class="who">'+fU(r.ped,r.uc)+'</div>':''):''}</td><td style="font-size:12px">${esc([r.fped?fds(iso2d(r.fped)):'',r.prov||''].filter(Boolean).join(' · '))}</td><td class="num">${r.rec?num(r.rec)+(r.uc&&r.uc.f!==1?'<div class="who">'+fU(r.rec,r.uc)+'</div>':''):''}</td><td style="font-size:12px">${esc([r.frec?fds(iso2d(r.frec)):'',r.rem||''].filter(Boolean).join(' · '))}</td><td class="num">${r.pu?num(r.pu,2)+(r.uc&&r.uc.f!==1&&r.puU?'<div class="who">$'+num(r.puU,2)+'/'+esc(r.uc.n.replace(/ \(.*$/,''))+'</div>':''):''}</td><td><span class="st ${s}">${STX[s]}</span></td><td></td>`;
-    if(canCompras()&&!l.nc){const b=el('button','linkbtn','Capturar');b.type='button';b.onclick=()=>editCompra(l);tr.lastChild.append(b)}
+    if(canCompras()&&!l.nc){const b=el('button','linkbtn','Capturar');b.type='button';b.onclick=e=>{e.stopPropagation();editCompra(l)};tr.lastChild.append(b);const b2=el('button','capbtn','✎ Capturar');b2.type='button';b2.onclick=e=>{e.stopPropagation();editCompra(l)};tr.firstChild.append(b2);tr.classList.add('clk');tr.title='Clic para capturar pedido / recepción';tr.onclick=()=>editCompra(l)}
     else if(r.nota){tr.lastChild.textContent='📝';tr.lastChild.title=r.nota}
     tb.append(tr)});
   tab.append(tb);
