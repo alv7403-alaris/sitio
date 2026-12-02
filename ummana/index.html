@@ -896,7 +896,7 @@ fetch('modelo.json').then(r=>r.json()).then(m=>{M=m;prepModel();if(window.THREE&
   let unsubs=[],registrando=false;const gate=$('gate'),gLogin=$('gLogin'),gPend=$('gPend');
   function showGate(mode,msg){gate.hidden=false;gLogin.style.display=mode==='login'?'flex':'none';gPend.style.display=mode==='pend'?'flex':'none';gLogin.hidden=mode!=='login';gPend.hidden=mode!=='pend';if(msg){if(mode==='pend')$('gPendTxt').textContent=msg;else $('gMsg').textContent=msg}}
   const errTxt=e=>({'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No existe una cuenta con ese correo. Usa "Crear cuenta".','auth/email-already-in-use':'Ese correo ya tiene cuenta: usa "Entrar".','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/invalid-email':'El correo no es válido.','auth/popup-closed-by-user':'Se cerró la ventana de Google antes de terminar.','auth/unauthorized-domain':'Este dominio no está autorizado en Firebase.'}[e&&e.code]||('No se pudo completar: '+((e&&e.message)||'error')));
-  $('gGoogle').addEventListener('click',()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$('gMsg').textContent=errTxt(e)));
+  $('gGoogle').addEventListener('click',()=>auth.signInWithPopup((()=>{const g=new firebase.auth.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});return g})()).catch(e=>$('gMsg').textContent=errTxt(e)));
   $('gToggle').addEventListener('click',()=>{registrando=!registrando;$('gNombre').hidden=!registrando;$('gNombre').required=registrando;$('gSubmit').textContent=registrando?'Crear cuenta':'Entrar';$('gToggle').textContent=registrando?'Ya tengo cuenta':'Crear cuenta';$('gPass').autocomplete=registrando?'new-password':'current-password'});
   $('gForm').addEventListener('submit',async ev=>{ev.preventDefault();const em=$('gEmail').value.trim(),pw=$('gPass').value;
     try{if(registrando){const c=await auth.createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:$('gNombre').value.trim()});try{await c.user.sendEmailVerification()}catch(e){}await ensureMember(c.user)}else await auth.signInWithEmailAndPassword(em,pw)}
@@ -912,7 +912,7 @@ fetch('modelo.json').then(r=>r.json()).then(m=>{M=m;prepModel();if(window.THREE&
     if(!u){$('userBox').replaceChildren();showGate('login','Inicia sesión para ver el tablero y capturar avance.');return}
     let perfil;try{perfil=await ensureMember(u)}catch(e){console.warn(e);showGate('pend',(e&&e.code==='permission-denied')?'Sin permiso en la base de datos (código: permission-denied). Revisa que las reglas de Firestore estén publicadas.':'No se pudo leer tu cuenta ('+((e&&e.code)||'error')+'). Recarga la página.');return}
     const box=$('userBox');const out=el('button','linkbtn','Salir');out.type='button';out.onclick=()=>auth.signOut();
-    box.replaceChildren(el('span',null,(perfil.nombre||u.email)+' · '+ROLES[perfil.rol]),out);
+    const who=el('span',null,(perfil.nombre||u.email)+' · '+ROLES[perfil.rol]);who.title=u.email||'';const em=el('span','who',' '+(u.email||''));box.replaceChildren(who,em,out);
     if(perfil.rol==='pendiente'){showGate('pend');return}
     gate.hidden=true;S.db=db;S.me=u.uid;S.meName=perfil.nombre||u.displayName||u.email;S.rol=perfil.rol;$('navUsuarios').hidden=!isAdm();
     const on=(q,f)=>unsubs.push(q.onSnapshot(f,e=>console.warn(e)));
