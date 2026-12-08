@@ -80,7 +80,7 @@ GitHub Pages no permite configurar encabezados HTTP, así que la protección va 
 ## 6. Medición (GoatCounter)
 
 - Se usa GoatCounter (gratuito, sin cookies ni datos personales). No agregar Google Analytics, píxeles de Meta ni otros rastreadores.
-- En `/dro/` el código de la cuenta está en la constante `CODIGO` dentro de `index.html`. El medidor solo corre en `grupoalaris.mx`; la copia descargada no envía nada. Conservar ese comportamiento.
+- Cuenta: `grupoalaris` (panel en https://grupoalaris.goatcounter.com). Lleva medidor: inicio, `/recursos/`, `/dro/` y `/privacidad/`. En las tres primeras el código está en la constante `CODIGO` del script de medición; en `/recursos/` cada descarga se cuenta como evento `descarga-<nombre-del-pdf>`. Los tableros de clientes no llevan medidor. El medidor solo corre en `grupoalaris.mx`; la copia descargada no envía nada. Conservar ese comportamiento.
 - Los eventos existentes (descargas, pestañas, municipio, fichas, lista de control) no se renombran sin avisar, porque se pierde el histórico.
 
 ## 7. Rendimiento

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://grupoalaris.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://docs.google.com https://grupoalaris.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Recursos para arquitectos · Grupo Alaris</title>
 <meta name="description" content="Normativa sin tecnicismos, checklists descargables y construcción virtual para arquitectos, estudiantes y aspirantes a DRO en Puebla.">
@@ -93,6 +93,18 @@ footer{padding:32px 0 48px;font-size:.875rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px}
 footer a{color:var(--muted)}
 </style>
+<script>
+/* Medición GoatCounter (sin cookies). Solo cuenta en grupoalaris.mx. */
+(function(){
+  var CODIGO = "grupoalaris";
+  var h = location.hostname;
+  if (h !== "grupoalaris.mx" && h !== "www.grupoalaris.mx") return;
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + CODIGO + ".goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -323,6 +335,7 @@ footer a{color:var(--muted)}
     var a = document.createElement("a");
     a.href = url(r); a.download = r + ".pdf";
     document.body.appendChild(a); a.click(); a.remove();
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "descarga-" + r, title: "Descarga: " + r, event: true }); } catch(e){}
   }
   function registrado(){ try { return localStorage.getItem(CLAVE) === "1"; } catch(e){ return false; } }
 

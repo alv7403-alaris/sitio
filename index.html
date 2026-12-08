@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://grupoalaris.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; connect-src 'self' https://grupoalaris.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#201E1F">
 <title>Grupo Alaris · Construcción virtual y DRO en Puebla</title>
@@ -343,6 +343,18 @@ footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap
 .rec-band h2{max-width:20ch;font-size:clamp(28px,3.6vw,44px)}
 @media (max-width:900px){.rec-grid{grid-template-columns:1fr;gap:16px}}
 </style>
+<script>
+/* Medición GoatCounter (sin cookies). Solo cuenta en grupoalaris.mx. */
+(function(){
+  var CODIGO = "grupoalaris";
+  var h = location.hostname;
+  if (h !== "grupoalaris.mx" && h !== "www.grupoalaris.mx") return;
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + CODIGO + ".goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
