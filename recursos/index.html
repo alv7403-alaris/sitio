@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Recursos para arquitectos · Grupo Alaris</title>
+<meta name="description" content="Normativa sin tecnicismos, checklists descargables y construcción virtual para arquitectos, estudiantes y aspirantes a DRO en Puebla.">
+<link rel="canonical" href="https://grupoalaris.mx/recursos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Grupo Alaris">
+<meta property="og:title" content="Recursos para arquitectos · Grupo Alaris">
+<meta property="og:description" content="Normativa sin tecnicismos, checklists descargables y construcción virtual. Por el Arq. Alfonso Leal Vargas.">
+<meta property="og:url" content="https://grupoalaris.mx/recursos/">
+<meta property="og:image" content="https://grupoalaris.mx/og-alaris.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#201E1F;--panel:#2A2728;--line:#3D393A;--ink:#EDEAE4;--muted:#A8A29A;--accent:#D1AE6C;--red-text:#FF5A5F;--red-fill:#C8252B;--rojo:#EC3237;--oro:#D1AE6C;--negro:#201E1F;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#EDEAE4;--panel:#E2DED6;--line:#CFC9BF;--ink:#201E1F;--muted:#5B5652;--accent:#7A5F2A;--red-text:#B8161C;color-scheme:light}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--oro);color:var(--negro);padding:10px 16px;font-weight:600;text-decoration:none;border-radius:4px}
+.skip:focus{top:12px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+@media (min-width:600px){.wrap{width:min(1200px,100% - 48px)}}
+@media (min-width:900px){.wrap{width:min(1200px,100% - 64px)}}
+/* barra */
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:800;font-variation-settings:"wdth" 125;font-size:1.125rem;letter-spacing:.5px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand span{color:var(--rojo)}
+.nav ul{display:flex;flex-wrap:wrap;list-style:none;gap:4px 20px;font-size:.9375rem}
+.nav ul a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}
+/* portada */
+header.hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 .8125rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--rojo)}
+h1{font-weight:800;font-variation-settings:"wdth" 115;font-size:clamp(2.25rem,6vw,4rem);line-height:1.02;letter-spacing:-1px;max-width:18ch;text-wrap:balance}
+.lead{margin-top:20px;max-width:62ch;color:var(--muted);font-size:1.125rem}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:4px;font-weight:600;text-decoration:none;font-family:Archivo,sans-serif;cursor:pointer;font-size:1rem;border:0}
+.btn.primary{background:var(--oro);color:var(--negro)}
+.btn.ghost{border:1px solid var(--accent);color:var(--accent);background:transparent}
+/* secciones */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.1;max-width:22ch}
+.sub{margin-top:12px;color:var(--muted);max-width:68ch}
+.grid{display:grid;gap:16px;margin-top:32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:1.25rem;font-weight:800;line-height:1.2}
+.card p{color:var(--muted);font-size:.9375rem}
+.tag{font:500 .75rem "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card .btn{margin-top:auto;align-self:flex-start}
+.notas{display:grid;gap:0;margin-top:32px;border-top:1px solid var(--line)}
+.nota{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.nota{grid-template-columns:200px 1fr;gap:32px}}
+.nota time{font:500 .875rem "IBM Plex Mono",monospace;color:var(--muted)}
+.nota h3{font-size:1.375rem;font-weight:800;line-height:1.2}
+.nota p{color:var(--muted);max-width:68ch;margin-top:6px}
+.nota .fuente{font-size:.875rem;margin-top:8px}
+.normas{display:grid;gap:12px;margin-top:24px;list-style:none;max-width:780px}
+.normas li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 16px;background:var(--panel);border-radius:4px;font-size:.9375rem}
+.normas span:last-child{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.8125rem;white-space:nowrap}
+@media (max-width:599px){.normas li{grid-template-columns:1fr}}
+.redes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;list-style:none}
+.aviso{margin-top:16px;font-size:.875rem;color:var(--muted);max-width:68ch}
+/* diálogo de descarga */
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:28px;width:min(480px,calc(100% - 32px));margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{font-size:1.5rem}
+form{display:grid;gap:14px;margin-top:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.9375rem}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 12px}
+.check{display:grid;grid-template-columns:24px 1fr;gap:10px;font-weight:400;font-size:.875rem;align-items:start}
+.check input{min-height:20px;width:20px;height:20px;margin-top:2px}
+.err{color:var(--red-text);font-size:.875rem;min-height:1.2em}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.listo{display:none}
+[hidden]{display:none!important}
+footer{padding:32px 0 48px;font-size:.875rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="/">GRUPO ALARIS<span aria-hidden="true">.</span></a>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="#descargables">Descargables</a></li>
+      <li><a href="#normativa">Normativa</a></li>
+      <li><a href="#normas">Normas vigentes</a></li>
+      <li><a href="/dro/">Cuaderno del DRO</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="contenido">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Recursos</p>
+    <h1>Diseña con método, modela como se construye, firma bajo norma.</h1>
+    <p class="lead">Checklists, normativa explicada sin tecnicismos y construcción virtual aplicada a obra. Para arquitectos, estudiantes y aspirantes a DRO. Por el Arq. Alfonso Leal Vargas, especialista en construcción virtual.</p>
+    <div class="chips">
+      <a class="btn primary" href="#descargables">Ver descargables</a>
+      <a class="btn ghost" href="#normativa">Leer la normativa</a>
+    </div>
+  </div>
+</header>
+
+<section id="descargables" aria-labelledby="t-desc">
+  <div class="wrap">
+    <p class="eyebrow">Descargables</p>
+    <h2 id="t-desc">Checklists para imprimir y usar en tu proyecto</h2>
+    <p class="sub">PDF de una o dos hojas, con el artículo de cada punto. Te pedimos tu correo para mandarte los nuevos cuando salgan.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Normativa · Puebla capital</span>
+        <h3>¿Tu obra necesita licencia y DRO?</h3>
+        <p>Cuatro pasos para saber si tu obra no necesita licencia, si es obra menor, si lleva firma de DRO o si ya es obra mayor. COREMUN, Arts. 1089 a 1095.</p>
+        <button class="btn primary" type="button" data-recurso="checklist-licencia-dro-puebla" data-titulo="¿Tu obra necesita licencia y DRO?">Descargar PDF</button>
+      </article>
+      <article class="card">
+        <span class="tag">Proceso de diseño</span>
+        <h3>Los 7 estudios antes de trazar la primera línea</h3>
+        <p>Terreno, norma y usuario. Lo que deberías tener antes de dibujar, y cómo pasar del brief al concepto sin esperar la inspiración.</p>
+        <button class="btn primary" type="button" data-recurso="checklist-7-estudios" data-titulo="Los 7 estudios antes de trazar">Descargar PDF</button>
+      </article>
+      <article class="card">
+        <span class="tag">Construcción virtual · Revit</span>
+        <h3>El muro modelado como se construye</h3>
+        <p>Tipo de muro por capas, materiales y cálculo de materiales desde el modelo. Con los menús de Revit en español.</p>
+        <button class="btn primary" type="button" data-recurso="checklist-muro-revit" data-titulo="El muro modelado como se construye">Descargar PDF</button>
+      </article>
+      <article class="card">
+        <span class="tag">Para DRO en activo · beta</span>
+        <h3>Cuaderno del DRO</h3>
+        <p>Lista de control por fase, reporte de validación del proyecto ejecutivo y carta responsiva. Herramienta en línea, gratuita mientras está en beta.</p>
+        <a class="btn ghost" href="/dro/">Abrir el Cuaderno</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="normativa" aria-labelledby="t-norm">
+  <div class="wrap">
+    <p class="eyebrow">Normativa sin tecnicismos</p>
+    <h2 id="t-norm">Lo que publicamos en redes, con sus fuentes</h2>
+    <p class="sub">Cada publicación con el artículo exacto que la respalda. Las más recientes van primero.</p>
+    <div class="notas">
+      <article class="nota" data-fecha="2026-12-18">
+        <time datetime="2026-12-18">18 dic 2026</time>
+        <div>
+          <h3>Firmar no es supervisar</h3>
+          <p>El COREMUN enumera las obligaciones del Director Responsable de Obra. Cinco que conviene tener presentes: revisar que el proyecto ejecutivo esté completo, colocar el letrero de obra de 90 × 60 cm, vigilar que se construya lo autorizado, llevar la bitácora al día y supervisar la obra mínimo una vez a la semana.</p>
+          <p class="fuente">Fuente: Art. 679 fr. I, III, VI, VII y VIII, COREMUN Puebla (última reforma P.O. 10 de diciembre de 2025). Para llevarlo a la práctica: <a href="/dro/">Cuaderno del DRO</a>.</p>
+        </div>
+      </article>
+      <article class="nota" data-fecha="2026-12-16">
+        <time datetime="2026-12-16">16 dic 2026</time>
+        <div>
+          <h3>Un muro no es una línea gruesa</h3>
+          <p>En obra, un muro son varias partidas: el block, el aplanado de cada cara y el acabado final. Si en Revit lo modelas como un muro genérico sin capas, tu cuantificación tiene una sola partida y el presupuesto, huecos.</p>
+          <p class="fuente">Lleva el paso a paso: <a href="#descargables">checklist del muro modelado como se construye</a>.</p>
+        </div>
+      </article>
+      <article class="nota" data-fecha="2026-12-14">
+        <time datetime="2026-12-14">14 dic 2026</time>
+        <div>
+          <h3>Un plano que se interpreta no es un plano</h3>
+          <p>Un plano es un instructivo: claro, preciso, que no se preste a confusiones y que no deje espacio a la interpretación de quien lo ejecuta. Cada «le pusimos así» en obra es una decisión que tomó alguien que no diseñó, no presupuestó y no va a firmar.</p>
+        </div>
+      </article>
+      <article class="nota" data-fecha="2026-12-11">
+        <time datetime="2026-12-11">11 dic 2026</time>
+        <div>
+          <h3>¿Tu remodelación necesita DRO?</h3>
+          <p>En Puebla capital, «obra menor» no siempre significa «sin DRO». Pintar o reponer pisos interiores no requiere licencia; una vivienda nueva o una ampliación de hasta 50 m² es obra menor, pero lleva la firma de un DRO; de 50 m² en adelante ya es obra mayor.</p>
+          <p class="fuente">Fuente: Arts. 1089, 1092, 1093 y 1095, COREMUN Puebla (última reforma P.O. 10 de diciembre de 2025). Revísalo paso a paso con el <a href="#descargables">checklist de licencia y DRO</a>.</p>
+        </div>
+      </article>
+      <article class="nota" data-fecha="2026-12-09">
+        <time datetime="2026-12-09">9 dic 2026</time>
+        <div>
+          <h3>La inspiración no llega. La información, sí.</h3>
+          <p>El papel en blanco no es falta de talento: es falta de datos. Antes de trazar la primera línea, siete estudios sobre el terreno, la norma y el usuario. Y la IA ayuda: pídele el análisis, no el diseño.</p>
+          <p class="fuente">Descarga la lista: <a href="#descargables">los 7 estudios antes de trazar</a>.</p>
+        </div>
+      </article>
+      <article class="nota" data-fecha="2026-12-07">
+        <time datetime="2026-12-07">7 dic 2026</time>
+        <div>
+          <h3>La inspiración es un mito</h3>
+          <p>Diseñar sin conocer el terreno, el uso de suelo, el asoleamiento, el reglamento y a la gente que va a habitar el espacio no es esperar inspiración: es diseñar a ciegas. Brief, insight, concepto, propuesta. Método, no musas.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="normas" aria-labelledby="t-normas">
+  <div class="wrap">
+    <p class="eyebrow">Normas vigentes</p>
+    <h2 id="t-normas">La carpeta de donde salen todas las citas</h2>
+    <p class="sub">Los documentos oficiales que usamos, en su versión vigente. Cuando hay una reforma, la versión anterior pasa a la subcarpeta Histórico.</p>
+    <ul class="normas">
+      <li><span>Código Reglamentario para el Municipio de Puebla (COREMUN)</span><span>P.O. 10/12/2025</span></li>
+      <li><span>Ley de Construcciones para el Estado y Municipios de Puebla</span><span>21/02/2024</span></li>
+      <li><span>Reglamento de Construcciones de San Andrés Cholula</span><span>28/03/2017</span></li>
+      <li><span>Reglamento de Obras Públicas y Desarrollo Urbano y Rural de San José Chiapa</span><span>vigente</span></li>
+      <li><span>Ley de Fraccionamientos y Acciones Urbanísticas del Estado de Puebla</span><span>05/04/2024</span></li>
+      <li><span>Ley de Movilidad y Seguridad Vial del Estado de Puebla</span><span>18/06/2025</span></li>
+      <li><span>Norma Técnica Complementaria para el Proyecto Arquitectónico y Código de Edificación de Vivienda</span><span>—</span></li>
+    </ul>
+    <div class="chips"><a class="btn primary" href="https://drive.google.com/drive/folders/1dVLuqbXHFu1m_Mz3f_sb9C9NP8CwRSxK" target="_blank" rel="noopener noreferrer">Abrir la carpeta de normas</a></div>
+    <p class="aviso">Copias de consulta. El texto con validez legal es el publicado en el Periódico Oficial del Estado de Puebla; confirma siempre con la autoridad de tu municipio.</p>
+  </div>
+</section>
+
+<section id="redes" aria-labelledby="t-redes">
+  <div class="wrap">
+    <p class="eyebrow">Cada semana</p>
+    <h2 id="t-redes">Sígueme: lunes, miércoles y viernes a las 18:00</h2>
+    <ul class="redes">
+      <li><a class="btn ghost" href="https://www.instagram.com/arq.alfonsoleal/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a class="btn ghost" href="https://www.tiktok.com/@arq.alfonso.leal" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+      <li><a class="btn ghost" href="https://www.facebook.com/136266612900035" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+      <li><a class="btn ghost" href="https://www.linkedin.com/in/alfonso-leal-vargas-040936164/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+    <p class="aviso">¿Vas a construir? Grupo Alaris construye tu obra en virtual antes de construirla en campo. <a href="/#revision">Solicita la revisión gratuita de tu proyecto</a>.</p>
+  </div>
+</section>
+</main>
+
+<dialog id="descarga" aria-labelledby="d-titulo">
+  <div class="pedir">
+    <h2 id="d-titulo">Descarga el checklist</h2>
+    <p class="sub" id="d-recurso"></p>
+    <form id="f-descarga" novalidate>
+      <label for="f-nombre">Nombre
+        <input id="f-nombre" name="nombre" autocomplete="name" required>
+      </label>
+      <label for="f-correo">Correo electrónico
+        <input id="f-correo" name="correo" type="email" autocomplete="email" required>
+      </label>
+      <label for="f-perfil">Eres…
+        <select id="f-perfil" name="perfil" required>
+          <option value="">Elige una opción</option>
+          <option>Estudiante de arquitectura</option>
+          <option>Arquitecto(a)</option>
+          <option>DRO o aspirante a DRO</option>
+          <option>Ingeniero(a) civil</option>
+          <option>Desarrollador o inversionista</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label class="check" for="f-acepto"><input id="f-acepto" name="acepto" type="checkbox" required><span>Acepto el <a href="/privacidad/" target="_blank" rel="noopener noreferrer">aviso de privacidad</a> y recibir por correo nuevos recursos. Puedo darme de baja cuando quiera.</span></label>
+      <p class="err" id="f-error" role="alert"></p>
+      <div class="acciones">
+        <button class="btn ghost" type="button" data-cerrar>Cancelar</button>
+        <button class="btn primary" type="submit">Descargar</button>
+      </div>
+    </form>
+  </div>
+  <div class="listo" role="status">
+    <h2>¡Listo!</h2>
+    <p class="sub">Tu descarga empezó. Si no se abrió, usa este enlace:</p>
+    <div class="acciones" style="margin-top:20px;justify-content:flex-start">
+      <a class="btn primary" id="d-enlace" href="#" download>Descargar PDF</a>
+      <button class="btn ghost" type="button" data-cerrar>Cerrar</button>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Grupo Alaris</span>
+    <a href="mailto:contacto@grupoalaris.mx">contacto@grupoalaris.mx</a>
+    <span>222 618 4760</span>
+    <span>Privada 63 D Oriente 1409 Int. 1A, Villa Universitaria, C.P. 72589, Puebla, Pue.</span>
+    <a href="/privacidad/">Aviso de privacidad</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Formulario de Google para guardar los correos. Mientras "accion" esté vacía,
+  // la descarga es directa (no se guarda nada).
+  var FORM = {
+    accion: "",              // https://docs.google.com/forms/d/e/<ID>/formResponse
+    campos: { nombre: "", correo: "", perfil: "", recurso: "" }  // entry.123456789
+  };
+  var CLAVE = "alaris-registro";
+
+  // Oculta las notas con fecha futura (se publican en redes ese día).
+  var hoy = new Date().toISOString().slice(0,10);
+  document.querySelectorAll(".nota[data-fecha]").forEach(function(n){
+    if (n.getAttribute("data-fecha") > hoy) n.hidden = true;
+  });
+
+  var dlg = document.getElementById("descarga");
+  var form = document.getElementById("f-descarga");
+  var err = document.getElementById("f-error");
+  var enlace = document.getElementById("d-enlace");
+  var actual = null, disparador = null;
+
+  function url(r){ return "/recursos/descargas/" + r + ".pdf"; }
+  function bajar(r){
+    var a = document.createElement("a");
+    a.href = url(r); a.download = r + ".pdf";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function registrado(){ try { return localStorage.getItem(CLAVE) === "1"; } catch(e){ return false; } }
+
+  function abrir(btn){
+    actual = btn.getAttribute("data-recurso"); disparador = btn;
+    if (registrado()) { bajar(actual); return; }
+    document.getElementById("d-recurso").textContent = btn.getAttribute("data-titulo");
+    dlg.querySelector(".pedir").style.display = "";
+    dlg.querySelector(".listo").style.display = "none";
+    err.textContent = "";
+    if (typeof dlg.showModal === "function") { dlg.showModal(); document.getElementById("f-nombre").focus(); }
+    else { bajar(actual); }
+  }
+  function cerrar(){ if (dlg.open) dlg.close(); if (disparador) disparador.focus(); }
+
+  document.querySelectorAll("[data-recurso]").forEach(function(b){ b.addEventListener("click", function(){ abrir(b); }); });
+  dlg.querySelectorAll("[data-cerrar]").forEach(function(b){ b.addEventListener("click", cerrar); });
+  dlg.addEventListener("close", function(){ if (disparador) disparador.focus(); });
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nombre = form.nombre.value.trim(), correo = form.correo.value.trim(), perfil = form.perfil.value;
+    if (!nombre) { err.textContent = "Escribe tu nombre."; form.nombre.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) { err.textContent = "Escribe un correo válido."; form.correo.focus(); return; }
+    if (!perfil) { err.textContent = "Elige qué haces."; form.perfil.focus(); return; }
+    if (!form.acepto.checked) { err.textContent = "Para descargar, acepta el aviso de privacidad."; form.acepto.focus(); return; }
+    if (FORM.accion) {
+      var datos = new URLSearchParams();
+      datos.append(FORM.campos.nombre, nombre);
+      datos.append(FORM.campos.correo, correo);
+      datos.append(FORM.campos.perfil, perfil);
+      datos.append(FORM.campos.recurso, actual);
+      fetch(FORM.accion, { method: "POST", mode: "no-cors", body: datos }).catch(function(){});
+    }
+    try { localStorage.setItem(CLAVE, "1"); } catch(e){}
+    enlace.href = url(actual); enlace.setAttribute("download", actual + ".pdf");
+    dlg.querySelector(".pedir").style.display = "none";
+    dlg.querySelector(".listo").style.display = "block";
+    enlace.focus();
+    bajar(actual);
+  });
+})();
+</script>
+</body>
+</html>

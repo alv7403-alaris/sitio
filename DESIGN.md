@@ -108,7 +108,7 @@ Una sola familia de sistema para todo el sitio (hoy hay cuatro; unificar al toca
 - **Tabla de datos**: encabezado con `<th scope="col">`, filas alternas con `--panel`, cifras alineadas a la derecha.
 - **Banner de beta** (/dro/, revisión de proyecto): franja superior `--panel` con borde izquierdo `--accent`, texto "Versión beta" y liga a contacto@grupoalaris.mx.
 - **Visor 3D** (.glb): siempre con texto alternativo y liga de descarga o imagen fija para quien no pueda usar el visor.
-- **Pie de página**: Grupo Alaris · tel. 221 329 6868 · contacto@grupoalaris.mx · Privada 63 D Oriente 1409 Int. 1A, Villa Universitaria, C.P. 72589, Puebla, Pue.
+- **Pie de página**: Grupo Alaris · tel. 222 618 4760 · contacto@grupoalaris.mx · Privada 63 D Oriente 1409 Int. 1A, Villa Universitaria, C.P. 72589, Puebla, Pue.
 
 ## 6. Imágenes
 

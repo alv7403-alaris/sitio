@@ -25,6 +25,8 @@ Léelo completo antes de cualquier cambio. El diseño visual está en `DESIGN.md
 | `/cv/` | CV del Arq. Leal + PDF | |
 | `/socios/` | Alianzas (PICAGED, LBI Group, ITASA) | BEKOSA ya no forma parte: no volver a agregarla |
 | `/dro/` | Cuaderno del DRO (beta) + `kit-normativa.zip` | Lleva GoatCounter; ver sección 6 |
+| `/recursos/` | Recursos para el público de redes (arquitectos, estudiantes, aspirantes a DRO): checklists PDF en `/recursos/descargas/`, notas de normativa con fuente, liga a la carpeta NORMAS de Drive, redes | Descargas piden nombre, correo y perfil (constante `FORM` = Google Form); las notas con `data-fecha` futura se ocultan hasta ese día |
+| `/privacidad/` | Aviso de privacidad (datos de descargas) | |
 | `/9y13/`, `/arboleda/`, `/depas/modelo/` | Páginas de proyecto con visor 3D (.glb) | |
 | `/sitio/…` | Tableros privados para clientes (DEPAS, UMMANA, revisión de proyecto) | Excluidos en `robots.txt` |
 | `/panel/` | Panel de proyectos del Director: acceso único a tableros, modelos y carpetas | Ligas cifradas con contraseña (PBKDF2-SHA256 + AES-GCM, igual que `/socios/`); `noindex`. Al agregar un proyecto se regenera el cofre |
