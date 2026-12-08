@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Obra · Grupo Alaris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#201E1F;--panel:#2A2728;--line:#3D393A;--ink:#EDEAE4;--muted:#A8A29A;
+  --accent:#D1AE6C;--red-text:#FF5A5F;--red-fill:#C8252B;--rojo:#EC3237;--oro:#D1AE6C;--negro:#201E1F;
+  --ok:#7FB77E;--warn:#E0A44B;
+  --f-disp:"Archivo","Arial Narrow",Arial,sans-serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{font-size:112.5%} /* 18 px: lectura cómoda para el dueño de la obra */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media(min-width:600px){.wrap{padding:0 24px}}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.marca{font-family:var(--f-disp);font-weight:800;letter-spacing:.04em;font-size:1rem;text-decoration:none;color:var(--ink)}
+.marca b{color:var(--rojo)}
+.marca span{color:var(--muted);font-weight:500}
+.user{margin-left:auto;display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.875rem}
+button,.btn{font:inherit;font-weight:600;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:12px 18px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{border-color:var(--accent)}
+.btn-p{background:var(--oro);color:var(--negro);border-color:var(--oro)}
+.btn-p:hover{background:#E0C285}
+.linkbtn{background:none;border:0;color:var(--accent);padding:6px;min-height:40px;text-decoration:underline;font-weight:500}
+h1,h2,h3{font-family:var(--f-disp);line-height:1.15;margin:0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* acceso */
+#gate{padding:48px 0}
+#gate .box{max-width:440px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px}
+#gate h1{font-size:1.75rem;margin-bottom:8px}
+#gate label{display:block;font-weight:500;margin:14px 0 6px}
+#gate input{width:100%;font:inherit;padding:12px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+#gate .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#gate .row button{flex:1}
+.msg{color:var(--red-text);min-height:1.4em;margin:10px 0 0}
+
+/* vista del dueño */
+.hero{padding:28px 0 8px}
+.fecha{color:var(--muted);margin:0 0 6px}
+.fecha::first-letter{text-transform:uppercase}
+.obra-nom{color:var(--accent);font-family:var(--f-disp);font-weight:700;font-size:1.125rem;margin:0 0 14px}
+.veredicto{font-size:clamp(2rem,7vw,3rem);font-weight:800;display:flex;align-items:center;gap:14px}
+.dot{width:22px;height:22px;border-radius:50%;flex:none}
+.frase{font-size:1.25rem;max-width:40ch;margin:12px 0 20px}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+.acciones .btn,.acciones button{flex:1 1 220px}
+.cards{display:grid;gap:16px;margin:28px 0}
+@media(min-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
+.card h2{font-size:1.125rem;color:var(--muted);font-weight:700;margin-bottom:10px}
+.big{font-family:var(--f-disp);font-weight:800;font-size:2.75rem;line-height:1.05}
+.sub{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+.bar{position:relative;height:18px;background:var(--bg);border:1px solid var(--line);border-radius:4px;margin:16px 0 6px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--oro)}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink)}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}
+.leyenda span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px;background:var(--oro)}
+.leyenda span.prog::before{width:3px;background:var(--ink)}
+dl.desg{margin:14px 0 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+dl.desg dt{color:var(--muted)}
+dl.desg dd{margin:0;text-align:right;font-family:var(--f-mono)}
+section.blk{margin:32px 0}
+section.blk>h2{font-size:1.5rem;margin-bottom:6px}
+section.blk>p.muted{margin:0 0 14px}
+ul.compras{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.compras li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}
+ul.compras .ins{font-weight:600;font-size:1.05rem}
+ul.compras .cant{font-family:var(--f-mono);font-size:1.125rem;text-align:right}
+ul.compras .cuando{font-size:.9rem;color:var(--muted)}
+ul.compras .monto{font-family:var(--f-mono);color:var(--muted);text-align:right;font-size:.9rem}
+@media(max-width:599px){ul.compras li{grid-template-columns:1fr}ul.compras .cant,ul.compras .monto{text-align:left}ul.compras .monto:empty{display:none}}
+ul.compras .tag{display:table;margin:0 0 6px}
+#bTodas{margin-top:12px}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:999px;margin-right:8px;vertical-align:1px}
+.tag.late{background:var(--red-fill);color:#fff}
+.tag.next{background:var(--line);color:var(--ink)}
+.vacio{background:var(--panel);border:1px dashed var(--line);border-radius:8px;padding:18px;color:var(--muted)}
+.curva{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.curva svg{width:100%;height:auto;display:block}
+.curva text{font-family:var(--f-body);font-size:13px;fill:var(--muted)}
+.mas{margin:32px 0 48px;display:flex;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;padding:20px 0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="/obra/"><b>ALARIS</b> <span>· Obra</span></a>
+  <div class="user" id="userBox"></div>
+</div></header>
+
+<main id="gate" class="wrap" hidden>
+  <div class="box">
+    <h1 id="gTit">Entrar</h1>
+    <p class="muted" id="gTxt">Inicia sesión para ver cómo va tu obra.</p>
+    <div id="gLogin">
+      <button type="button" class="btn-p" id="gGoogle" style="width:100%">Entrar con Google</button>
+      <p class="muted" style="text-align:center;margin:16px 0 0">o con correo</p>
+      <label for="gEmail">Correo</label><input id="gEmail" type="email" autocomplete="email">
+      <label for="gPass">Contraseña</label><input id="gPass" type="password" autocomplete="current-password">
+      <div class="row"><button type="button" id="gIn">Entrar</button><button type="button" id="gNew">Crear cuenta</button></div>
+      <button type="button" class="linkbtn" id="gReset">Olvidé mi contraseña</button>
+    </div>
+    <div id="gPend" hidden><button type="button" id="gOut">Cerrar sesión</button></div>
+    <p class="msg" id="gMsg" role="alert" aria-live="assertive"></p>
+  </div>
+</main>
+
+<main id="app" class="wrap" hidden>
+  <section class="hero" aria-labelledby="veredicto">
+    <p class="fecha" id="fecha"></p>
+    <p class="obra-nom" id="obraNom"></p>
+    <h1 class="veredicto" id="veredicto"><span class="dot" id="dot" aria-hidden="true"></span><span id="vTxt"></span></h1>
+    <p class="frase" id="frase"></p>
+    <div class="acciones">
+      <button type="button" class="btn-p" id="bVoz">▶ Escuchar resumen</button>
+      <a class="btn" id="bWa" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+    </div>
+  </section>
+
+  <div class="cards">
+    <article class="card" aria-labelledby="c1">
+      <h2 id="c1">¿Cuánto llevamos?</h2>
+      <div class="big" id="kAv"></div>
+      <div class="bar" role="img" id="kBar"><i id="kBarR"></i><b id="kBarP"></b></div>
+      <div class="leyenda"><span>Hecho</span><span class="prog">Lo que pedía el programa</span></div>
+      <p class="sub" id="kAvSub"></p>
+    </article>
+    <article class="card" aria-labelledby="c2">
+      <h2 id="c2">Dinero de esta semana</h2>
+      <div class="big mono" id="kSem"></div>
+      <p class="sub" id="kSemSub"></p>
+      <dl class="desg" id="kSemDes"></dl>
+    </article>
+    <article class="card" aria-labelledby="c3">
+      <h2 id="c3">Comprar la semana que entra</h2>
+      <div class="big mono" id="kCom"></div>
+      <p class="sub" id="kComSub"></p>
+    </article>
+  </div>
+
+  <section class="blk" aria-labelledby="t1">
+    <h2 id="t1">Qué hay que pedir</h2>
+    <p class="muted">En la unidad en que se compra. Primero lo atrasado.</p>
+    <ul class="compras" id="lCom"></ul>
+    <button type="button" id="bTodas" hidden></button>
+  </section>
+
+  <section class="blk" id="sReq" hidden aria-labelledby="t3">
+    <h2 id="t3">Esperan visto bueno</h2>
+    <p class="muted">Requisiciones del residente que nadie ha revisado.</p>
+    <ul class="compras" id="lReq"></ul>
+  </section>
+
+  <section class="blk" aria-labelledby="t2">
+    <h2 id="t2">Avance contra programa</h2>
+    <p class="muted">La línea punteada es lo que se planeó; la línea dorada es lo que se ha hecho.</p>
+    <div class="curva" id="curva"></div>
+  </section>
+
+  <div class="mas">
+    <a class="btn" id="bTab">Ver tablero completo</a>
+  </div>
+</main>
+
+<footer><div class="wrap">Grupo Alaris · Construcción virtual y control de obra · <span class="mono" id="pie"></span></div></footer>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+'use strict';
+/* ================= Obras dadas de alta =================
+   Los datos de cada obra (catálogo, programa, semanas, compras) se leen
+   del bloque <script id="data"> de su tablero completo: una sola fuente.
+   Lo capturado vive en Firestore: proyectos/{pid}/...                    */
+const OBRAS={
+  ummana:{nombre:'UMMANA Ampliación',clave:'ALR-2026-002',inicio:'2026-09-21',fin:'2027-04-15',tablero:'/ummana/'}
+};
+const FB={apiKey:"AIzaSyBDGTPF0zIokqDH7VKj6oYASmVRCL3Gt7M",authDomain:"grupo-alaris-obra.firebaseapp.com",projectId:"grupo-alaris-obra",storageBucket:"grupo-alaris-obra.firebasestorage.app",messagingSenderId:"439876810110",appId:"1:439876810110:web:481b62561a4ef861fdef2f"};
+
+const $=id=>document.getElementById(id);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const DAY=864e5;
+const money=v=>'$'+Math.round(v||0).toLocaleString('es-MX');
+const mM=v=>Math.abs(v)>=1e6?'$'+(v/1e6).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})+' M':money(v);
+const num=(v,d=2)=>(+v).toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>((v||0)*100).toLocaleString('es-MX',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+function voz$(v){v=Math.round(v||0);if(v>=1e6){const m=v/1e6;return m.toLocaleString('es-MX',{maximumFractionDigits:2})+(m<2&&m>=1&&Math.round(m*100)===100?' millón':' millones')+' de pesos'}
+  if(v>=1000)return Math.round(v/1000).toLocaleString('es-MX')+' mil pesos';return v+' pesos'}
+
+const Q=new URLSearchParams(location.search);
+const DEMO=Q.has('demo')&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const PID=OBRAS[Q.get('o')]?Q.get('o'):Object.keys(OBRAS)[0];
+
+let D, C, W, COMP, TOTAL, D0, TODAY, FIN, MAXD;
+const S={rol:null,avance:new Map(),compras:new Map(),bit:[],reqs:[]};
+let HIST=new Map();
+
+const iso2d=s=>s?Math.round((Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))-D0)/DAY):null;
+const d2date=d=>new Date(D0+d*DAY);
+const fdd=d=>{const x=d2date(d);return x.getUTCDate()+'-'+MES[x.getUTCMonth()]};
+const fddL=d=>{const x=d2date(d);return x.getUTCDate()+' de '+MESL[x.getUTCMonth()]};
+const isoTs2d=s=>{if(!s)return null;const x=new Date(s);return Math.floor((Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())-D0)/DAY)};
+
+/* ---------- cálculos (mismos criterios que el tablero completo) ---------- */
+function prep(){
+  C=D.C;COMP=D.COMP;D0=Date.UTC(+D.inicio.slice(0,4),+D.inicio.slice(5,7)-1,+D.inicio.slice(8,10));
+  const n=new Date();TODAY=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-D0)/DAY);
+  C.forEach(c=>{c.imp=c.q*c.pu;c.d0=iso2d(c.ini);c.d1=iso2d(c.fin)});
+  TOTAL=C.reduce((s,c)=>s+c.imp,0);
+  FIN=Math.max(...C.map(c=>c.d1).filter(v=>v!=null));MAXD=iso2d(D.fin);
+  W=D.SEM.map(a=>({s:a[0],ini:a[1],fin:a[2],mat:a[4],mo:a[5],eq:a[6],sub:a[7],cp:a[8],det:a[9]}));
+  W.forEach((w,i)=>{w.cd=w.mat+w.mo+w.eq+w.sub;w.d0=iso2d(w.ini);w.d1=iso2d(w.fin)});
+}
+function rebuildHist(){HIST=new Map();
+  [...S.bit].filter(b=>b.tipo==='avance'&&b.ref).sort((a,b)=>(a.at||'').localeCompare(b.at||'')).forEach(b=>{
+    if(!HIST.has(b.ref))HIST.set(b.ref,[]);HIST.get(b.ref).push([isoTs2d(b.at),+b.despues||0])})}
+function qAt(cid,t){
+  if(t>=TODAY){const a=S.avance.get(cid);return a?+a.q||0:0}
+  const h=HIST.get(cid);let q=0;if(h)for(const [d,v] of h){if(d<=t)q=v;else break}
+  if(!h){const a=S.avance.get(cid);if(a&&isoTs2d(a.at)<=t)q=+a.q||0}
+  return q}
+const progFrac=(c,t)=>c.d0==null||t<c.d0?0:t>=c.d1?1:(t-c.d0+1)/(c.d1-c.d0+1);
+function totals(t){let ej=0,pr=0;C.forEach(c=>{ej+=qAt(c.id,t)*c.pu;pr+=progFrac(c,t)*c.imp});return {ej,pr}}
+
+function lineas(){
+  const x=[...S.compras.entries()].filter(([k,v])=>v.x).map(([k,v])=>({id:k,ins:v.x.ins,u:v.x.u,q:+v.x.q||0,pres:'',qc:null,
+    ped:v.x.req?new Date(Date.parse(v.x.req)-7*DAY).toISOString().slice(0,10):null,pr:+v.x.pr||0,nc:false}));
+  return COMP.concat(x)}
+function estado(l){const r=S.compras.get(l.id)||{};if(l.nc)return 'ref';const rec=+r.rec||0,ped=+r.ped||0;
+  if(rec>=l.q*0.999&&l.q>0)return 'done';if(rec>0)return 'par';if(ped>0)return 'ped';
+  const pd=iso2d(l.ped);if(pd!=null&&TODAY>=pd)return 'late';return 'idle'}
+function cantCompra(l){
+  let p=(l.pres||'').split(' · ')[0].replace(/\s*\([^)]*\)/g,'').trim();
+  if(!l.qc||!p||/^cemento/i.test(p))return num(l.q,l.q%1?2:0)+' '+l.u;
+  p=p.charAt(0).toLowerCase()+p.slice(1);if(/^varilla /.test(p))p='varillas '+p.slice(8);
+  return num(l.qc,l.qc%1?1:0)+' '+p}
+/* ---------- resumen ---------- */
+function resumen(){
+  const t=Math.min(TODAY,FIN);const {ej,pr}=totals(t);const ra=ej/TOTAL,pa=pr/TOTAL,dif=ra-pa;
+  let tono,ver;
+  if(TODAY<0){tono='idle';ver='La obra aún no empieza'}
+  else if(ra>=0.999){tono='ok';ver='Obra terminada'}
+  else if(dif>=-0.01){tono='ok';ver=dif>0.02?'Van adelantados':'Van a tiempo'}
+  else if(dif>=-0.05){tono='warn';ver='Van un poco atrasados'}
+  else{tono='bad';ver='Van atrasados'}
+  const iW=W.findIndex(w=>TODAY>=w.d0&&TODAY<=w.d1);const w=W[iW]||null;
+  const nwEnd=w?w.d1+7:TODAY+7;
+  const ls=lineas().map(l=>Object.assign({st:estado(l),pd:iso2d(l.ped)},l))
+    .filter(l=>l.st==='late'||(l.st==='idle'&&l.pd!=null&&l.pd<=nwEnd))
+    .sort((a,b)=>(a.st==='late'?0:1)-(b.st==='late'?0:1)||(a.pd-b.pd));
+  const comMonto=ls.reduce((s,l)=>s+l.q*(l.pr||0),0);
+  const late=ls.filter(l=>l.st==='late').length;
+  const reqs=S.reqs.filter(r=>r.estado==='enviada');
+  return {ra,pa,dif,ej,tono,ver,w,ls,comMonto,late,reqs,diasFin:FIN-TODAY}
+}
+function frase(R){
+  if(TODAY<0)return 'Arranca el '+fddL(Math.min(...C.map(c=>c.d0).filter(v=>v!=null)))+'.';
+  const a='Llevan '+pct(R.ra)+' de la obra; para hoy el programa pedía '+pct(R.pa)+'.';
+  return R.dif<-0.01?a+' Faltan '+mM((R.pa-R.ra)*TOTAL)+' de trabajo para ponerse al corriente.':a}
+const vozU=t=>t.replace(/m³/g,'metros cúbicos').replace(/m²/g,'metros cuadrados').replace(/\bkg\b/g,'kilos').replace(/(\d) m\b/g,'$1 metros').replace(/(\d),(\d{3})/g,'$1$2');
+const vozNom=t=>t.replace(/\s*f'c.*$/i,'').replace(/\s*\([^)]*\)/g,'').replace(/\s*fy=\d+/i,'').replace(/#(\d+)/,'del número $1').trim().toLowerCase();
+function textoVoz(R){
+  const p=v=>((v||0)*100).toLocaleString('es-MX',{maximumFractionDigits:0})+' por ciento';
+  let s='Obra '+D.nombre+'. '+R.ver+'. Llevan '+p(R.ra)+' de la obra y el programa pedía '+p(R.pa)+'. ';
+  if(R.w)s+='Esta semana se necesitan '+voz$(R.w.cd)+'. ';
+  if(R.ls.length){s+='Para la semana que entra hay que pedir '+R.ls.length+(R.ls.length===1?' material':' materiales')+', por unos '+voz$(R.comMonto)+'. ';
+    if(R.late)s+=R.late===1?'Uno ya va tarde: ':'Hay '+R.late+' que ya van tarde, entre ellos: ';
+    s+=R.ls.slice(0,3).map(l=>vozU(cantCompra(l))+' de '+vozNom(l.cl||l.ins)).join('; ')+'. '}
+  else s+='No hay compras pendientes para la semana que entra. ';
+  if(R.reqs.length)s+=(R.reqs.length===1?'Hay una requisición':'Hay '+R.reqs.length+' requisiciones')+' esperando visto bueno.';
+  return s}
+function textoWa(R){
+  const L=['*'+D.nombre+'* · '+fddL(TODAY),R.ver+'.','Avance: '+pct(R.ra)+' (programa: '+pct(R.pa)+')'];
+  if(R.w)L.push('Esta semana: '+money(R.w.cd)+' (materiales '+money(R.w.mat)+', mano de obra '+money(R.w.mo)+')');
+  if(R.ls.length){L.push('','*Pedir para la semana que entra:*');R.ls.slice(0,8).forEach(l=>L.push((l.st==='late'?'⚠ ':'• ')+cantCompra(l)+' · '+(l.cl||l.ins)));if(R.ls.length>8)L.push('… y '+(R.ls.length-8)+' más')}
+  if(R.reqs.length)L.push('',R.reqs.length+' requisición(es) esperando visto bueno.');
+  L.push('','Ver tablero: '+location.origin+'/obra/');
+  return L.join('\n')}
+
+/* ---------- pintar ---------- */
+function render(){
+  const R=resumen();
+  const n=new Date();$('fecha').textContent=DIAS[n.getDay()]+' '+n.getDate()+' de '+MESL[n.getMonth()]+' de '+n.getFullYear();
+  $('obraNom').textContent=D.nombre+' · '+D.clave;
+  $('vTxt').textContent=R.ver;
+  $('dot').style.background=R.tono==='ok'?'var(--ok)':R.tono==='warn'?'var(--warn)':R.tono==='bad'?'var(--red-text)':'var(--muted)';
+  $('frase').textContent=frase(R);
+  // tarjeta 1
+  $('kAv').textContent=pct(R.ra);
+  $('kBarR').style.width=Math.min(100,R.ra*100)+'%';$('kBarP').style.left='calc('+Math.min(100,R.pa*100)+'% - 1px)';
+  $('kBar').setAttribute('aria-label','Hecho '+pct(R.ra)+'; el programa pedía '+pct(R.pa));
+  $('kAvSub').textContent=mM(R.ej)+' hechos de '+mM(TOTAL)+(R.diasFin>0?' · faltan '+R.diasFin+' días de programa':'');
+  // tarjeta 2
+  const dd=$('kSemDes');dd.replaceChildren();
+  if(R.w){$('kSem').textContent=mM(R.w.cd);$('kSemSub').textContent='Según programa, semana '+R.w.s+' ('+fdd(R.w.d0)+' al '+fdd(R.w.d1)+')';
+    [['Materiales',R.w.mat],['Mano de obra',R.w.mo],['Equipo',R.w.eq],['Subcontratos',R.w.sub]].filter(x=>x[1]>0).forEach(([k,v])=>{dd.append(el('dt',null,k),el('dd',null,money(v)))})}
+  else{$('kSem').textContent='—';$('kSemSub').textContent='Hoy no cae dentro del programa de obra.'}
+  // tarjeta 3
+  $('kCom').textContent=R.ls.length?mM(R.comMonto):'Nada';
+  $('kComSub').textContent=R.ls.length?R.ls.length+(R.ls.length===1?' material':' materiales')+(R.late?' · '+R.late+' ya van tarde':''):'No hay compras pendientes para la semana que entra.';
+  // lista de compras
+  const ul=$('lCom');ul.replaceChildren();
+  if(!R.ls.length)ul.append(el('li','vacio','Nada pendiente de pedir. Todo lo de la semana que entra ya está pedido.'));
+  const N=S.todas?R.ls.length:Math.min(R.ls.length,6);
+  R.ls.slice(0,N).forEach(l=>{const li=el('li');
+    const a=el('div','ins');const tg=el('span','tag '+(l.st==='late'?'late':'next'),l.st==='late'?'Pedir ya':'Pedir antes del '+fdd(l.pd));a.append(tg,document.createTextNode(l.cl||l.ins));
+    li.append(a,el('div','cant',cantCompra(l)),el('div','cuando',l.fr||''),el('div','monto',l.pr?money(l.q*l.pr):''));ul.append(li)});
+  $('bTodas').hidden=R.ls.length<=6;$('bTodas').textContent=S.todas?'Ver menos':'Ver las '+R.ls.length+' compras';$('bTodas').onclick=()=>{S.todas=!S.todas;render()};
+  // requisiciones
+  $('sReq').hidden=!R.reqs.length;const ur=$('lReq');ur.replaceChildren();
+  R.reqs.forEach(r=>{const li=el('li');li.append(el('div','ins','Requisición '+(r.folio||'')),el('div','cant',(r.items||[]).length+' renglones'),el('div','cuando','Enviada por '+(r.porName||r.byName||'residente')+(r.at?' · '+new Date(r.at).toLocaleDateString('es-MX'):'')),el('div'));ur.append(li)});
+  curva();
+  $('bWa').href='https://wa.me/?text='+encodeURIComponent(textoWa(R));
+  $('bVoz').onclick=()=>hablar(textoVoz(R));
+  $('bTab').href=D.tablero;
+  $('pie').textContent=D.clave;
+  $('live').textContent=R.ver+'. '+frase(R);
+}
+function hablar(txt){
+  if(!('speechSynthesis' in window)){alert(txt);return}
+  const sy=window.speechSynthesis;if(sy.speaking){sy.cancel();$('bVoz').textContent='▶ Escuchar resumen';return}
+  const u=new SpeechSynthesisUtterance(txt);u.lang='es-MX';u.rate=0.95;
+  const v=sy.getVoices().find(v=>/^es[-_]MX/i.test(v.lang))||sy.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{$('bVoz').textContent='▶ Escuchar resumen'};
+  $('bVoz').textContent='■ Detener';sy.speak(u)}
+
+function curva(){
+  const t1=Math.max(FIN,MAXD||FIN),wv=720,hv=300,L=48,R=16,T=16,B=36,x=d=>L+(d/t1)*(wv-L-R),y=f=>T+(1-f)*(hv-T-B);
+  const P=[];for(let d=0;d<=t1;d+=7)P.push([d,totals(d).pr/TOTAL]);P.push([t1,totals(t1).pr/TOTAL]);
+  const Rr=[];if(TODAY>=0){for(const w of W){if(w.d1>=TODAY)break;Rr.push([w.d1,totals(w.d1).ej/TOTAL])}Rr.push([Math.min(TODAY,t1),totals(Math.min(TODAY,t1)).ej/TOTAL])}
+  const path=a=>a.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(' ');
+  let g='';for(const f of [0,.25,.5,.75,1])g+=`<line x1="${L}" x2="${wv-R}" y1="${y(f)}" y2="${y(f)}" stroke="var(--line)"/><text x="${L-8}" y="${y(f)+4}" text-anchor="end">${f*100} %</text>`;
+  let m='';for(let d=0;d<=t1;d++){const dt=d2date(d);if(dt.getUTCDate()===1)m+=`<text x="${x(d)}" y="${hv-12}" text-anchor="middle">${MES[dt.getUTCMonth()]}</text>`}
+  const tx=TODAY>=0&&TODAY<=t1?`<line x1="${x(TODAY)}" x2="${x(TODAY)}" y1="${T}" y2="${hv-B}" stroke="var(--muted)" stroke-dasharray="2 4"/><text x="${x(TODAY)}" y="${T+12}" text-anchor="middle" style="fill:var(--ink)">hoy</text>`:'';
+  const last=Rr[Rr.length-1];
+  $('curva').innerHTML=`<svg viewBox="0 0 ${wv} ${hv}" role="img" aria-label="Curva de avance: programado contra real">${g}${m}${tx}
+    <path d="${path(P)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>
+    ${Rr.length?`<path d="${path(Rr)}" fill="none" stroke="var(--oro)" stroke-width="4" stroke-linejoin="round"/><circle cx="${x(last[0])}" cy="${y(last[1])}" r="6" fill="var(--oro)"/>`:''}</svg>`}
+
+/* ---------- acceso y datos en vivo ---------- */
+function gate(modo,txt){$('app').hidden=true;$('gate').hidden=false;$('gLogin').hidden=modo!=='login';$('gPend').hidden=modo!=='pend';
+  $('gTit').textContent=modo==='login'?'Entrar':'Falta tu acceso';$('gTxt').textContent=txt||''}
+function errTxt(e){const c=(e&&e.code)||'';return ({'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No hay cuenta con ese correo.','auth/email-already-in-use':'Ese correo ya tiene cuenta; usa Entrar.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/invalid-email':'Revisa el correo.','auth/popup-closed-by-user':'Se cerró la ventana de Google.'})[c]||('No se pudo ('+(c||e.message||'error')+').')}
+
+let unsubs=[];
+function iniciar(){
+  firebase.initializeApp(FB);const auth=firebase.auth(),db=firebase.firestore(),P=db.doc('proyectos/'+PID);
+  const em=()=>$('gEmail').value.trim(),pw=()=>$('gPass').value;
+  $('gGoogle').onclick=async()=>{$('gMsg').textContent='';try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$('gMsg').textContent=errTxt(e)}};
+  $('gIn').onclick=async()=>{$('gMsg').textContent='';try{await auth.signInWithEmailAndPassword(em(),pw())}catch(e){$('gMsg').textContent=errTxt(e)}};
+  $('gNew').onclick=async()=>{$('gMsg').textContent='';try{await auth.createUserWithEmailAndPassword(em(),pw())}catch(e){$('gMsg').textContent=errTxt(e)}};
+  $('gReset').onclick=async()=>{if(!em()){$('gMsg').textContent='Escribe tu correo arriba.';return}try{await auth.sendPasswordResetEmail(em());$('gMsg').textContent='Te mandamos un correo para cambiar tu contraseña.'}catch(e){$('gMsg').textContent=errTxt(e)}};
+  $('gOut').onclick=()=>auth.signOut();
+  auth.onAuthStateChanged(async u=>{unsubs.forEach(f=>f());unsubs=[];$('userBox').replaceChildren();
+    if(!u){gate('login','Inicia sesión para ver cómo va tu obra.');return}
+    let perfil;
+    try{const ref=P.collection('miembros').doc(u.uid);const s=await ref.get();
+      if(s.exists)perfil=s.data();else{perfil={rol:'pendiente',nombre:u.displayName||'',email:u.email||'',creado:new Date().toISOString()};await ref.set(perfil)}}
+    catch(e){gate('pend','No se pudo leer tu cuenta ('+((e&&e.code)||'error')+'). Recarga la página.');return}
+    const out=el('button','linkbtn','Salir');out.type='button';out.onclick=()=>auth.signOut();
+    $('userBox').append(el('span',null,perfil.nombre||u.email),out);
+    if(!perfil.rol||perfil.rol==='pendiente'){gate('pend','Tu cuenta ('+u.email+') ya quedó registrada. El Arq. Alfonso Leal debe darte acceso; cuando lo haga, recarga esta página.');return}
+    S.rol=perfil.rol;$('gate').hidden=true;$('app').hidden=false;
+    let rq=false;const pint=()=>{if(rq)return;rq=true;requestAnimationFrame(()=>{rq=false;render()})};
+    const on=(col,fn)=>unsubs.push(P.collection(col).onSnapshot(sn=>{fn(sn);pint()},e=>console.warn(col,e)));
+    on('avance',sn=>{S.avance=new Map(sn.docs.map(d=>[d.id,d.data()]))});
+    on('compras',sn=>{S.compras=new Map(sn.docs.map(d=>[d.id,d.data()]))});
+    on('bitacora',sn=>{S.bit=sn.docs.map(d=>d.data());rebuildHist()});
+    on('requisiciones',sn=>{S.reqs=sn.docs.map(d=>Object.assign({id:d.id},d.data()))});
+    render()});
+}
+
+/* ---------- modo demostración (solo en la computadora, nunca en el sitio) ---------- */
+function demo(){
+  const t=TODAY-3;
+  C.forEach(c=>{const f=progFrac(c,t)*(c.p==='ESTRUCTURA'?0.82:1);if(f>0)S.avance.set(c.id,{q:+(c.q*f).toFixed(2),at:new Date().toISOString()})});
+  W.filter(w=>w.d1<TODAY).forEach(w=>C.forEach(c=>{const f=progFrac(c,w.d1)*(c.p==='ESTRUCTURA'?0.82:1);if(f>0)S.bit.push({tipo:'avance',ref:c.id,despues:c.q*f,at:d2date(w.d1).toISOString()})}));
+  rebuildHist();
+  lineas().forEach(l=>{const pd=iso2d(l.ped);if(pd!=null&&pd<TODAY-14)S.compras.set(l.id,{ped:l.q,rec:l.q})});
+  S.reqs=[{folio:'RQ-014',estado:'enviada',items:[1,2,3],porName:'Residente',at:new Date().toISOString()}];
+  $('gate').hidden=true;$('app').hidden=false;$('userBox').append(el('span',null,'Modo demostración'));render()}
+
+fetch(OBRAS[PID].tablero).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(h=>{
+  const m=/<script type="application\/json" id="data">([\s\S]*?)<\/script>/.exec(h);if(!m)throw new Error('sin datos');
+  D=Object.assign(JSON.parse(m[1]),OBRAS[PID],{pid:PID});prep();document.title=D.nombre+' · Obra · Grupo Alaris';DEMO?demo():iniciar()})
+  .catch(e=>{gate('pend','No se pudieron cargar los datos de la obra ('+e.message+').')});
+</script>
+</body>
+</html>
