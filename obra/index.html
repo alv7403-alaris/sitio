@@ -188,7 +188,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;pad
    del bloque <script id="data"> de su tablero completo: una sola fuente.
    Lo capturado vive en Firestore: proyectos/{pid}/...                    */
 const OBRAS={
-  ummana:{nombre:'UMMANA Ampliación',clave:'ALR-2026-002',inicio:'2026-09-21',fin:'2027-04-15',tablero:'/ummana/'}
+  ummana:{nombre:'UMMANA Ampliación',clave:'ALR-2026-002',inicio:'2026-09-21',fin:'2027-04-15',tablero:'/ummana/',
+    /* frente de compra (2 dígitos) → grupo de conceptos (prefijo de tk), para la compra implícita */
+    FRENTES:{'01':'CIM','02':'COL-PB','03':'LOS-PB','04':'COL-N1','05':'LOS-N1','06':'COL-N2','07':'LOS-N2','08':'COL-N3','09':'LOS-N3','10':'COL-N4','11':'LOS-N4','12':'COL-N5','13':'LOS-N5','20':'ALB-PB','21':'ALB-N1','22':'ALB-N2','23':'ALB-N3','24':'ALB-N4','25':'ALB-N5'}}
 };
 const FB={apiKey:"AIzaSyBDGTPF0zIokqDH7VKj6oYASmVRCL3Gt7M",authDomain:"grupo-alaris-obra.firebaseapp.com",projectId:"grupo-alaris-obra",storageBucket:"grupo-alaris-obra.firebasestorage.app",messagingSenderId:"439876810110",appId:"1:439876810110:web:481b62561a4ef861fdef2f"};
 
@@ -244,8 +246,21 @@ function lineas(){
   const x=[...S.compras.entries()].filter(([k,v])=>v.x).map(([k,v])=>({id:k,ins:v.x.ins,u:v.x.u,q:+v.x.q||0,pres:'',qc:null,
     ped:v.x.req?new Date(Date.parse(v.x.req)-7*DAY).toISOString().slice(0,10):null,pr:+v.x.pr||0,nc:false}));
   return COMP.concat(x)}
+/* Compra implícita: si los conceptos de ese frente ya se ejecutaron, su material llegó
+   aunque nadie lo haya capturado en compras. Así la alerta queda solo para lo que de verdad falta. */
+const MATERIAL=[[/varilla|armex|alambre|malla|anclaje/i,'Acero'],[/concreto|mortero|cemento/i,'Concreto'],[/cimbra|apuntalamiento|madera|triplay/i,'Cimbra'],[/vigueta|bovedilla/i,'Losa'],[/novablock|block|tabique/i,'Muros']];
+function fracFrente(l){
+  const fr=(D.FRENTES||{})[String(l.fr||'').slice(0,2)];if(!fr)return 0;
+  const grupo=C.filter(c=>String(c.tk||'').startsWith(fr+'-'));if(!grupo.length)return 0;
+  const m=MATERIAL.find(([re])=>re.test(l.ins||''));
+  let cs=m?grupo.filter(c=>c.ti===m[1]):[];
+  if(m&&m[1]==='Concreto'&&!cs.length)cs=grupo.filter(c=>/concreto|firme/i.test(c.cc||''));
+  if(!cs.length)cs=grupo;
+  const imp=cs.reduce((t,c)=>t+c.imp,0);if(!imp)return 0;
+  return cs.reduce((t,c)=>t+(+((S.avance.get(c.id)||{}).q)||0)*c.pu,0)/imp}
 function estado(l){const r=S.compras.get(l.id)||{};if(l.nc)return 'ref';const rec=+r.rec||0,ped=+r.ped||0;
   if(rec>=l.q*0.999&&l.q>0)return 'done';if(rec>0)return 'par';if(ped>0)return 'ped';
+  const fe=fracFrente(l);if(fe>=0.999)return 'done';if(fe>0)return 'ped';
   const pd=iso2d(l.ped);if(pd!=null&&TODAY>=pd)return 'late';return 'idle'}
 function cantCompra(l){
   let p=(l.pres||'').split(' · ')[0].replace(/\s*\([^)]*\)/g,'').trim();
