@@ -358,7 +358,7 @@ function curva(){
 /* ---------- acceso y datos en vivo ---------- */
 function gate(modo,txt){$('app').hidden=true;$('gate').hidden=false;$('gLogin').hidden=modo!=='login';$('gPend').hidden=modo!=='pend';
   $('gTit').textContent=modo==='login'?'Entrar':'Falta tu acceso';$('gTxt').textContent=txt||''}
-function errTxt(e){const c=(e&&e.code)||'';return ({'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No hay cuenta con ese correo.','auth/email-already-in-use':'Ese correo ya tiene cuenta; usa Entrar.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/invalid-email':'Revisa el correo.','auth/popup-closed-by-user':'Se cerró la ventana de Google.'})[c]||('No se pudo ('+(c||e.message||'error')+').')}
+function errTxt(e){const c=(e&&e.code)||'';return ({'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No hay cuenta con ese correo.','auth/email-already-in-use':'Ese correo ya tiene cuenta; usa Entrar.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/invalid-email':'Revisa el correo.','auth/popup-closed-by-user':'Se cerró la ventana de Google.','auth/too-many-requests':'Demasiados intentos seguidos. Espera unos 15 minutos y vuelve a intentar.'})[c]||('No se pudo ('+(c||e.message||'error')+').')}
 
 let unsubs=[];
 function iniciar(){
