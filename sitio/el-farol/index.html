@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<title>El Farol · Análisis del presupuesto | Grupo Alaris</title>
+<meta name="description" content="Tablero de análisis del presupuesto de obra de El Farol: costo por partida y por nivel, concentración del gasto y modelo de referencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#201E1F;--panel:#2A2728;--line:#3D393A;--ink:#EDEAE4;--muted:#A8A29A;
+  --accent:#D1AE6C;--red-text:#FF5A5F;--red-fill:#C8252B;--rojo:#EC3237;--oro:#D1AE6C;--negro:#201E1F;
+  --chart-muted:#6E6862;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#EDEAE4;--panel:#E2DED6;--line:#CFC9BF;--ink:#201E1F;--muted:#5B5652;
+  --accent:#7A5F2A;--red-text:#B8161C;--chart-muted:#A59E94;color-scheme:light}}
+:root{
+  --font-anthropic-sans:"IBM Plex Sans",system-ui,sans-serif;--font-anthropic-serif:"Archivo",system-ui,sans-serif;
+  --color-fg:var(--ink);--color-fg-muted:var(--muted);--color-panel:var(--panel);--color-border-line:var(--line);--color-bg:var(--bg);
+  --color-ok:#7FB77E;--color-bad:var(--red-text);--color-warn:#E0A44B;
+  --cds-font-size-title:1.75rem;--cds-font-size-heading:1.125rem;--cds-font-size-body:1rem;--cds-font-size-caption:.875rem;--cds-font-weight-medium:600;
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-lg:16px;--cds-radius:8px;
+  --cds-text-secondary:var(--muted);--cds-surface-popover:var(--panel);--cds-border:var(--line);--cds-shadow-popover:0 2px 8px rgba(0,0,0,.25);
+  --cds-chart-muted:var(--chart-muted);--cds-chart-status-critical:#EC3237;--cds-chart-axis:var(--muted);--cds-chart-grid:var(--line)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-anthropic-sans);font-size:1rem;line-height:1.6}
+a{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--negro);padding:12px 16px;font-weight:600;z-index:10}
+.skip:focus{left:16px;top:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+@media (min-width:600px){.wrap{padding:0 24px}}
+@media (min-width:900px){.wrap{padding:0 32px}}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;min-height:64px;padding-top:8px;padding-bottom:8px}
+.brand{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:110%;letter-spacing:.08em;color:var(--ink);text-decoration:none;font-size:1.125rem;min-height:44px;display:inline-flex;align-items:center;gap:10px}
+.brand i{display:inline-block;width:6px;height:24px;background:var(--rojo)}
+.clave{font-family:"IBM Plex Mono",monospace;font-size:.875rem;color:var(--muted)}
+main.ef{padding-top:32px;padding-bottom:48px}
+.ef h1,.ef h2{font-weight:700;line-height:1.15}
+.ef .k-val{font-weight:700}
+.ef .lede{max-width:68ch}
+.ef .dash-select,.ef select{font:inherit;font-size:.875rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:44px}
+.ef .inputs input,.ef .filters input{min-height:44px}
+.ef .m3d-ctl button{min-height:44px;min-width:44px}
+.ef .m3d-ctl label{min-height:44px}
+.ef tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel) 60%,var(--bg))}
+.ef .card tbody tr:nth-child(even) td{background:var(--bg)}
+.ef td.n,.ef .kv dd{font-family:"IBM Plex Mono",monospace;font-size:.8125rem}
+.ef .dash-skeleton{color:var(--muted)}
+.ef summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ef .cargando{color:var(--muted);font-size:.875rem;margin:0 0 16px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.875rem}
+footer .wrap{padding-top:24px;padding-bottom:32px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+.ef { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.ef h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.ef h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.ef .lede { font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-lg); max-width: 70ch; }
+.ef .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); }
+.ef .grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: var(--cds-gap-lg); }
+.ef .grid2 { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); margin-bottom: var(--cds-gap-lg); }
+.ef .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; position: relative; }
+.ef .card.wide { margin-bottom: var(--cds-gap-lg); }
+.ef .k-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-xs); }
+.ef .k-val { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 0; line-height: 1.15; }
+.ef .k-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.ef .chart { position: relative; min-height: 120px; width: 100%; }
+.ef .chart svg { display: block; width: 100%; overflow: visible; }
+.ef .chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); }
+.ef .chart text.lbl { fill: var(--color-fg); }
+.ef .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; }
+.ef .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); padding: 0; list-style: none; }
+.ef .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.ef .tw { overflow-x: auto; }
+.ef table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.ef th, .ef td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.ef th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.ef td.n, .ef th.n { text-align: right; white-space: nowrap; }
+.ef td.desc { min-width: 220px; max-width: 460px; }
+.ef .kv { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--cds-gap-md); font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; margin: 0; }
+.ef .kv dt { color: var(--color-fg-muted); }
+.ef .kv dd { margin: 0; text-align: right; }
+.ef .inputs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); margin: 0 0 var(--cds-gap-md); }
+.ef .inputs label { display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ef .inputs input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 8px; width: 150px; }
+.ef .filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); margin: 0 0 var(--cds-gap-sm); }
+.ef .filters input { font: inherit; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 8px; min-width: 180px; }
+.ef .bar-mini { height: 6px; border-radius: 3px; background: var(--cds-chart-muted); min-width: 1px; }
+.ef .ok { color: var(--color-ok); } .ef .bad { color: var(--color-bad); } .ef .warn { color: var(--color-warn); }
+.ef details { margin-top: var(--cds-gap-lg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ef details li { margin-bottom: 4px; }
+.ef .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; }
+.ef .m3d { position: relative; width: 100%; min-height: 420px; touch-action: none; cursor: grab; border-radius: var(--cds-radius); background: var(--color-bg); overflow: hidden; }
+.ef .m3d canvas { display: block; width: 100%; }
+.ef .m3d-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm) var(--cds-gap-md); margin: 0 0 var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ef .m3d-ctl label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.ef .m3d-ctl button { font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 4px 10px; cursor: pointer; }
+.ef .m3d-ctl button:focus-visible, .ef .m3d-ctl input:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.ef .m3d-info { font-size: var(--cds-font-size-body); margin: var(--cds-gap-sm) 0 0; font-variant-numeric: tabular-nums; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>
+window.dash = (function () {
+  const raw = {}, calcs = {}, draws = {}, cache = {};
+  let params = { ind: 0, util: 0, venta: 0, ahorro: 5 }, failed = false;
+  const colors = ['#D1AE6C', '#8C9BAB', '#C96F4A', '#7FB77E', '#9C86B8', '#5FA8A3'];
+  function data(id) {
+    if (failed) return { status: 'error', data: null };
+    if (id in raw) return { status: 'ok', data: raw[id] };
+    const c = calcs[id];
+    if (!c) return { status: 'loading', data: null };
+    if (id in cache) return cache[id];
+    const ins = c.inputs.map(data);
+    if (ins.some((d) => d.status !== 'ok')) return { status: ins.some((d) => d.status === 'error') ? 'error' : 'loading', data: null };
+    let r; try { r = { status: 'ok', data: c.fn(...ins.map((d) => d.data)) }; } catch (e) { console.error(id, e); r = { status: 'error', data: null }; }
+    return (cache[id] = r);
+  }
+  function render(name) {
+    const fn = draws[name]; if (!fn) return;
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+      try {
+        if (typeof fn === 'function') fn(el);
+        else { if (!el.__st) el.__st = fn.mount(el); fn.update(el, el.__st); }
+      } catch (e) { console.error(name, e); }
+    });
+  }
+  function draw(name, fn) { if (fn) draws[name] = fn; render(name); }
+  function redrawAll() { Object.keys(draws).forEach(render); }
+  function load() {
+    const get = (n) => fetch('data/' + n + '.json').then((r) => { if (!r.ok) throw new Error(n); return r.json(); });
+    Promise.all(['textos-1', 'textos-2', 'filas-1', 'filas-2', 'insumos'].map(get))
+      .then(([t1, t2, f1, f2, ins]) => {
+        const txt = Object.assign({}, t1, t2), dic = f1.dic;
+        raw.conceptos = f1.filas.concat(f2.filas).map((a) => { const o = {}; f1.campos.forEach((k, i) => { o[k] = dic[k] ? dic[k][a[i]] : a[i]; }); o.concepto = txt[o.codigo]; return o; });
+        raw.insumos = ins;
+      })
+      .catch(() => { failed = true; })
+      .finally(() => { Object.keys(cache).forEach((k) => delete cache[k]); redrawAll(); const m = document.getElementById('estado-carga'); if (m) m.textContent = failed ? 'No se pudieron cargar los datos del presupuesto. Recarga la página.' : ''; });
+  }
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(redrawAll, 150); });
+  return { calc: (id, def) => { calcs[id] = def; }, draw, data, colors,
+    params: () => Object.assign({}, params),
+    setParams: (p) => { Object.assign(params, p); Object.keys(cache).forEach((k) => delete cache[k]); redrawAll(); },
+    _load: load };
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><i aria-hidden="true"></i>GRUPO ALARIS</a><span class="clave">ALR-2026-004 · El Farol · Tablero del presupuesto</span></div></header>
+<main id="contenido" class="ef wrap">
+  <p class="cargando" id="estado-carga" role="status">Cargando datos del presupuesto…</p>
+  <h1 id="titulo">El Farol — presupuesto de obra</h1>
+  <p class="sub">Presupuesto del 18-dic-2026 · costo directo de construcción · pesos mexicanos</p>
+  <p class="lede" id="lectura" data-read lang="es-MX"><span data-draw="top1" data-source="partidas" data-field="partida" data-row="0">—</span> es la partida que más pesa: <b data-draw="top1pct" data-source="partidas" data-field="pct" data-row="0">—</b> del costo directo. Las cinco partidas mayores suman <b data-draw="top5" data-source="partidas" data-field="acum" data-row="4">—</b>, y <b data-draw="sinpu" data-source="kpi" data-field="pct_sin_pu" data-row="0">—</b> del monto viene de cotizaciones o estimados globales, sin análisis de precio unitario.</p>
+
+  <section id="indicadores" class="grid">
+    <div class="card" id="k-total" data-embeddable>
+      <p class="k-label">Costo directo total</p>
+      <p class="k-val dash-skeleton" data-draw="k_total" data-source="kpi" data-field="total" data-row="0">—</p>
+      <p class="k-sub">Sin indirectos, financiamiento ni utilidad</p>
+    </div>
+    <div class="card" id="k-m2" data-embeddable>
+      <p class="k-label">Costo por m² construido</p>
+      <p class="k-val dash-skeleton" data-draw="k_m2" data-source="kpi" data-field="costo_m2" data-row="0">—</p>
+      <p class="k-sub">Sobre <span data-draw="k_area" data-source="kpi" data-field="area" data-row="0">—</span> m² (superficie de limpieza fina)</p>
+    </div>
+    <div class="card" id="k-depto" data-embeddable>
+      <p class="k-label">Costo por departamento</p>
+      <p class="k-val dash-skeleton" data-draw="k_depto" data-source="kpi" data-field="costo_unidad" data-row="0">—</p>
+      <p class="k-sub"><span data-draw="k_unid" data-source="kpi" data-field="unidades" data-row="0">—</span> departamentos (cocinas equipadas en el presupuesto)</p>
+    </div>
+    <div class="card" id="k-tipo" data-embeddable>
+      <p class="k-label">Un nivel tipo (Nivel 2)</p>
+      <p class="k-val dash-skeleton" data-draw="k_tipo" data-source="niveles" data-field="importe" data-where="nivel=Nivel%202">—</p>
+      <p class="k-sub">Estructura, albañilería, muros, plafones y acabados; los niveles 3 a 7 son casi iguales</p>
+    </div>
+    <div class="card" id="k-sinpu" data-embeddable>
+      <p class="k-label">Sin análisis de precio unitario</p>
+      <p class="k-val dash-skeleton" data-draw="k_sinpu" data-source="kpi" data-field="sin_pu" data-row="0">—</p>
+      <p class="k-sub">Cotizaciones y estimados globales: la parte menos verificada</p>
+    </div>
+  </section>
+
+  <section class="card wide" id="modelo" data-embeddable>
+    <h2>Modelo de referencia</h2>
+    <p class="sub">Volumetría esquemática de la excavación, la estructura y el arquitectónico, con ejes y niveles del proyecto. Arrastra para girar; elige un nivel para resaltarlo y ver lo que cuesta.</p>
+    <div class="m3d-ctl">
+      <label><input type="checkbox" id="c-exc" checked> Excavación</label>
+      <label><input type="checkbox" id="c-est" checked> Estructura</label>
+      <label><input type="checkbox" id="c-arq" checked> Arquitectónico</label>
+      <select class="dash-select" data-draw="f3d_nivel" aria-label="Nivel a resaltar" data-source="niveles"></select>
+      <button type="button" id="b-zin" aria-label="Acercar">+</button>
+      <button type="button" id="b-zout" aria-label="Alejar">−</button>
+      <button type="button" id="b-reset">Vista inicial</button>
+    </div>
+    <div class="m3d" data-draw="modelo3d" role="img" tabindex="0" aria-label="Modelo 3D esquemático de El Farol: excavación con talud, sótano, planta baja, primer nivel y dos torres de ocho niveles. Con el foco aquí, las flechas giran la vista."></div>
+    <p class="m3d-info" data-draw="m3d_info" data-source="niveles">—</p>
+    <p class="note">Esquema de referencia: losas, columnas y envolvente por nivel a partir de ejes y niveles del estructural (±0.00 = 2123.58). No sustituye al modelo de Revit.</p>
+  </section>
+
+  <section class="card wide" id="partidas" data-embeddable>
+    <h2>¿En qué se va el dinero? Costo por partida</h2>
+    <p class="sub">Ordenadas de mayor a menor; la etiqueta da el monto y su peso en el costo directo.</p>
+    <div class="chart" data-draw="ch_partidas" data-source="partidas" role="img" aria-label="Barras horizontales del costo por partida"></div>
+  </section>
+
+  <section class="card wide" id="niveles" data-embeddable>
+    <h2>Costo por nivel</h2>
+    <p class="sub">Lo que cuesta construir cada nivel, por partida. <span data-draw="general_txt" data-source="niveles" data-field="importe" data-where="nivel=General">—</span> no está asignado a un nivel (instalaciones, muebles y equipos, carpintería, cancelería, herrería y otros generales).</p>
+    <ul class="legend" id="leyenda-niveles">
+      <li data-serie="0"><i></i>Excavaciones y terracerías</li>
+      <li data-serie="1"><i></i>Estructura de concreto</li>
+      <li data-serie="2"><i></i>Estructura metálica</li>
+      <li data-serie="3"><i></i>Albañilería</li>
+      <li data-serie="4"><i></i>Muros y plafones de panel</li>
+      <li data-serie="5"><i></i>Acabados</li>
+    </ul>
+    <div class="chart" data-draw="ch_niveles" data-source="nivelPartida niveles" role="img" aria-label="Barras apiladas del costo de cada nivel por partida"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="composicion" data-embeddable>
+      <h2>¿De qué está hecho el costo?</h2>
+      <p class="sub">Materiales, mano de obra y equipo según los análisis de precio unitario; el resto son cotizaciones y estimados sin desglose.</p>
+      <div class="chart" data-draw="ch_comp" data-source="composicion" role="img" aria-label="Barras del costo por tipo de insumo"></div>
+    </section>
+    <section class="card" id="estructura" data-embeddable>
+      <h2>Indicadores de la estructura</h2>
+      <p class="sub">Cantidades del presupuesto en la partida de estructura de concreto.</p>
+      <dl class="kv">
+        <dt>Concreto estructural</dt><dd><span data-draw="e_conc" data-source="estructura" data-field="concreto_m3" data-row="0">—</span> m³</dd>
+        <dt>Acero de refuerzo</dt><dd><span data-draw="e_acero" data-source="estructura" data-field="acero_t" data-row="0">—</span> t</dd>
+        <dt>Acero por m³ de concreto</dt><dd><span data-draw="e_kgm3" data-source="estructura" data-field="kg_m3" data-row="0">—</span> kg/m³</dd>
+        <dt>Acero por m² construido</dt><dd><span data-draw="e_kgm2" data-source="estructura" data-field="kg_m2" data-row="0">—</span> kg/m²</dd>
+        <dt>Concreto por m² construido</dt><dd><span data-draw="e_m3m2" data-source="estructura" data-field="m3_m2" data-row="0">—</span> m³/m²</dd>
+        <dt>Cimbra</dt><dd><span data-draw="e_cimbra" data-source="estructura" data-field="cimbra_m2" data-row="0">—</span> m²</dd>
+        <dt>Estructura de concreto por m² construido</dt><dd><span data-draw="e_costom2" data-source="estructura" data-field="costo_m2" data-row="0">—</span></dd>
+      </dl>
+      <p class="note">El acero y el concreto son los insumos que más pesan en la estructura; conviene cotejar estas cantidades contra el modelo antes de contratar.</p>
+    </section>
+  </div>
+
+  <section class="card wide" id="pareto" data-embeddable>
+    <h2>Los conceptos que concentran el gasto</h2>
+    <p class="sub">Los 25 conceptos más caros (sumando todos los niveles). Los primeros <b data-draw="p_n50" data-source="pareto" data-field="n50" data-row="0">—</b> conceptos ya suman la mitad del costo directo: ahí está la mayor oportunidad de optimizar.</p>
+    <div class="tw">
+      <table data-source="pareto" data-row-key="codigo">
+        <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="concepto">Concepto</th><th scope="col" data-field="partida">Partida</th><th scope="col" class="n" data-field="cantidad">Cantidad</th><th scope="col" data-field="unidad">Unidad</th><th scope="col" class="n" data-field="pu">P.U.</th><th scope="col" class="n" data-field="importe">Importe</th><th scope="col" class="n" data-field="pct">% del total</th><th scope="col" class="n" data-field="acum">% acumulado</th></tr></thead>
+        <tbody data-draw="t_pareto"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="insumos" data-embeddable>
+      <h2>Insumos que más pesan</h2>
+      <p class="sub">Explosión de los análisis de precio unitario por las cantidades del presupuesto (20 mayores).</p>
+      <div class="tw">
+        <table data-source="insumos" data-row-key="codigo">
+          <thead><tr><th scope="col" data-field="insumo">Insumo</th><th scope="col" data-field="tipo">Tipo</th><th scope="col" class="n" data-field="cantidad">Cantidad</th><th scope="col" data-field="unidad">Unidad</th><th scope="col" class="n" data-field="importe">Importe</th></tr></thead>
+          <tbody data-draw="t_insumos"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" id="origen" data-embeddable>
+      <h2>¿Qué tan firme es cada peso?</h2>
+      <p class="sub">Monto según cómo se obtuvo su precio. Lo que viene de estimados globales y cotizaciones sin desglose es lo primero que hay que cerrar.</p>
+      <div class="chart" data-draw="ch_origen" data-source="origen" role="img" aria-label="Barras del monto por origen del precio"></div>
+      <h2 style="margin-top: var(--cds-gap-md)">Estimados globales</h2>
+      <div class="tw">
+        <table data-source="conceptos" data-row-key="codigo,nivel,subpartida">
+          <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="concepto">Concepto</th><th scope="col" class="n" data-field="importe">Importe</th></tr></thead>
+          <tbody data-draw="t_estimados"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="card wide" id="escenario" data-embeddable>
+    <h2>Escenario de precio y margen</h2>
+    <p class="sub">El presupuesto es costo directo. Escribe tus porcentajes y un precio promedio de venta para ver el costo completo y el margen.</p>
+    <div class="inputs">
+      <label>Indirectos y financiamiento (%)<input type="number" id="in-ind" min="0" max="100" step="0.5" value="0"></label>
+      <label>Utilidad (%)<input type="number" id="in-util" min="0" max="100" step="0.5" value="0"></label>
+      <label>Precio promedio de venta por departamento ($)<input type="number" id="in-venta" min="0" step="100000" value="0"></label>
+    </div>
+    <dl class="kv">
+      <dt>Costo directo</dt><dd data-draw="s_cd" data-source="escenario" data-field="costo_directo" data-row="0">—</dd>
+      <dt>Indirectos y financiamiento</dt><dd data-draw="s_ind" data-source="escenario" data-field="indirectos" data-row="0">—</dd>
+      <dt>Utilidad</dt><dd data-draw="s_util" data-source="escenario" data-field="utilidad" data-row="0">—</dd>
+      <dt><b>Costo total de construcción</b></dt><dd><b data-draw="s_total" data-source="escenario" data-field="total" data-row="0">—</b></dd>
+      <dt>Por m² construido</dt><dd data-draw="s_m2" data-source="escenario" data-field="total_m2" data-row="0">—</dd>
+      <dt>Por departamento</dt><dd data-draw="s_depto" data-source="escenario" data-field="total_depto" data-row="0">—</dd>
+      <dt>Ingreso por ventas</dt><dd data-draw="s_ing" data-source="escenario" data-field="ingreso" data-row="0">—</dd>
+      <dt><b>Margen sobre la construcción</b></dt><dd><b data-draw="s_mar" data-source="escenario" data-field="margen" data-row="0">—</b> <span data-draw="s_marpct" data-source="escenario" data-field="margen_pct" data-row="0">—</span></dd>
+    </dl>
+    <p class="note">El margen sólo compara ventas contra construcción: no incluye terreno, proyecto, licencias, comercialización ni impuestos.</p>
+  </section>
+
+  <section class="card wide" id="palancas" data-embeddable>
+    <h2>¿Cuánto vale optimizar cada partida?</h2>
+    <p class="sub">Ahorro que daría reducir cada partida en el porcentaje que elijas (por ingeniería de valor, cambio de especificación o negociación).</p>
+    <div class="inputs"><label>Ahorro a evaluar (%)<input type="number" id="in-ahorro" min="0" max="100" step="1" value="5"></label></div>
+    <div class="tw">
+      <table data-source="palancas" data-row-key="partida">
+        <thead><tr><th scope="col" data-field="partida">Partida</th><th scope="col" class="n" data-field="importe">Importe</th><th scope="col" class="n" data-field="ahorro">Ahorro</th><th scope="col" class="n" data-field="ahorro_m2">Por m² construido</th></tr></thead>
+        <tbody data-draw="t_palancas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card wide" id="explorador" data-embeddable>
+    <h2>Explorador de conceptos</h2>
+    <p class="sub">Todos los conceptos del presupuesto. Filtra por partida, nivel o texto; se muestran los 100 de mayor importe.</p>
+    <div class="filters">
+      <select class="dash-select" data-draw="f_partida" aria-label="Partida" data-source="partidas"></select>
+      <select class="dash-select" data-draw="f_nivel" aria-label="Nivel" data-source="niveles"></select>
+      <input type="search" id="f-texto" placeholder="Buscar concepto o código" aria-label="Buscar concepto o código">
+    </div>
+    <p class="note" data-draw="f_resumen" data-source="conceptos">—</p>
+    <div class="tw">
+      <table data-source="conceptos" data-row-key="codigo,nivel,subpartida">
+        <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="concepto">Concepto</th><th scope="col" data-field="nivel">Nivel</th><th scope="col" data-field="subpartida">Subpartida</th><th scope="col" class="n" data-field="cantidad">Cantidad</th><th scope="col" data-field="unidad">Unidad</th><th scope="col" class="n" data-field="pu">P.U.</th><th scope="col" class="n" data-field="importe">Importe</th><th scope="col" data-field="origen">Origen del precio</th></tr></thead>
+        <tbody data-draw="t_explorador"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>Cómo se armó este tablero</summary>
+    <ul>
+      <li>Fuentes: PRESUPUESTO, PUS (análisis de precios unitarios) y RESUMEN de El Farol del 18-dic-2026.</li>
+      <li>Cada concepto toma la partida y el nivel de los encabezados del presupuesto. "General" son conceptos de todo el edificio sin nivel.</li>
+      <li>Materiales, mano de obra, equipo, mezclas en obra y subcontratos salen de los subtotales de cada análisis, aplicados al importe del concepto.</li>
+      <li>Superficie construida: 23,304 m² de la limpieza fina; departamentos: piezas de campana de cocina.</li>
+      <li>Los importes son costo directo; las cuotas obrero-patronales vienen como partida aparte.</li>
+    </ul>
+  </details>
+</main>
+<footer><div class="wrap"><p>Grupo Alaris · tel. 222 618 4760 · <a href="mailto:contacto@grupoalaris.mx">contacto@grupoalaris.mx</a> · Privada 63 D Oriente 1409 Int. 1A, Villa Universitaria, C.P. 72589, Puebla, Pue.</p><p>Construcción virtual: solo se paga lo que está en el modelo.</p></div></footer>
+<script>
+(function () {
+  const ORDEN = ['Terreno','Cimentación','Sótano','Planta baja','Nivel 1','Nivel 2','Nivel 3','Nivel 4','Nivel 5','Nivel 6','Nivel 7','Nivel 8','Nivel 9','Fachadas','General'];
+  const SERIES = ['Excavaciones y terracerías','Estructura de concreto','Estructura metálica','Albañilería','Muros y plafones de panel','Acabados'];
+  window.EF = { ORDEN, SERIES };
+  const sum = (a, f) => a.reduce((s, x) => s + (+f(x) || 0), 0);
+
+  dash.calc('partidas', {
+    title: 'Costo por partida', description: 'Suma de importes de los conceptos por partida, con su porcentaje y acumulado.',
+    inputs: ['conceptos'],
+    fn: (conceptos) => {
+      const m = new Map();
+      conceptos.forEach((c) => m.set(c.partida, (m.get(c.partida) || 0) + (+c.importe || 0)));
+      const total = sum(conceptos, (c) => c.importe);
+      let acc = 0;
+      return [...m].sort((a, b) => b[1] - a[1]).map(([partida, importe]) => { acc += importe; return { partida, importe, pct: importe / total, acum: acc / total }; });
+    }
+  });
+
+  dash.calc('niveles', {
+    title: 'Costo por nivel', description: 'Suma de importes por nivel; "General" agrupa lo que no tiene nivel.',
+    inputs: ['conceptos'],
+    fn: (conceptos) => {
+      const total = sum(conceptos, (c) => c.importe);
+      return ORDEN.map((nivel) => { const imp = sum(conceptos.filter((c) => c.nivel === nivel), (c) => c.importe); return { nivel, importe: imp, pct: imp / total }; }).filter((r) => r.importe > 0);
+    }
+  });
+
+  dash.calc('nivelPartida', {
+    title: 'Costo por nivel y partida', description: 'Suma de importes por nivel y partida, sin los conceptos generales.',
+    inputs: ['conceptos'],
+    fn: (conceptos) => {
+      const out = [];
+      ORDEN.filter((n) => n !== 'General').forEach((nivel) => SERIES.forEach((partida) => {
+        const imp = sum(conceptos.filter((c) => c.nivel === nivel && c.partida === partida), (c) => c.importe);
+        if (imp > 0) out.push({ nivel, partida, importe: imp });
+      }));
+      return out;
+    }
+  });
+
+  dash.calc('kpi', {
+    title: 'Indicadores generales', description: 'Total, superficie (limpieza fina 11901-002), departamentos (campanas EQ-01) y monto sin análisis de precio unitario.',
+    inputs: ['conceptos'],
+    fn: (conceptos) => {
+      const total = sum(conceptos, (c) => c.importe);
+      const area = sum(conceptos.filter((c) => c.codigo === '11901-002'), (c) => c.cantidad);
+      const unidades = sum(conceptos.filter((c) => c.codigo === 'EQ-01'), (c) => c.cantidad);
+      const sin_pu = sum(conceptos.filter((c) => c.origen !== 'Análisis de precio unitario'), (c) => c.importe);
+      return [{ total, area, unidades, costo_m2: total / area, costo_unidad: total / unidades, sin_pu, pct_sin_pu: sin_pu / total }];
+    }
+  });
+
+  dash.calc('composicion', {
+    title: 'Composición del costo', description: 'Subtotales de los análisis de precio unitario (materiales, mano de obra, equipo, mezclas en obra, subcontratos) y montos sin análisis por su origen.',
+    inputs: ['conceptos'],
+    fn: (conceptos) => {
+      const total = sum(conceptos, (c) => c.importe);
+      const pu = conceptos.filter((c) => c.origen === 'Análisis de precio unitario');
+      const rows = [
+        ['Materiales', sum(pu, (c) => c.materiales)], ['Mano de obra', sum(pu, (c) => c.mano_obra)], ['Equipo y herramienta', sum(pu, (c) => c.equipo)],
+        ['Mezclas hechas en obra', sum(pu, (c) => c.basicos)], ['Subcontratos', sum(pu, (c) => c.subcontratos)],
+        ['Cotización / precio directo', sum(conceptos.filter((c) => c.origen === 'Cotización / precio directo'), (c) => c.importe)],
+        ['Estimado global', sum(conceptos.filter((c) => c.origen === 'Estimado global'), (c) => c.importe)]
+      ];
+      return rows.map(([tipo, importe]) => ({ tipo, importe, pct: importe / total }));
+    }
+  });
+
+  dash.calc('origen', {
+    title: 'Monto por origen del precio', description: 'Suma de importes según si el precio tiene análisis, es cotización o es estimado global.',
+    inputs: ['conceptos'],
+    fn: (conceptos) => {
+      const total = sum(conceptos, (c) => c.importe);
+      return ['Análisis de precio unitario', 'Cotización / precio directo', 'Estimado global'].map((origen) => {
+        const f = conceptos.filter((c) => c.origen === origen);
+        return { origen, importe: sum(f, (c) => c.importe), pct: sum(f, (c) => c.importe) / total, conceptos: f.length };
+      });
+    }
+  });
+
+  dash.calc('pareto', {
+    title: 'Conceptos de mayor importe', description: 'Conceptos sumados por código en todos los niveles, ordenados por importe, con su porcentaje y acumulado (25 mayores).',
+    inputs: ['conceptos'],
+    fn: (conceptos) => {
+      const total = sum(conceptos, (c) => c.importe);
+      const m = new Map();
+      conceptos.forEach((c) => {
+        const r = m.get(c.codigo) || { codigo: c.codigo, concepto: c.concepto, partida: c.partida, unidad: c.unidad, pu: c.pu, cantidad: 0, importe: 0 };
+        r.cantidad += +c.cantidad || 0; r.importe += +c.importe || 0; m.set(c.codigo, r);
+      });
+      const all = [...m.values()].sort((a, b) => b.importe - a.importe);
+      let acc = 0, n50 = 0;
+      all.forEach((r, i) => { acc += r.importe; r.pct = r.importe / total; r.acum = acc / total; if (!n50 && r.acum >= 0.5) n50 = i + 1; });
+      return all.slice(0, 25).map((r) => Object.assign(r, { n50 }));
+    }
+  });
+
+  dash.calc('estructura', {
+    title: 'Indicadores de la estructura', description: 'Concreto (m³ de conceptos de concreto sin plantillas), acero de refuerzo (kg) y cimbra (m²) de la partida de estructura de concreto, entre la superficie de limpieza fina.',
+    inputs: ['conceptos'],
+    fn: (conceptos) => {
+      const e = conceptos.filter((c) => c.partida === 'Estructura de concreto');
+      const low = (s) => String(s || '').toLowerCase();
+      const conc = sum(e.filter((c) => low(c.unidad) === 'm3' && low(c.concepto).includes('concreto') && !low(c.concepto).includes('plantilla')), (c) => c.cantidad);
+      const acero = sum(conceptos.filter((c) => low(c.unidad) === 'kg' && low(c.concepto).includes('acero de refuerzo')), (c) => c.cantidad);
+      const cimbra = sum(conceptos.filter((c) => low(c.unidad) === 'm2' && low(c.concepto).includes('cimbra')), (c) => c.cantidad);
+      const area = sum(conceptos.filter((c) => c.codigo === '11901-002'), (c) => c.cantidad);
+      return [{ concreto_m3: conc, acero_t: acero / 1000, kg_m3: acero / conc, kg_m2: acero / area, m3_m2: conc / area, cimbra_m2: cimbra, costo_m2: sum(e, (c) => c.importe) / area }];
+    }
+  });
+
+  dash.calc('escenario', {
+    title: 'Escenario de precio y margen', description: 'Costo directo más los porcentajes de indirectos y utilidad que escribe el lector; margen contra el precio promedio de venta que escribe, por el número de departamentos.',
+    inputs: ['conceptos'],
+    fn: (conceptos) => {
+      const p = dash.params();
+      const ind = Math.max(0, +p.ind || 0) / 100, util = Math.max(0, +p.util || 0) / 100, venta = Math.max(0, +p.venta || 0);
+      const cd = sum(conceptos, (c) => c.importe);
+      const area = sum(conceptos.filter((c) => c.codigo === '11901-002'), (c) => c.cantidad);
+      const unidades = sum(conceptos.filter((c) => c.codigo === 'EQ-01'), (c) => c.cantidad);
+      const indirectos = cd * ind, utilidad = (cd + indirectos) * util, total = cd + indirectos + utilidad;
+      const ingreso = venta * unidades;
+      return [{ costo_directo: cd, indirectos, utilidad, total, total_m2: total / area, total_depto: total / unidades, ingreso, margen: ingreso ? ingreso - total : null, margen_pct: ingreso ? (ingreso - total) / ingreso : null }];
+    }
+  });
+
+  dash.calc('palancas', {
+    title: 'Ahorro por partida', description: 'Importe de cada partida por el porcentaje de ahorro que escribe el lector, y ese ahorro entre la superficie de limpieza fina.',
+    inputs: ['conceptos'],
+    fn: (conceptos) => {
+      const a = Math.max(0, Math.min(100, +dash.params().ahorro || 0)) / 100;
+      const area = sum(conceptos.filter((c) => c.codigo === '11901-002'), (c) => c.cantidad);
+      const m = new Map();
+      conceptos.forEach((c) => m.set(c.partida, (m.get(c.partida) || 0) + (+c.importe || 0)));
+      return [...m].sort((x, y) => y[1] - x[1]).slice(0, 10).map(([partida, importe]) => ({ partida, importe, ahorro: importe * a, ahorro_m2: importe * a / area }));
+    }
+  });
+
+  // Controles del escenario: sólo escuchan
+  const bind = (id, key) => document.querySelectorAll('#' + id).forEach((el) => {
+    el.addEventListener('change', () => { const v = Number(el.value); dash.setParams({ [key]: isFinite(v) ? v : 0 }); });
+  });
+  bind('in-ind', 'ind'); bind('in-util', 'util'); bind('in-venta', 'venta'); bind('in-ahorro', 'ahorro');
+  document.querySelectorAll('#f-texto').forEach((el) => el.addEventListener('input', () => { window.EF.texto = el.value; dash.draw('t_explorador'); dash.draw('f_resumen'); }));
+
+  // Colores de la leyenda (sólo estilo)
+  document.querySelectorAll('#leyenda-niveles li').forEach((li) => {
+    const i = +li.getAttribute('data-serie'); li.querySelectorAll('i').forEach((sw) => { sw.style.background = dash.colors[i % dash.colors.length]; });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const M = (v) => v == null || !isFinite(v) ? '—' : '$' + (v / 1e6).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' M';
+  const P = (v, d = 1) => v == null || !isFinite(v) ? '—' : (v * 100).toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
+  const N = (v, d = 0) => v == null || !isFinite(v) ? '—' : (+v).toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const $ = (v, d = 0) => v == null || !isFinite(v) ? '—' : '$' + N(v, d);
+  window.EF.fmt = { M, P, N, $ };
+
+  const one = (id) => { const d = dash.data(id); return d.status === 'ok' && d.data && d.data[0] ? d.data[0] : null; };
+  const unskel = (el, id) => { if (dash.data(id).status !== 'loading') el.classList.remove('dash-skeleton'); };
+  const text = (name, id, f) => dash.draw(name, (el) => { const r = one(id); el.textContent = r ? f(r) : '—'; unskel(el, id); });
+  const rowWhere = (id, k, v) => { const d = dash.data(id); return d.status === 'ok' ? d.data.find((r) => r[k] === v) : null; };
+
+  text('top1', 'partidas', (r) => r.partida);
+  text('top1pct', 'partidas', (r) => P(r.pct));
+  dash.draw('top5', (el) => { const d = dash.data('partidas'); el.textContent = d.status === 'ok' && d.data[4] ? P(d.data[4].acum) : '—'; });
+  text('sinpu', 'kpi', (r) => P(r.pct_sin_pu));
+  text('k_total', 'kpi', (r) => M(r.total));
+  text('k_m2', 'kpi', (r) => $(r.costo_m2));
+  text('k_area', 'kpi', (r) => N(r.area));
+  text('k_depto', 'kpi', (r) => M(r.costo_unidad));
+  text('k_unid', 'kpi', (r) => N(r.unidades));
+  text('k_sinpu', 'kpi', (r) => M(r.sin_pu));
+  dash.draw('k_tipo', (el) => { const r = rowWhere('niveles', 'nivel', 'Nivel 2'); el.textContent = r ? M(r.importe) : '—'; unskel(el, 'niveles'); });
+  dash.draw('general_txt', (el) => { const r = rowWhere('niveles', 'nivel', 'General'); el.textContent = r ? M(r.importe) + ' (' + P(r.pct) + ')' : '—'; });
+  text('e_conc', 'estructura', (r) => N(r.concreto_m3));
+  text('e_acero', 'estructura', (r) => N(r.acero_t, 1));
+  text('e_kgm3', 'estructura', (r) => N(r.kg_m3));
+  text('e_kgm2', 'estructura', (r) => N(r.kg_m2, 1));
+  text('e_m3m2', 'estructura', (r) => N(r.m3_m2, 2));
+  text('e_cimbra', 'estructura', (r) => N(r.cimbra_m2));
+  text('e_costom2', 'estructura', (r) => $(r.costo_m2));
+  text('s_cd', 'escenario', (r) => M(r.costo_directo));
+  text('s_ind', 'escenario', (r) => M(r.indirectos));
+  text('s_util', 'escenario', (r) => M(r.utilidad));
+  text('s_total', 'escenario', (r) => M(r.total));
+  text('s_m2', 'escenario', (r) => $(r.total_m2));
+  text('s_depto', 'escenario', (r) => M(r.total_depto));
+  text('s_ing', 'escenario', (r) => r.ingreso ? M(r.ingreso) : 'Escribe un precio de venta');
+  dash.draw('s_mar', (el) => { const r = one('escenario'); el.textContent = r && r.margen != null ? M(r.margen) : '—'; el.className = r && r.margen != null ? (r.margen >= 0 ? 'ok' : 'bad') : ''; });
+  text('s_marpct', 'escenario', (r) => r.margen_pct != null ? '(' + P(r.margen_pct) + ' de las ventas)' : '');
+  text('p_n50', 'pareto', (r) => N(r.n50));
+
+  // Tooltip helper inside a chart box
+  function tipFor(el) { let t = el.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); } return t; }
+  function showTip(el, t, ev, html) {
+    t.replaceChildren(...html.map((s, i) => { const d = document.createElement('div'); d.textContent = s; if (i === 0) d.style.fontWeight = '600'; return d; }));
+    t.hidden = false; const b = el.getBoundingClientRect(); let x = ev.clientX - b.left + 12, y = ev.clientY - b.top + 12;
+    if (x + t.offsetWidth > b.width) x = Math.max(0, ev.clientX - b.left - t.offsetWidth - 12);
+    t.style.left = x + 'px'; t.style.top = y + 'px';
+  }
+
+  // Barras horizontales genéricas
+  function hbars(el, rows, opt) {
+    const W = el.clientWidth || 600, rowH = 26;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg');
+    const lab = svg.append('g'); const tmp = rows.map((r) => { const t = lab.append('text').attr('class', 'lbl').text(opt.label(r)); const w = t.node().getComputedTextLength(); t.remove(); return w; });
+    const left = Math.min(Math.max(...tmp, 40) + 10, W * 0.42), right = 150;
+    const H = rows.length * rowH + 4; svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const x = d3.scaleLinear().domain([0, d3.max(rows, opt.value) || 1]).range([0, Math.max(10, W - left - right)]);
+    const tip = tipFor(el);
+    const g = svg.selectAll('g.r').data(rows).join('g').attr('class', 'r').attr('transform', (d, i) => `translate(0,${i * rowH})`);
+    g.append('text').attr('class', 'lbl').attr('x', left - 8).attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => {
+      let s = opt.label(d); const t = s; return t; });
+    g.append('rect').attr('x', left).attr('y', 5).attr('height', rowH - 10).attr('rx', 2).attr('width', (d) => Math.max(1, x(opt.value(d))))
+      .style('fill', (d, i) => opt.color ? opt.color(d, i) : dash.colors[0]);
+    g.append('text').attr('x', (d) => left + x(opt.value(d)) + 6).attr('y', rowH / 2).attr('dy', '0.35em').text(opt.value_label);
+    g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rowH).style('fill', 'transparent')
+      .on('mousemove', (ev, d) => showTip(el, tip, ev, opt.tip(d))).on('mouseleave', () => { tip.hidden = true; });
+  }
+
+  dash.draw('ch_partidas', (el) => {
+    const d = dash.data('partidas');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'No se pudo cargar el costo por partida.' : '—'; return; }
+    hbars(el, d.data, { label: (r) => r.partida, value: (r) => r.importe, value_label: (r) => M(r.importe) + ' · ' + P(r.pct),
+      tip: (r) => [r.partida, 'Importe: ' + $(r.importe), 'Peso: ' + P(r.pct, 2), 'Acumulado: ' + P(r.acum, 1)] });
+  });
+
+  dash.draw('ch_comp', (el) => {
+    const d = dash.data('composicion');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'No se pudo cargar la composición.' : '—'; return; }
+    const rows = d.data.filter((r) => r.importe > 0).sort((a, b) => b.importe - a.importe);
+    hbars(el, rows, { label: (r) => r.tipo, value: (r) => r.importe, value_label: (r) => M(r.importe) + ' · ' + P(r.pct),
+      color: (r) => (r.tipo === 'Estimado global' || r.tipo === 'Cotización / precio directo') ? 'var(--cds-chart-muted)' : dash.colors[0],
+      tip: (r) => [r.tipo, 'Importe: ' + $(r.importe), 'Peso: ' + P(r.pct, 2)] });
+  });
+
+  dash.draw('ch_origen', (el) => {
+    const d = dash.data('origen');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'No se pudo cargar el origen de los precios.' : '—'; return; }
+    hbars(el, d.data, { label: (r) => r.origen, value: (r) => r.importe, value_label: (r) => M(r.importe) + ' · ' + P(r.pct),
+      color: (r) => r.origen === 'Análisis de precio unitario' ? dash.colors[0] : 'var(--cds-chart-status-critical)',
+      tip: (r) => [r.origen, 'Importe: ' + $(r.importe), 'Peso: ' + P(r.pct, 2), 'Conceptos: ' + N(r.conceptos)] });
+  });
+
+  dash.draw('ch_niveles', (el) => {
+    const d = dash.data('nivelPartida'), nv = dash.data('niveles');
+    if (d.status !== 'ok' || nv.status !== 'ok') { el.textContent = (d.status === 'error' || nv.status === 'error') ? 'No se pudo cargar el costo por nivel.' : '—'; return; }
+    const S = window.EF.SERIES, niveles = nv.data.filter((r) => r.nivel !== 'General');
+    const W = el.clientWidth || 600, rowH = 28, left = 96, right = 120, H = niveles.length * rowH + 4;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const x = d3.scaleLinear().domain([0, d3.max(niveles, (r) => r.importe) || 1]).range([0, Math.max(10, W - left - right)]);
+    const tip = tipFor(el);
+    niveles.forEach((n, i) => {
+      const g = svg.append('g').attr('transform', `translate(0,${i * rowH})`);
+      g.append('text').attr('class', 'lbl').attr('x', left - 8).attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(n.nivel);
+      let acc = 0; const parts = S.map((s, k) => { const r = d.data.find((q) => q.nivel === n.nivel && q.partida === s); return { s, k, v: r ? r.importe : 0 }; }).filter((p) => p.v > 0);
+      parts.forEach((p) => {
+        g.append('rect').attr('x', left + x(acc)).attr('y', 5).attr('height', rowH - 10).attr('width', Math.max(0.5, x(acc + p.v) - x(acc))).style('fill', dash.colors[p.k % dash.colors.length]);
+        acc += p.v;
+      });
+      g.append('text').attr('x', left + x(acc) + 6).attr('y', rowH / 2).attr('dy', '0.35em').text(M(n.importe));
+      g.append('rect').attr('x', 0).attr('width', W).attr('height', rowH).style('fill', 'transparent')
+        .on('mousemove', (ev) => showTip(el, tip, ev, [n.nivel + ' · ' + M(n.importe) + ' (' + P(n.pct) + ')'].concat(parts.map((p) => p.s + ': ' + M(p.v)))))
+        .on('mouseleave', () => { tip.hidden = true; });
+    });
+  });
+
+  function rowsTable(tbody, rows, cols, keyFn) {
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); if (keyFn) tr.setAttribute('data-key', keyFn(r));
+      cols.forEach(([f, cls]) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = f(r); tr.appendChild(td); });
+      return tr;
+    }));
+  }
+  const errRow = (tb, n, msg) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = n; td.textContent = msg; tr.appendChild(td); tb.replaceChildren(tr); };
+
+  dash.draw('t_pareto', (tb) => {
+    const d = dash.data('pareto'); if (d.status !== 'ok') { errRow(tb, 9, d.status === 'error' ? 'No se pudo cargar.' : '—'); return; }
+    rowsTable(tb, d.data, [[(r) => r.codigo], [(r) => r.concepto, 'desc'], [(r) => r.partida], [(r) => N(r.cantidad, 2), 'n'], [(r) => r.unidad || ''], [(r) => $(r.pu, 2), 'n'], [(r) => $(r.importe), 'n'], [(r) => P(r.pct, 2), 'n'], [(r) => P(r.acum, 1), 'n']]);
+  });
+  dash.draw('t_insumos', (tb) => {
+    const d = dash.data('insumos'); if (d.status !== 'ok') { errRow(tb, 5, d.status === 'error' ? 'No se pudo cargar.' : '—'); return; }
+    rowsTable(tb, d.data.slice(0, 20), [[(r) => r.insumo, 'desc'], [(r) => r.tipo], [(r) => N(r.cantidad, 1), 'n'], [(r) => r.unidad || ''], [(r) => $(r.importe), 'n']]);
+  });
+  const ckey = (r) => [r.codigo, r.nivel, r.subpartida].map(encodeURIComponent).join(',');
+  dash.draw('t_estimados', (tb) => {
+    const d = dash.data('conceptos'); if (d.status !== 'ok') { errRow(tb, 3, d.status === 'error' ? 'No se pudo cargar.' : '—'); return; }
+    const rows = d.data.filter((r) => r.origen === 'Estimado global').sort((a, b) => b.importe - a.importe);
+    rowsTable(tb, rows, [[(r) => r.codigo], [(r) => r.concepto, 'desc'], [(r) => $(r.importe), 'n']], ckey);
+  });
+  dash.draw('t_palancas', (tb) => {
+    const d = dash.data('palancas'); if (d.status !== 'ok') { errRow(tb, 4, d.status === 'error' ? 'No se pudo cargar.' : '—'); return; }
+    rowsTable(tb, d.data, [[(r) => r.partida], [(r) => $(r.importe), 'n'], [(r) => $(r.ahorro), 'n'], [(r) => $(r.ahorro_m2, 2), 'n']]);
+  });
+
+  // Explorador
+  const st = window.EF; st.fp = st.fp || ''; st.fn = st.fn || ''; st.texto = st.texto || '';
+  dash.draw('f_partida', (sel) => {
+    const d = dash.data('partidas'); const list = d.status === 'ok' ? d.data.map((r) => r.partida) : [];
+    sel.replaceChildren(new Option('Todas las partidas', ''), ...list.map((p) => new Option(p, p))); sel.value = st.fp;
+    sel.onchange = () => { st.fp = sel.value; dash.draw('t_explorador'); dash.draw('f_resumen'); };
+  });
+  dash.draw('f_nivel', (sel) => {
+    const d = dash.data('niveles'); const list = d.status === 'ok' ? d.data.map((r) => r.nivel) : [];
+    sel.replaceChildren(new Option('Todos los niveles', ''), ...list.map((p) => new Option(p, p))); sel.value = st.fn;
+    sel.onchange = () => { st.fn = sel.value; dash.draw('t_explorador'); dash.draw('f_resumen'); };
+  });
+  const filtered = () => {
+    const d = dash.data('conceptos'); if (d.status !== 'ok') return null;
+    const q = (st.texto || '').trim().toLowerCase();
+    return d.data.filter((r) => (!st.fp || r.partida === st.fp) && (!st.fn || r.nivel === st.fn) && (!q || (r.concepto + ' ' + r.codigo).toLowerCase().includes(q))).sort((a, b) => b.importe - a.importe);
+  };
+  dash.draw('t_explorador', (tb) => {
+    const rows = filtered(); if (!rows) { errRow(tb, 9, dash.data('conceptos').status === 'error' ? 'No se pudo cargar.' : '—'); return; }
+    rowsTable(tb, rows.slice(0, 100), [[(r) => r.codigo], [(r) => r.concepto, 'desc'], [(r) => r.nivel], [(r) => r.subpartida || ''], [(r) => N(r.cantidad, 2), 'n'], [(r) => r.unidad || ''], [(r) => $(r.pu, 2), 'n'], [(r) => $(r.importe), 'n'], [(r) => r.origen]], ckey);
+  });
+  dash.draw('f_resumen', (el) => {
+    const rows = filtered(); if (!rows) { el.textContent = '—'; return; }
+    const tot = rows.reduce((s, r) => s + (+r.importe || 0), 0);
+    el.textContent = N(rows.length) + ' conceptos · ' + $(tot) + (rows.length > 100 ? ' · se muestran los 100 de mayor importe' : '');
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const EF = window.EF; EF.capas = EF.capas || { exc: true, est: true, arq: true }; EF.nivel3d = EF.nivel3d || ''; EF.view = EF.view || { yaw: -0.75, pitch: 0.55, zoom: 1 };
+  // Geometría esquemática (m). X: eje 4 = 0 ... eje 15 = 88; Y: desde la Calle del Farol (eje H = 3.05, eje C = 36.65)
+  const GX = { '3': -7.5, '4': 0, '5': 8, '6': 16, '7': 24, '8': 32, '9': 40, '10': 48, '11': 56, '12': 64, '13': 72, '14': 80, '15': 88 };
+  const GY = { C: 36.65, D: 32.30, E: 24.00, F: 15.70, G: 7.40, H: 3.05 };
+  const LV = [ // nivel, piso, techo
+    ['Cimentación', -4.60, -4.35], ['Sótano', -4.35, 0], ['Planta baja', 0, 3.15], ['Nivel 1', 3.15, 7.30], ['Nivel 2', 7.30, 10.45], ['Nivel 3', 10.45, 13.60],
+    ['Nivel 4', 13.60, 16.75], ['Nivel 5', 16.75, 19.90], ['Nivel 6', 19.90, 23.05], ['Nivel 7', 23.05, 26.20], ['Nivel 8', 26.20, 29.67], ['Nivel 9', 29.67, 32.47]];
+  const PODIO = { x0: -0.7, x1: 88.7, y0: 3.05, y1: 36.65 };
+  const TORRES = [{ x0: -7.5, x1: 40, y0: GY.G, y1: GY.D, gx: ['3','4','5','6','7','8','9'] }, { x0: 48, x1: 88, y0: GY.G, y1: GY.D, gx: ['10','11','12','13','14','15'] }];
+  const PREDIO = [[-20.826, 39.592], [-14.567, 0], [102.905, 0], [96.259, 39.692]];
+  const TAL = 3.077, FONDO = -5.40;
+
+  function build() {
+    const F = []; // {p:[[x,y,z]..], c:'key', a:alpha, lv, shade}
+    const quad = (p, c, a, lv, shade) => F.push({ p, c, a, lv, shade });
+    const box = (x0, x1, y0, y1, z0, z1, c, a, lv) => {
+      quad([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], c, a, lv, 1);
+      quad([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]], c, a, lv, 0.8);
+      quad([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]], c, a, lv, 0.66);
+      quad([[x1,y1,z0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1]], c, a, lv, 0.8);
+      quad([[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]], c, a, lv, 0.66);
+    };
+    if (EF.capas.exc) {
+      const b = PODIO, t = { x0: b.x0 - TAL, x1: b.x1 + TAL, y0: b.y0 - TAL, y1: b.y1 + TAL };
+      quad([[b.x0,b.y0,FONDO],[b.x1,b.y0,FONDO],[b.x1,b.y1,FONDO],[b.x0,b.y1,FONDO]], 'exc', 0.55, 'Terreno', 0.7);
+      quad([[t.x0,t.y0,0],[t.x1,t.y0,0],[b.x1,b.y0,FONDO],[b.x0,b.y0,FONDO]], 'exc', 0.35, 'Terreno', 0.9);
+      quad([[t.x1,t.y0,0],[t.x1,t.y1,0],[b.x1,b.y1,FONDO],[b.x1,b.y0,FONDO]], 'exc', 0.35, 'Terreno', 0.75);
+      quad([[t.x1,t.y1,0],[t.x0,t.y1,0],[b.x0,b.y1,FONDO],[b.x1,b.y1,FONDO]], 'exc', 0.35, 'Terreno', 0.9);
+      quad([[t.x0,t.y1,0],[t.x0,t.y0,0],[b.x0,b.y0,FONDO],[b.x0,b.y1,FONDO]], 'exc', 0.35, 'Terreno', 0.75);
+    }
+    if (EF.capas.est) {
+      box(PODIO.x0 - 0.2, PODIO.x1 + 0.2, PODIO.y0 - 0.2, PODIO.y1 + 0.2, -4.60, -4.35, 'est', 0.95, 'Cimentación');
+      // muro de contención perimetral del sótano
+      [[PODIO.x0, PODIO.x1, PODIO.y0, PODIO.y0 + 0.25], [PODIO.x0, PODIO.x1, PODIO.y1 - 0.25, PODIO.y1], [PODIO.x0, PODIO.x0 + 0.25, PODIO.y0, PODIO.y1], [PODIO.x1 - 0.25, PODIO.x1, PODIO.y0, PODIO.y1]]
+        .forEach((w) => box(w[0], w[1], w[2], w[3], -4.35, -0.40, 'est', 0.9, 'Sótano'));
+      LV.forEach(([lv, z0, z1]) => {
+        if (lv === 'Cimentación') return;
+        const torre = z0 >= 7.30;
+        const losaLv = lv; // la losa de un nivel es la que lo cubre
+        const cols = [];
+        if (!torre) { Object.keys(GX).filter((k) => k !== '3').forEach((gx) => Object.keys(GY).forEach((gy) => cols.push([GX[gx], GY[gy]]))); }
+        else TORRES.forEach((t) => t.gx.forEach((gx) => ['D','E','F','G'].forEach((gy) => cols.push([GX[gx], GY[gy]]))));
+        const zc1 = z1 - 0.40;
+        cols.forEach(([x, y]) => box(x - 0.3, x + 0.3, y - 0.3, y + 0.3, z0, zc1, 'est', 0.95, lv));
+        const met = lv === 'Nivel 8' || lv === 'Nivel 9';
+        if (z1 <= 7.30) box(PODIO.x0, PODIO.x1, PODIO.y0, PODIO.y1, z1 - 0.40, z1, 'est', 0.95, losaLv);
+        else TORRES.forEach((t) => box(t.x0, t.x1, t.y0, t.y1, z1 - (met ? 0.20 : 0.40), z1, met ? 'met' : 'est', 0.95, losaLv));
+      });
+    }
+    if (EF.capas.arq) {
+      LV.forEach(([lv, z0, z1]) => {
+        if (lv === 'Cimentación' || lv === 'Sótano') return;
+        if (z1 <= 7.30) box(PODIO.x0 + 0.3, PODIO.x1 - 0.3, PODIO.y0 + 0.3, PODIO.y1 - 0.3, z0, z1 - 0.40, 'arq', 0.16, lv);
+        else TORRES.forEach((t) => box(t.x0 + 0.3, t.x1 - 0.3, t.y0 + 0.3, t.y1 - 0.3, z0, z1 - 0.40, 'arq', 0.16, lv));
+      });
+    }
+    return F;
+  }
+
+  const resolve = (el, v) => { const p = document.createElement('span'); p.style.color = v; el.appendChild(p); const c = getComputedStyle(p).color; p.remove(); return d3.color(c) || d3.color('#888'); };
+
+  dash.draw('modelo3d', {
+    mount(el) {
+      const cv = document.createElement('canvas'); el.appendChild(cv);
+      const st = { cv, drag: null };
+      cv.addEventListener('pointerdown', (e) => { st.drag = { x: e.clientX, y: e.clientY, yaw: EF.view.yaw, pitch: EF.view.pitch }; cv.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing'; });
+      cv.addEventListener('pointermove', (e) => { if (!st.drag) return; EF.view.yaw = st.drag.yaw + (e.clientX - st.drag.x) * 0.008; EF.view.pitch = Math.max(0.05, Math.min(1.45, st.drag.pitch + (e.clientY - st.drag.y) * 0.006)); st.render(); });
+      const end = () => { st.drag = null; el.style.cursor = ''; };
+      cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+      st.render = () => {
+        const W = el.clientWidth || 700, H = Math.max(360, Math.min(560, W * 0.55)), dpr = window.devicePixelRatio || 1;
+        cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
+        const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+        const col = { est: resolve(el, dash.colors[1 % dash.colors.length]), met: resolve(el, dash.colors[2 % dash.colors.length]), arq: resolve(el, dash.colors[5 % dash.colors.length]),
+          exc: resolve(el, dash.colors[0]), hi: resolve(el, 'var(--cds-chart-status-critical)'), line: resolve(el, 'var(--cds-chart-axis)'), ground: resolve(el, 'var(--cds-chart-grid)') };
+        const { yaw, pitch, zoom } = EF.view, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const C = [44, 20, 14], s = Math.min(W / 130, H / 78) * zoom;
+        const P = ([x, y, z]) => { const dx = x - C[0], dy = y - C[1], dz = z - C[2]; const a = cy * dx - sy * dy, b = sy * dx + cy * dy; return [W / 2 + a * s, H / 2 - (dz * cp + b * sp) * s, b * cp - dz * sp]; };
+        // terreno: polígono del predio
+        ctx.beginPath(); PREDIO.forEach((q, i) => { const r = P([q[0], q[1], 0]); i ? ctx.lineTo(r[0], r[1]) : ctx.moveTo(r[0], r[1]); }); ctx.closePath();
+        const g = col.ground.copy({ opacity: 0.35 }); ctx.fillStyle = g + ''; ctx.fill(); ctx.strokeStyle = col.line + ''; ctx.lineWidth = 1; ctx.stroke();
+        const sel = EF.nivel3d;
+        const faces = build().map((f) => { const pr = f.p.map(P); return { f, pr, d: pr.reduce((t, q) => t + q[2], 0) / pr.length }; }).sort((a, b) => b.d - a.d);
+        faces.forEach(({ f, pr }) => {
+          const on = !sel || f.lv === sel;
+          let c = d3.color(sel && f.lv === sel ? col.hi : col[f.c]); c = d3.rgb(c.r * f.shade, c.g * f.shade, c.b * f.shade);
+          c.opacity = on ? f.a : f.a * 0.18;
+          ctx.beginPath(); pr.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath();
+          ctx.fillStyle = c + ''; ctx.fill();
+          if (f.c === 'arq' && on) { ctx.strokeStyle = d3.rgb(c.r, c.g, c.b, 0.35) + ''; ctx.lineWidth = 0.5; ctx.stroke(); }
+        });
+        // ejes
+        ctx.fillStyle = col.line + ''; ctx.font = '11px sans-serif';
+        Object.entries(GX).forEach(([k, x]) => { const r = P([x, -2.5, 0]); ctx.fillText(k, r[0] - 3, r[1] + 4); });
+        Object.entries(GY).forEach(([k, y]) => { const r = P([93, y, 0]); ctx.fillText(k, r[0] - 3, r[1] + 4); });
+      };
+      return st;
+    },
+    update(el, st) { st.render(); }
+  });
+
+  dash.draw('f3d_nivel', (sel) => {
+    const d = dash.data('niveles'); const list = d.status === 'ok' ? d.data.map((r) => r.nivel).filter((n) => n !== 'General' && n !== 'Fachadas') : [];
+    sel.replaceChildren(new Option('Todos los niveles', ''), ...list.map((n) => new Option(n === 'Terreno' ? 'Excavación' : n, n))); sel.value = EF.nivel3d;
+    sel.onchange = () => { EF.nivel3d = sel.value; dash.draw('modelo3d'); dash.draw('m3d_info'); };
+  });
+
+  dash.draw('m3d_info', (el) => {
+    const d = dash.data('niveles');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    if (!EF.nivel3d) { el.removeAttribute('data-where'); el.setAttribute('data-field', 'nivel'); el.textContent = 'Selecciona un nivel para ver su costo.'; return; }
+    const r = d.data.find((x) => x.nivel === EF.nivel3d);
+    el.setAttribute('data-field', 'importe'); el.setAttribute('data-where', 'nivel=' + encodeURIComponent(EF.nivel3d));
+    el.textContent = r ? (EF.nivel3d === 'Terreno' ? 'Excavación y terracerías' : EF.nivel3d) + ': ' + EF.fmt.M(r.importe) + ' (' + EF.fmt.P(r.pct) + ' del costo directo)' : '—';
+  });
+
+  const toggle = (id, k) => document.querySelectorAll('#' + id).forEach((el) => el.addEventListener('change', () => { EF.capas[k] = el.checked; dash.draw('modelo3d'); }));
+  toggle('c-exc', 'exc'); toggle('c-est', 'est'); toggle('c-arq', 'arq');
+  document.querySelectorAll('#b-zin').forEach((b) => b.addEventListener('click', () => { EF.view.zoom = Math.min(4, EF.view.zoom * 1.25); dash.draw('modelo3d'); }));
+  document.querySelectorAll('#b-zout').forEach((b) => b.addEventListener('click', () => { EF.view.zoom = Math.max(0.4, EF.view.zoom / 1.25); dash.draw('modelo3d'); }));
+  document.querySelectorAll('#b-reset').forEach((b) => b.addEventListener('click', () => { EF.view.yaw = -0.75; EF.view.pitch = 0.55; EF.view.zoom = 1; dash.draw('modelo3d'); }));
+})();
+</script>
+<script>
+(function () {
+  const el = document.querySelector('.m3d'); if (!el) return;
+  el.addEventListener('keydown', (e) => {
+    const v = window.EF.view; let used = true;
+    if (e.key === 'ArrowLeft') v.yaw -= 0.12; else if (e.key === 'ArrowRight') v.yaw += 0.12;
+    else if (e.key === 'ArrowUp') v.pitch = Math.max(0.05, v.pitch - 0.08); else if (e.key === 'ArrowDown') v.pitch = Math.min(1.45, v.pitch + 0.08);
+    else used = false;
+    if (used) { e.preventDefault(); dash.draw('modelo3d'); }
+  });
+  dash._load();
+})();
+</script>
+</body>
+</html>
