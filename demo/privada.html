@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-modo="privada">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Construcción virtual ALARIS · Demo de control de obra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE: herramienta de trabajo seria, clara, de oficina de obra.
+   IDEA: la carpeta de control de la residencia: cifras arriba, catálogo debajo, firmas al margen.
+   PICTURE: curva S y modelo 3D con lo ejecutado en sólido.
+   COLOUR and TYPE: negro Alaris, dorado de acento, rojo solo para atraso; Space Grotesk + Inter.
+   LAYOUT: barra de rol fija, pestañas, paneles a todo el ancho hasta 1240px. */
+:root{color-scheme:light dark;--bg:light-dark(#F7F4EE,#161415);--card:light-dark(#FFFDF9,#221F20);--ink:light-dark(#201E1F,#F2EEE7);--mut:light-dark(#625B57,#B5ADA5);--line:light-dark(#E3DCD0,#3A3536);--gold:light-dark(#7A5C26,#D1AE6C);--gold2:#D1AE6C;--red:light-dark(#C8262B,#F0686C);--ok:light-dark(#2F6B45,#7FC79A);--amb:light-dark(#9A6A0B,#E3B04B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.skip{position:absolute;left:-9999px;top:0;background:#D1AE6C;color:#201E1F;padding:10px 16px;z-index:100;font-weight:600}.skip:focus{left:12px;top:12px}</style>
+</head>
+<body>
+<a class="skip" href="#tabs">Saltar al contenido</a>
+<style>
+.top{background:#201E1F;color:#F7F4EE;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--gold2)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.brand{font-family:'Space Grotesk';font-weight:700;font-size:19px}.brand b{color:var(--gold2)}
+.obra{font-size:13px;color:#CFC8BC}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.roles button{background:transparent;border:1px solid #5A5354;color:#F7F4EE;border-radius:999px;padding:8px 13px;min-height:40px;cursor:pointer;font-size:13px}
+.roles button[aria-pressed=true]{background:var(--gold2);border-color:var(--gold2);color:#201E1F;font-weight:600}
+.note{background:light-dark(#F3E7CC,#3A3020);color:var(--ink);font-size:13px}
+.note .wrap{padding-block:8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.hint{font-size:14px;margin:14px 0 4px}.hint b{color:var(--gold)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:8px;overflow-x:auto}
+.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:var(--mut);font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+.linkbtn{background:none;border:0;color:var(--gold);text-decoration:underline;cursor:pointer;padding:6px 0}
+.btn{background:#201E1F;color:#F7F4EE;border:0;border-radius:6px;padding:9px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
+.btn.g{background:var(--gold2);color:#201E1F}.btn.r{background:#C8262B}.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.roles button:focus-visible,.tabs a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+section.v{padding:18px 0 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.kpi .l{font-size:13px;color:var(--mut)}.kpi .v{font-family:'Space Grotesk';font-size:clamp(26px,3vw,34px);font-weight:700;margin:4px 0}.kpi .f{font-size:13px;color:var(--mut)}
+.kpi.bad .v{color:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.bar{height:10px;background:var(--line);border-radius:5px;position:relative;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--red)}
+.prow{margin:10px 0}.prow .t{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
+.p-ok{color:var(--ok)}.p-amb{color:var(--amb)}.p-red{color:var(--red)}.p-mut{color:var(--mut)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.filters select,.filters input{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:16px}
+.est{margin-bottom:12px}.est h3{font-size:18px}.est .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin:6px 0 10px}
+.est dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0}.est dt{font-size:12px;color:var(--mut)}.est dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.log{font-size:12px;color:var(--mut);margin-top:8px}
+.feed .it{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin:8px 0}.feed .it.obs{border-color:var(--red)}.feed .it.sol{border-color:var(--amb)}.feed .it.dro{border-color:var(--gold2)}
+.feed .h{font-size:12px;color:var(--mut)}
+.compose{display:grid;gap:8px}.compose textarea{min-height:80px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:16px}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}@media(max-width:860px){.viewer{grid-template-columns:minmax(0,1fr)}}
+#scene{position:relative;height:min(64vh,560px);background:light-dark(#EDE8DF,#1C1A1B);border-radius:8px;overflow:hidden}#cv{width:100%;height:100%;display:block}
+#vMsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:8px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;margin:8px 0}dl.kv dt{color:var(--mut)}dl.kv dd{margin:0}
+dialog{border:0;border-radius:10px;padding:0;max-width:min(520px,94vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
+dialog form{padding:20px;display:grid;gap:10px}dialog label{display:grid;gap:4px;font-size:13px;color:var(--mut)}dialog input,dialog textarea,dialog select{font-size:16px;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#201E1F;color:#F7F4EE;padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;max-width:92vw}
+.muted{color:var(--mut)}
+@media(max-width:700px){.top{position:static}.roles{margin-left:0}}
+.wa{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:6px;background:#201E1F;color:#F7F4EE;font-weight:600;text-decoration:none;font-size:14px}
+.tourbtn{background:#C8262B;color:#FBF8F3;border:0;border-radius:6px;padding:8px 14px;min-height:40px;font-weight:600;cursor:pointer}
+#tour{position:fixed;right:16px;bottom:16px;z-index:40;width:min(380px,calc(100vw - 32px));background:#201E1F;color:#F2EEE7;border-radius:10px;padding:18px;box-shadow:0 12px 40px #0006;border-top:4px solid #D1AE6C}
+#tour h3{font-size:18px;color:#F7F4EE;margin-bottom:6px}#tour p{margin:0 0 12px;color:#CFC8BC;font-size:15px}#tour .n{font-size:12px;color:#D1AE6C;font-weight:600;margin-bottom:4px}#tour .acts{margin-top:0}#tour .btn.o{color:#F7F4EE;border-color:#5A5354}
+.hl{outline:3px solid #C8262B!important;outline-offset:3px;border-radius:6px;animation:pulse 1.4s ease-in-out 3}@keyframes pulse{50%{outline-color:#D1AE6C}}
+.big{font-family:'Space Grotesk';font-size:clamp(30px,4vw,46px);font-weight:700;line-height:1.05}
+
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<header class="top"><div class="wrap">
+<div><div class="brand">Construcción virtual <b>ALARIS</b> · Demo</div><div class="obra">Obra demo · Edificio de 6 niveles, estructura de concreto · Contrato a precios unitarios</div></div>
+<div class="roles" id="roles" role="group" aria-label="Entrar como"></div>
+</div></header>
+<div class="note"><div class="wrap"><span>Demo de libre acceso.</span><button class="tourbtn" id="tourGo" type="button">Recorrido guiado de 2 minutos</button><a class="wa" id="waTop" href="https://wa.me/522226184760" target="_blank" rel="noopener noreferrer">Agendar una explicación por WhatsApp</a><button class="linkbtn" id="reset" type="button">Reiniciar demo</button></div></div>
+<main class="wrap">
+<p class="hint" id="hint"></p>
+<nav class="tabs" id="tabs" aria-label="Secciones">
+<a href="#resumen">Resumen</a><a href="#avance">Avance por concepto</a><a href="#estimaciones">Estimaciones</a><a href="#bitacora">Bitácora y solicitudes</a><a href="#compras">Materiales</a><a href="#diferencias">Presupuesto contra modelo</a><a href="#modelo">Modelo 3D</a>
+</nav>
+
+<section class="v" id="v-resumen">
+<div class="kpis" id="kpis"></div>
+<div class="two">
+<div class="card"><h2 style="font-size:20px">Curva S: programado contra real validado</h2><p class="muted" style="margin:4px 0 0;font-size:13px">Importe acumulado en millones de pesos, sin IVA.</p><div class="fig" id="curva"><svg id="curvaSvg" role="img" aria-label="Curva S del avance programado y real"></svg></div></div>
+<div class="card"><h2 style="font-size:20px">Avance por partida</h2><p class="muted" style="margin:4px 0 0;font-size:13px">Barra: real validado. Línea roja: programado a la fecha.</p><div id="partidas"></div></div>
+</div>
+</section>
+
+<section class="v" id="v-avance" hidden>
+<div class="card" id="pendBox"></div>
+<div class="filters"><select id="fP" aria-label="Partida"></select><input id="fQ" type="search" placeholder="Buscar concepto o clave" aria-label="Buscar concepto"><label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="fA"> Solo con avance</label></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Clave</th><th>Concepto</th><th>Unidad</th><th>Contrato</th><th>Modelo</th><th>Validado</th><th>Por validar</th><th>Avance</th><th>Programado</th><th></th></tr></thead><tbody id="cBody"></tbody></table></div>
+</section>
+
+<section class="v" id="v-estimaciones" hidden>
+<div class="card" style="margin-bottom:12px"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><div><h2 style="font-size:20px">Estimaciones</h2><p class="muted" style="margin:4px 0 0;font-size:13px" id="estTxt">Periodo no mayor de un mes. Supervisión revisa y firma; la residencia autoriza en no más de 15 días; pago en no más de 20 días (art. 54 LOPSRM). Ejemplo con anticipo del 30 % y retención del 5 al millar.</p></div><button class="btn g" id="genEst" type="button">Generar estimación al corte</button></div></div>
+<div id="estList"></div>
+</section>
+
+<section class="v" id="v-bitacora" hidden>
+<div class="two">
+<div class="card"><h2 style="font-size:20px">Notas, solicitudes y observaciones</h2><div class="filters"><select id="bT" aria-label="Tipo"><option value="">Todo</option><option>Nota</option><option>Solicitud</option><option>Observación</option><option>Enterado DRO</option><option>Sistema</option></select></div><div class="feed" id="feed"></div></div>
+<div><div class="card" id="composeBox"></div><div class="card" style="margin-top:14px"><h2 style="font-size:18px">Hitos estructurales</h2><p class="muted" style="font-size:13px;margin:4px 0 8px">El DRO firma de enterado cuando la supervisión ya validó el hito.</p><div id="hitos"></div></div></div>
+</div>
+</section>
+
+<section class="v" id="v-compras" hidden>
+<div class="card" style="margin-bottom:12px"><h2 style="font-size:20px">Solicitudes de material</h2><div id="reqs" style="margin-top:8px"></div></div>
+<p class="muted" style="font-size:13px">Explosión de insumos del modelo en doble unidad: la de proyecto y la de compra.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Insumo</th><th>Frente</th><th>Cantidad</th><th>Unidad de compra</th><th>Se requiere</th><th>Importe</th><th></th></tr></thead><tbody id="mBody"></tbody></table></div>
+</section>
+
+<section class="v" id="v-diferencias" hidden>
+<div class="card" style="margin-bottom:12px"><p class="muted" style="margin:0 0 6px;font-size:13px">Lo que encontró la construcción virtual antes de construir</p><div class="big" id="difBig"></div><p id="difTxt" style="margin:8px 0 0;max-width:70ch"></p></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Clave</th><th>Concepto</th><th>Presupuesto</th><th>Modelo</th><th>Diferencia</th><th>Importe</th></tr></thead><tbody id="dBody"></tbody></table></div>
+</section>
+
+<section class="v" id="v-modelo" hidden>
+<div class="filters"><select id="vNiv" aria-label="Nivel"><option value="">Todos los niveles</option></select><button class="btn o" id="vGhost" type="button">Ocultar lo pendiente</button><button class="btn o" id="vHome" type="button">Vista inicial</button></div>
+<div class="legend"><span><i style="background:#9C968C"></i>Validado por supervisión</span><span><i style="background:#E3B04B"></i>Capturado, por validar</span><span><i style="background:#C9C3B8;opacity:.45"></i>Pendiente</span></div>
+<div class="viewer"><div id="scene"><canvas id="cv"></canvas><div id="vMsg">Cargando modelo…</div></div><div class="card"><h2 style="font-size:18px">Elemento</h2><div id="elInfo" class="muted" style="font-size:14px;margin-top:8px">Toca un elemento del modelo para ver sus cantidades y su avance.</div><p class="muted" id="vCount" style="font-size:12px;margin-top:12px"></p></div></div>
+</section>
+</main>
+<dialog id="dlg"><form id="dForm" method="dialog"><h2 id="dT" style="font-size:20px"></h2><p id="dS" class="muted" style="margin:0;font-size:13px"></p><div id="dB" style="display:grid;gap:10px"></div><p id="dE" style="color:var(--red);margin:0;font-size:13px"></p><div class="acts"><button class="btn g" id="dOk" value="ok">Guardar</button><button class="btn o" value="cancel" formnovalidate>Cancelar</button></div></form></dialog>
+<div id="toast" hidden></div>
+<div id="tour" hidden role="dialog" aria-label="Recorrido guiado"><div class="n" id="tN"></div><h3 id="tT"></h3><p id="tX"></p><div class="acts"><button class="btn g" type="button" id="tNext">Siguiente</button><button class="btn o" type="button" id="tPrev">Anterior</button><button class="btn o" type="button" id="tEnd">Cerrar</button></div></div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(x,d=2)=>Number(x||0).toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=x=>'$'+nf(x,0);const mm=x=>'$'+nf(x/1e6,2)+' M';const pct=x=>nf(100*(x||0),1)+' %';
+const TODAY='2026-12-10';const d2n=s=>s?Math.round(Date.parse(s+'T12:00:00Z')/864e5):null;const T0=d2n(TODAY);
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const fd=s=>{if(!s)return '—';const [y,m,d]=s.slice(0,10).split('-');return +d+'-'+MES[m-1]+'-'+y};
+const MODE=document.documentElement.dataset.modo||'publica',PRIV=MODE==='privada';
+const ROLES=PRIV?[['tit','Dueño o inversionista','Ves todo: avance físico y financiero, desviaciones, compras y pagos. Registras los pagos al constructor.'],['res','Gerente de proyecto','Haces notas, solicitudes y observaciones, autorizas estimaciones y solicitudes de material.'],['sup','Control de obra ALARIS','Validas, observas o rechazas el avance capturado y revisas y firmas estimaciones.'],['con','Residente del constructor','Capturas avance por cantidad, generas estimaciones, solicitas material y atiendes observaciones.'],['dro','DRO','Consultas el avance y firmas de enterado los hitos estructurales.']]:[['tit','Titular de obras','Ves todo: avance físico y financiero, alertas y estimaciones. Registras los pagos.'],['res','Residente de la dependencia','Haces notas, solicitudes y observaciones, autorizas estimaciones y solicitudes de material.'],['sup','Supervisión externa','Validas, observas o rechazas el avance capturado y revisas y firmas estimaciones.'],['con','Superintendente del contratista','Capturas avance por cantidad, generas estimaciones, solicitas material y atiendes observaciones.'],['dro','DRO','Consultas el avance y firmas de enterado los hitos estructurales.']];
+const RN=Object.fromEntries(ROLES.map(r=>[r[0],r[1]]));
+const ANT=0.30,RET=PRIV?0:0.005,KEY='alaris-demo-'+MODE+'-v1';
+let D,C,CBY,TOT,S,M=null,G={};
+
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3200)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function now(){const n=new Date();return TODAY+' '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}
+function log(tipo,txt,extra){S.bit.unshift(Object.assign({id:'b'+Date.now()+Math.random().toString(36).slice(2,5),at:now(),by:S.rol,tipo,txt},extra||{}))}
+
+function seed(){
+  const caps=[];let i=0;
+  Object.entries(D.EX).forEach(([cid,q])=>{const c=CBY.get(cid);let dt=c.fin&&c.fin<'2026-12-08'?c.fin:'2026-12-08';if(c.p==='ESTRUCTURA'&&c.fin<'2026-11-01')dt='2026-12-0'+(3+(i%5));caps.push({id:'k'+(i++),cid,q,at:dt,st:'validado',by:'con',vb:'sup',nota:''})});
+  caps.push({id:'k'+(i++),cid:'LOS_ACERO_8_PB',q:6200,at:'2026-12-09',st:'capturado',by:'con',nota:'Trabes eje 1 a 4, nivel PB',vb:''});
+  caps.push({id:'k'+(i++),cid:'CIM_COL_PB',q:40,at:'2026-12-09',st:'observado',by:'con',vb:'sup',nota:'Columnas eje 5',obs:'Falta foto del descimbrado y verificación de plomo en eje 5-B.'});
+  const est=[];[['2026-10-31','pagada','2026-11-05','2026-11-14','2026-11-28'],['2026-11-30','autorizada','2026-12-04','2026-12-08',null]].forEach(([corte,st,pres,aut,pag],k)=>{
+    const prev=k?est[k-1].corte:'0000';const items={};caps.filter(x=>x.st==='validado'&&x.at>prev&&x.at<=corte).forEach(x=>items[x.cid]=(items[x.cid]||0)+x.q);
+    est.push({n:k+1,corte,items,st,pres,firm:pres,aut,pag,log:[]})});
+  S={v:1,rol:'tit',caps,est,bit:[],reqs:[{id:'r1',ins:'Varilla #8 fy=4200',q:494,u:'Varilla de 12 m (pzas)',at:'2026-12-08',st:'solicitada',by:'con',nota:'Trabes y losa N1'}],hitos:{}};
+  S.bit=[{id:'s1',at:'2026-12-09 10:20',by:'sup',tipo:'Observación',txt:'Cimbra de columnas eje 5: falta foto del descimbrado y verificación de plomo en eje 5-B.',st:'abierta'},
+  {id:'s2',at:'2026-12-08 17:05',by:'res',tipo:'Solicitud',txt:'Se solicita al superintendente programa de colado de losa N1 con una semana de anticipación.',st:'abierta'},
+  {id:'s3',at:'2026-12-08 13:40',by:'res',tipo:'Nota',txt:'Estimación 2 autorizada; se turna a pago.'},
+  {id:'s4',at:'2026-11-20 12:00',by:'dro',tipo:'Enterado DRO',txt:'Firma de enterado: colado de cabezales y contratrabes.'}];
+  S.hitos={cim:{st:'firmado',at:'2026-11-20'}};
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){S=s;return}}catch(e){}seed()}
+
+/* ---------- cálculos ---------- */
+const valQ=cid=>S.caps.reduce((t,x)=>t+(x.cid===cid&&x.st==='validado'?x.q:0),0);
+const pendQ=cid=>S.caps.reduce((t,x)=>t+(x.cid===cid&&x.st==='capturado'?x.q:0),0);
+const estQ=cid=>S.est.reduce((t,e)=>t+(e.items[cid]||0),0);
+function progF(c,t){const a=d2n(c.ini),b=d2n(c.fin);if(a==null)return 0;if(t<a)return 0;if(t>=b)return 1;return (t-a+1)/(b-a+1)}
+function estMonto(e){const b=Object.entries(e.items).reduce((t,[cid,q])=>t+q*(CBY.get(cid)?.pu||0),0);return {b,am:b*ANT,ret:b*RET,neto:b-b*ANT-b*RET}}
+function totals(){let real=0,prog=0,pag=0;C.forEach(c=>{real+=valQ(c.id)*c.pu;prog+=progF(c,T0)*c.q*c.pu});S.est.forEach(e=>{if(e.st==='pagada')pag+=estMonto(e).b});return {real,prog,pag}}
+const can=a=>({cap:['con'],val:['sup'],gen:['con'],firm:['sup'],aut:['res'],pag:['tit'],req:['con'],areq:['res'],dro:['dro'],atender:['con'],cerrar:['res']}[a]||[]).includes(S.rol);
+
+/* ---------- vistas ---------- */
+function renderRoles(){$('roles').innerHTML=ROLES.map(r=>`<button type="button" data-r="${r[0]}" aria-pressed="${S.rol===r[0]}">${esc(r[1])}</button>`).join('');const r=ROLES.find(x=>x[0]===S.rol);$('hint').innerHTML=`Entraste como <b>${esc(r[1])}</b>. ${esc(r[2])} Cambia de rol arriba para ver el mismo avance desde otro lugar.`}
+function renderResumen(){const t=totals();const dev=t.prog-t.real;const pv=S.caps.filter(x=>x.st==='capturado').length;
+  const tr=S.est.filter(e=>['generada','firmada'].includes(e.st));const dias=tr.length?Math.max(...tr.map(e=>T0-d2n(e.pres||TODAY))):0;
+  const obs=S.bit.filter(b=>b.tipo==='Observación'&&b.st==='abierta').length;
+  const K=[['Avance físico real',pct(t.real/TOT),'Validado por supervisión · '+mm(t.real)],['Programado a la fecha',pct(t.prog/TOT),mm(t.prog)+' de '+mm(TOT)],['Desviación',(dev>0?'−':'+')+mm(Math.abs(dev)),dev>0?'Atraso contra programa':'Adelanto contra programa',dev>0],['Avance financiero',pct(t.pag/TOT),'Estimaciones pagadas · '+mm(t.pag)],['Por validar',String(pv),'Capturas esperando a la supervisión',pv>0],['Estimaciones en trámite',String(tr.length),tr.length?'La más antigua lleva '+dias+' de 15 días':'Ninguna en revisión',dias>15],['Observaciones abiertas',String(obs),'De residencia y supervisión',obs>0]];
+  $('kpis').innerHTML=K.map(k=>`<div class="card kpi${k[3]?' bad':''}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="f">${esc(k[2])}</div></div>`).join('');
+  const P={};C.forEach(c=>{const o=P[c.p]||(P[c.p]={imp:0,r:0,g:0});o.imp+=c.q*c.pu;o.r+=valQ(c.id)*c.pu;o.g+=progF(c,T0)*c.q*c.pu});
+  $('partidas').innerHTML=Object.entries(P).map(([p,o])=>`<div class="prow"><div class="t"><span>${esc(p)}</span><span>${pct(o.r/o.imp)} de ${pct(o.g/o.imp)}</span></div><div class="bar" aria-hidden="true"><i style="width:${100*o.r/o.imp}%"></i><u style="left:calc(${100*o.g/o.imp}% - 1px)"></u></div></div>`).join('');
+  drawCurva()}
+function drawCurva(){const s=$('curvaSvg');const W=s.clientWidth,H=s.clientHeight;if(!W)return;const a=d2n('2026-09-21'),b=d2n('2027-04-05');const pts=[];for(let t=a;t<=b;t+=7)pts.push(t);
+  const pr=pts.map(t=>C.reduce((s,c)=>s+progF(c,t)*c.q*c.pu,0));const re=pts.filter(t=>t<=T0).map(t=>S.caps.reduce((s,x)=>s+(x.st==='validado'&&d2n(x.at)<=t?x.q*(CBY.get(x.cid)?.pu||0):0),0));
+  re.push(totals().real);const L=44,R=12,Tp=14,B=28;const X=t=>L+(t-a)/(b-a)*(W-L-R),Y=v=>Tp+(1-v/TOT)*(H-Tp-B);
+  const path=(arr,ts)=>arr.map((v,i)=>(i?'L':'M')+X(ts[i]).toFixed(1)+' '+Y(v).toFixed(1)).join('');const rt=pts.filter(t=>t<=T0).concat([T0]);
+  let g='';[0,.25,.5,.75,1].forEach(f=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(f*TOT)}" y2="${Y(f*TOT)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(f*TOT)+4}" font-size="11" text-anchor="end" fill="var(--mut)">${nf(f*TOT/1e6,0)}</text>`});
+  const ms=W<520?[0,2,4,6]:[0,1,2,3,4,5,6];ms.forEach(k=>{const t=d2n(['2026-10-01','2026-11-01','2026-12-01','2027-01-01','2027-02-01','2027-03-01','2027-04-01'][k]);g+=`<text x="${X(t)}" y="${H-8}" font-size="11" text-anchor="middle" fill="var(--mut)">${['oct','nov','dic','ene','feb','mar','abr'][k]}</text>`});
+  g+=`<line x1="${X(T0)}" x2="${X(T0)}" y1="${Tp}" y2="${H-B}" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="${X(T0)+4}" y="${Tp+10}" font-size="11" fill="var(--mut)">hoy</text>`;
+  g+=`<path d="${path(pr,pts)}" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="6 4"/><path d="${path(re,rt)}" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+  const lx=W<520?L+6:W-R-190;g+=`<g font-size="12" fill="var(--ink)"><line x1="${lx}" x2="${lx+22}" y1="${Tp+30}" y2="${Tp+30}" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${lx+28}" y="${Tp+34}">Programado</text><line x1="${lx}" x2="${lx+22}" y1="${Tp+50}" y2="${Tp+50}" stroke="var(--red)" stroke-width="3"/><text x="${lx+28}" y="${Tp+54}">Real validado</text></g>`;s.innerHTML=g}
+
+function renderAvance(){const parts=[...new Set(C.map(c=>c.p))];if(!$('fP').options.length)$('fP').innerHTML='<option value="">Todas las partidas</option>'+parts.map(p=>`<option>${esc(p)}</option>`).join('');
+  const p=$('fP').value,q=$('fQ').value.toLowerCase(),sa=$('fA').checked;
+  $('cBody').innerHTML=C.filter(c=>(!p||c.p===p)&&(!q||(c.c+' '+c.cc).toLowerCase().includes(q))&&(!sa||valQ(c.id)+pendQ(c.id)>0)).map(c=>{const v=valQ(c.id),pq=pendQ(c.id),f=c.q?v/c.q:0,g=progF(c,T0);
+    return `<tr><td class="mono">${esc(c.c)}</td><td>${esc(c.cc)}</td><td>${esc(c.u)}</td><td class="n">${nf(c.q)}</td><td class="n">${nf(c.qm)}</td><td class="n">${nf(v)}</td><td class="n">${pq?nf(pq):''}</td><td class="n"><span class="pill ${f>=g-0.001?'p-ok':'p-red'}">${pct(f)}</span></td><td class="n">${pct(g)}</td><td>${can('cap')&&v+pq<c.q?`<button class="btn o" type="button" data-cap="${esc(c.id)}">Capturar</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="10" class="muted">Sin conceptos con ese filtro.</td></tr>';
+  const pend=S.caps.filter(x=>x.st==='capturado'||x.st==='observado'||x.st==='rechazado').slice().reverse();
+  $('pendBox').innerHTML=`<h2 style="font-size:20px">Capturas en revisión</h2><p class="muted" style="font-size:13px;margin:4px 0 8px">Solo lo validado por la supervisión cuenta para estimación.</p>`+(pend.length?`<div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Concepto</th><th>Cantidad</th><th>Ubicación</th><th>Estado</th><th></th></tr></thead><tbody>${pend.map(x=>{const c=CBY.get(x.cid);const pl={capturado:['p-amb','Por validar'],observado:['p-red','Observado'],rechazado:['p-mut','Rechazado']}[x.st];
+    let a='';if(x.st==='capturado'&&can('val'))a=`<button class="btn g" type="button" data-va="${x.id}">Validar</button> <button class="btn o" type="button" data-ob="${x.id}">Observar</button> <button class="btn o" type="button" data-re="${x.id}">Rechazar</button>`;
+    if(x.st==='observado'&&can('atender'))a=`<button class="btn o" type="button" data-at="${x.id}">Atender y reenviar</button>`;
+    return `<tr><td>${fd(x.at)}</td><td>${esc(c.c)} · ${esc(c.cc)}</td><td class="n">${nf(x.q)} ${esc(c.u)}</td><td>${esc(x.nota)}${x.obs?`<div style="color:var(--red);font-size:12px">${esc(x.obs)}</div>`:''}</td><td><span class="pill ${pl[0]}">${pl[1]}</span></td><td>${a}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="muted">No hay capturas en revisión.</p>')}
+
+function renderEst(){const disp=C.some(c=>valQ(c.id)-estQ(c.id)>1e-6);$('genEst').disabled=!(can('gen')&&disp&&!S.est.some(e=>e.corte===TODAY));$('genEst').title=can('gen')?'':'Solo el superintendente genera estimaciones';
+  const L={generada:['p-amb','Presentada, por firmar'],firmada:['p-amb','Firmada, por autorizar'],autorizada:['p-ok','Autorizada, por pagar'],pagada:['p-ok','Pagada']};
+  $('estList').innerHTML=S.est.slice().reverse().map(e=>{const m=estMonto(e);const dr=e.aut?d2n(e.aut)-d2n(e.pres):T0-d2n(e.pres);const n=Object.keys(e.items).length;
+    let a='';if(e.st==='generada'&&can('firm'))a=`<button class="btn g" type="button" data-fi="${e.n}">Revisar y firmar</button><button class="btn o" type="button" data-de="${e.n}">Devolver con observaciones</button>`;
+    if(e.st==='firmada'&&can('aut'))a=`<button class="btn g" type="button" data-au="${e.n}">Autorizar</button>`;if(e.st==='autorizada'&&can('pag'))a=`<button class="btn g" type="button" data-pa="${e.n}">Registrar pago</button>`;
+    return `<div class="card est"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><h3>Estimación ${e.n}</h3><span class="pill ${L[e.st][0]}">${L[e.st][1]}</span></div>
+    <div class="meta"><span>Corte ${fd(e.corte)}</span><span>Presentada ${fd(e.pres)}</span><span>Revisión: ${dr} de 15 días</span>${e.pag?`<span>Pagada ${fd(e.pag)}</span>`:''}<span>${n} conceptos</span></div>
+    <dl><div><dt>Importe estimado</dt><dd>${money(m.b)}</dd></div><div><dt>Amortización anticipo 30 %</dt><dd>−${money(m.am)}</dd></div>${RET?`<div><dt>Retención 5 al millar</dt><dd>−${money(m.ret)}</dd></div>`:''}<div><dt>Neto a pagar</dt><dd>${money(m.neto)}</dd></div></dl>
+    <details style="margin-top:10px"><summary style="cursor:pointer;font-size:14px">Números generadores</summary><div class="scroll"><table><thead><tr><th>Clave</th><th>Concepto</th><th>Cantidad</th><th>P.U.</th><th>Importe</th></tr></thead><tbody>${Object.entries(e.items).map(([cid,q])=>{const c=CBY.get(cid);return `<tr><td>${esc(c.c)}</td><td>${esc(c.cc)}</td><td class="n">${nf(q)} ${esc(c.u)}</td><td class="n">${money(c.pu)}</td><td class="n">${money(q*c.pu)}</td></tr>`}).join('')}</tbody></table></div></details>
+    ${a?`<div class="acts">${a}</div>`:''}${e.log.length?`<div class="log">${e.log.map(esc).join(' · ')}</div>`:''}</div>`}).join('')}
+
+function renderBit(){const t=$('bT').value;$('feed').innerHTML=S.bit.filter(b=>!t||b.tipo===t).map(b=>{const cls={Observación:'obs',Solicitud:'sol','Enterado DRO':'dro'}[b.tipo]||'';
+  let a=`<button class="linkbtn" type="button" data-cp="${b.id}">Copiar para bitácora electrónica</button>`;if(b.st==='abierta'&&can('cerrar'))a+=` · <button class="linkbtn" type="button" data-ce="${b.id}">Cerrar</button>`;if(b.st==='abierta'&&can('atender'))a+=` · <button class="linkbtn" type="button" data-rp="${b.id}">Responder</button>`;
+  return `<div class="it ${cls}"><div class="h">${esc(b.at)} · ${esc(RN[b.by]||b.by)} · ${esc(b.tipo)}${b.st?` · <span class="pill ${b.st==='abierta'?'p-red':'p-ok'}">${b.st==='abierta'?'Abierta':'Cerrada'}</span>`:''}</div><div>${esc(b.txt)}</div>${b.resp?`<div class="h">Respuesta: ${esc(b.resp)}</div>`:''}<div>${a}</div></div>`}).join('')||'<p class="muted">Sin registros.</p>';
+  const tipos=S.rol==='res'?['Nota','Solicitud','Observación']:S.rol==='sup'?['Nota','Observación']:S.rol==='con'?['Nota']:[];
+  $('composeBox').innerHTML=tipos.length?`<h2 style="font-size:18px">Nuevo registro</h2><div class="compose" style="margin-top:8px"><select id="nT" aria-label="Tipo de registro">${tipos.map(x=>`<option>${x}</option>`).join('')}</select><textarea id="nX" placeholder="Escribe la nota, solicitud u observación" aria-label="Texto"></textarea><button class="btn g" type="button" id="nOk">Registrar</button></div>`:`<h2 style="font-size:18px">Nuevo registro</h2><p class="muted" style="font-size:14px">Tu rol consulta la bitácora. Cambia a Residente, Supervisión o Superintendente para registrar.</p>`;
+  const H=[['cim','Colado de cabezales y contratrabes',['CIM-C250_G']],['colpb','Columnas de planta baja',['EST_C350_PB']],['ln1','Losa de nivel 1',['EST_C350L_N1','LOSA30_N1']]];
+  $('hitos').innerHTML=H.map(([k,n,cs])=>{const c=cs.map(x=>CBY.get(x)).find(Boolean);const ok=c&&valQ(c.id)>=c.q-1e-6;const h=S.hitos[k];
+    return `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(n)}<br><span class="muted" style="font-size:12px">${h?'Enterado '+fd(h.at):ok?'Validado por supervisión':'Aún no validado'}</span></span>${h?'<span class="pill p-ok">Firmado</span>':ok&&can('dro')?`<button class="btn g" type="button" data-hi="${k}" data-hn="${esc(n)}">Firmar de enterado</button>`:'<span class="pill p-mut">Pendiente</span>'}</div>`}).join('')}
+
+function renderCompras(){const st={solicitada:['p-amb','Por autorizar'],autorizada:['p-ok','Autorizada']};
+  $('reqs').innerHTML=S.reqs.length?S.reqs.slice().reverse().map(r=>`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)"><span><b>${esc(r.ins)}</b> · ${nf(r.q,0)} ${esc(r.u)}<br><span class="muted" style="font-size:12px">${fd(r.at)} · ${esc(RN[r.by])}${r.nota?' · '+esc(r.nota):''}</span></span><span><span class="pill ${st[r.st][0]}">${st[r.st][1]}</span> ${r.st==='solicitada'&&can('areq')?`<button class="btn g" type="button" data-ar="${r.id}">Autorizar</button>`:''}</span></div>`).join(''):'<p class="muted">Sin solicitudes.</p>';
+  $('mBody').innerHTML=D.COMP.map((l,i)=>{const late=l.req&&l.req<TODAY;return `<tr><td>${esc(l.ins)}${l.nc?' <span class="pill p-red">Fuera de catálogo</span>':''}</td><td>${esc(l.fr)}</td><td class="n">${nf(l.q)} ${esc(l.u)}</td><td>${l.qc?nf(l.qc,0)+' · ':''}${esc(l.pres||'')}</td><td>${fd(l.req)}${late?' <span class="muted">(ya requerido)</span>':''}</td><td class="n">${money(l.q*(l.pr||0))}</td><td>${can('req')?`<button class="btn o" type="button" data-rq="${i}">Solicitar</button>`:''}</td></tr>`}).join('')}
+
+/* ---------- diálogo ---------- */
+function ask(t,s,fields,ok){$('dT').textContent=t;$('dS').textContent=s;$('dE').textContent='';$('dB').innerHTML=fields.map(f=>`<label>${esc(f[1])}${f[2]==='textarea'?`<textarea id="${f[0]}">${esc(f[3]||'')}</textarea>`:`<input id="${f[0]}" type="${f[2]}" value="${esc(f[3]==null?'':f[3])}" ${f[4]||''}>`}</label>`).join('');
+  const d=$('dlg');d.onclose=()=>{if(d.returnValue==='ok')ok()};$('dOk').onclick=e=>{const er=G.check?G.check():'';if(er){e.preventDefault();$('dE').textContent=er}};d.showModal()}
+
+/* ---------- acciones ---------- */
+function act(e){const b=e.target.closest('button');if(!b)return;const ds=b.dataset;G.check=null;
+  if(ds.r){S.rol=ds.r;save();renderAll();toast('Ahora ves la obra como '+RN[ds.r]+'.');return}
+  if(ds.cap){const c=CBY.get(ds.cap);const max=c.q-valQ(c.id)-pendQ(c.id);G.check=()=>{const q=+$('fq').value;return !(q>0)?'Escribe una cantidad mayor que cero.':q>max+1e-6?'No puede pasar de lo que falta: '+nf(max)+' '+c.u+'.':''};
+    ask('Capturar avance',c.c+' · '+c.cc+' · faltan '+nf(max)+' '+c.u,[['fq','Cantidad ejecutada ('+c.u+')','number','','step="any" min="0" inputmode="decimal"'],['fn','Ubicación (ejes, nivel)','text','Eje , nivel '],['ff','Foto de evidencia (opcional)','file','','accept="image/*"']],()=>{const q=+$('fq').value;S.caps.push({id:'k'+Date.now(),cid:c.id,q,at:TODAY,st:'capturado',by:'con',nota:$('fn').value,vb:''});log('Sistema',`Captura de ${nf(q)} ${c.u} en ${c.c} (${c.cc}). Pendiente de validación.`);done('Avance capturado. Ya lo ve la supervisión.')});return}
+  const cp=id=>S.caps.find(x=>x.id===id);
+  if(ds.va){const x=cp(ds.va),c=CBY.get(x.cid);x.st='validado';x.vb='sup';x.vat=TODAY;log('Sistema',`Supervisión valida ${nf(x.q)} ${c.u} en ${c.c} (${c.cc}).`);done('Avance validado: ya cuenta para estimación.');return}
+  if(ds.ob||ds.re){const x=cp(ds.ob||ds.re),c=CBY.get(x.cid);const rej=!!ds.re;G.check=()=>$('fo').value.trim()?'':'Escribe el motivo.';ask(rej?'Rechazar captura':'Observar captura',c.c+' · '+nf(x.q)+' '+c.u,[['fo','Motivo','textarea']],()=>{x.st=rej?'rechazado':'observado';x.obs=$('fo').value;log(rej?'Sistema':'Observación',`${rej?'Rechazo':'Observación'} a captura de ${c.c} (${c.cc}): ${x.obs}`,rej?null:{st:'abierta'});done(rej?'Captura rechazada: no se estima.':'Observación enviada al superintendente.')});return}
+  if(ds.at){const x=cp(ds.at),c=CBY.get(x.cid);G.check=()=>$('fr').value.trim()?'':'Describe cómo se atendió.';ask('Atender observación',x.obs||'',[['fr','Cómo se atendió','textarea']],()=>{x.st='capturado';x.nota=(x.nota?x.nota+' · ':'')+'Atendido: '+$('fr').value;x.obs='';log('Sistema',`Superintendente atiende observación en ${c.c} y reenvía a validación.`);done('Reenviado a la supervisión.')});return}
+  const en=n=>S.est.find(x=>x.n===+n);
+  if(ds.fi){const e=en(ds.fi);e.st='firmada';e.firm=TODAY;e.log.push('Firmada por supervisión '+fd(TODAY));log('Sistema',`Supervisión revisa y firma la estimación ${e.n}.`);done('Estimación firmada; pasa a la residencia.');return}
+  if(ds.de){const e=en(ds.de);G.check=()=>$('fo').value.trim()?'':'Escribe las observaciones.';ask('Devolver estimación '+e.n,'Vuelve al superintendente; los volúmenes regresan a disponibles.',[['fo','Observaciones','textarea']],()=>{S.est=S.est.filter(x=>x!==e);log('Observación',`Estimación ${e.n} devuelta por supervisión: ${$('fo').value}`,{st:'abierta'});done('Estimación devuelta.')});return}
+  if(ds.au){const e=en(ds.au);e.st='autorizada';e.aut=TODAY;e.log.push('Autorizada por residencia '+fd(TODAY));log('Nota',`Estimación ${e.n} autorizada; se turna a pago.`);done('Autorizada: el pago debe hacerse en no más de 20 días.');return}
+  if(ds.pa){const e=en(ds.pa);e.st='pagada';e.pag=TODAY;e.log.push('Pago registrado '+fd(TODAY));log('Sistema',`Pago registrado de la estimación ${e.n} por ${money(estMonto(e).neto)} neto.`);done('Pago registrado: sube el avance financiero.');return}
+  if(ds.cp){const x=S.bit.find(b=>b.id===ds.cp);const t=`${x.tipo.toUpperCase()} · ${x.at} · ${RN[x.by]||''}\n${x.txt}`;try{navigator.clipboard.writeText(t).then(()=>toast('Texto copiado para asentarlo en la bitácora electrónica.'),()=>toast('No se pudo copiar en este navegador.'))}catch(_){toast('No se pudo copiar en este navegador.')}return}
+  if(ds.ce){const x=S.bit.find(b=>b.id===ds.ce);x.st='cerrada';done('Registro cerrado.');return}
+  if(ds.rp){const x=S.bit.find(b=>b.id===ds.rp);G.check=()=>$('fr').value.trim()?'':'Escribe la respuesta.';ask('Responder',x.txt,[['fr','Respuesta','textarea']],()=>{x.resp=$('fr').value;done('Respuesta registrada; la residencia la cierra.')});return}
+  if(ds.hi){S.hitos[ds.hi]={st:'firmado',at:TODAY};log('Enterado DRO',`Firma de enterado: ${ds.hn}.`);done('Firma de enterado registrada.');return}
+  if(ds.rq){const l=D.COMP[+ds.rq];const u=l.pres||l.u;G.check=()=>+$('fq').value>0?'':'Escribe una cantidad.';ask('Solicitar material',l.ins+' · '+l.fr,[['fq','Cantidad ('+u+')','number',l.qc||Math.round(l.q),'step="any" min="0"'],['fn','Nota','text','']],()=>{S.reqs.push({id:'r'+Date.now(),ins:l.ins,q:+$('fq').value,u,at:TODAY,st:'solicitada',by:'con',nota:$('fn').value});log('Solicitud',`Solicitud de material: ${l.ins}, ${$('fq').value} ${u}.`,{st:'abierta'});done('Solicitud enviada a la residencia.')});return}
+  if(ds.ar){const r=S.reqs.find(x=>x.id===ds.ar);r.st='autorizada';log('Nota',`Residencia autoriza solicitud de material: ${r.ins}.`);done('Solicitud autorizada.');return}
+}
+function done(m){save();renderAll();toast(m)}
+$('genEst').onclick=()=>{const items={};C.forEach(c=>{const q=valQ(c.id)-estQ(c.id);if(q>1e-6)items[c.id]=+q.toFixed(3)});const n=S.est.length?Math.max(...S.est.map(e=>e.n))+1:1;
+  S.est.push({n,corte:TODAY,items,st:'generada',pres:TODAY,log:['Presentada por superintendente '+fd(TODAY)]});log('Sistema',`Superintendente presenta la estimación ${n} por ${money(estMonto(S.est[S.est.length-1]).b)} con generadores del modelo.`);done('Estimación generada con lo validado; va a la supervisión.')};
+$('nOk')||0;document.addEventListener('click',e=>{if(e.target.id==='nOk'){const x=$('nX').value.trim();if(!x){toast('Escribe el texto.');return}const t=$('nT').value;log(t,x,t==='Nota'?null:{st:'abierta'});done('Registrado en la bitácora del sistema.')}});
+document.body.addEventListener('click',act);
+['fP','fQ','fA'].forEach(i=>$(i).addEventListener('input',renderAvance));$('bT').onchange=renderBit;
+$('reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}const r=S.rol;seed();S.rol=r;save();renderAll();toast('Demo reiniciada.')};
+
+/* ---------- ruteo ---------- */
+const V=['resumen','avance','estimaciones','bitacora','compras','diferencias','modelo'];
+function route(){const h=(location.hash||'#resumen').slice(1);const v=V.includes(h)?h:'resumen';V.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+  if(v==='resumen')drawCurva();if(v==='modelo')startViewer();if(G.resize)G.resize()}
+function renderDif(){const L=C.filter(c=>Math.abs(c.qm-c.q)>0.01).map(c=>({c,d:(c.qm-c.q)*c.pu})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));const mas=L.filter(x=>x.d>0).reduce((t,x)=>t+x.d,0),men=-L.filter(x=>x.d<0).reduce((t,x)=>t+x.d,0);
+  $('difBig').textContent=mm(mas+men)+' en diferencias';$('difTxt').textContent=`El modelo encontró ${L.length} de ${C.length} conceptos con cantidad distinta al presupuesto: ${mm(mas)} que faltaban y ${mm(men)} presupuestados de más, en una obra de ${mm(TOT)}. Se corrige antes de comprar y antes de estimar.`;
+  $('dBody').innerHTML=L.map(({c,d})=>`<tr><td>${esc(c.c)}</td><td>${esc(c.cc)}</td><td class="n">${nf(c.q)} ${esc(c.u)}</td><td class="n">${nf(c.qm)} ${esc(c.u)}</td><td class="n">${(c.qm>c.q?'+':'−')+nf(Math.abs(c.qm-c.q))}</td><td class="n"><span class="pill ${d>0?'p-red':'p-ok'}">${(d>0?'Falta ':'Sobra ')+money(Math.abs(d))}</span></td></tr>`).join('')}
+function renderAll(){renderDif();renderRoles();renderResumen();renderAvance();renderEst();renderBit();renderCompras();if(G.restyle)G.restyle()}
+window.addEventListener('hashchange',route);
+
+/* ---------- modelo 3D ---------- */
+const LVL=['NSUPCAB','01 PB','02 N1','03 N2','04 N3','05 N4','06 N5','07 N6'],LVN={'NSUPCAB':'Cimentación y columnas PB','01 PB':'PB','02 N1':'N1','03 N2':'N2','04 N3':'N3','05 N4':'N4','06 N5':'N5','07 N6':'Azotea'};
+const PRINC=new Set(['Concreto','Losa','Muros']);let ORD=null,ghost=true;
+function prep(){ORD=new Map();const cen={};M.els.forEach(([id,cat,tipo,niv,v])=>{let x=0,y=0,z=1e9;for(let k=0;k<v.length;k+=3){x+=v[k];y+=v[k+1];z=Math.min(z,v[k+2])}const n=v.length/3;cen[id]=[z,x/n,-y/n]});
+  Object.entries(M.links).forEach(([cid,L])=>{const s=[...L].sort((a,b)=>{const A=cen[a[0]]||[0,0,0],B=cen[b[0]]||[0,0,0];return (A[0]-B[0])||(A[1]-B[1])||(A[2]-B[2])}).map(([e,v])=>[String(e),+v]);ORD.set(cid,{L:s,tot:s.reduce((t,x)=>t+x[1],0)})})}
+function states(){const st=new Map();const mark=(cid,fr,lev)=>{const o=ORD.get(cid);if(!o||fr<=0)return;let target=fr*o.tot,cum=0;for(const [eid,v] of o.L){if(cum+v/2>target+1e-9)break;cum+=v;if((st.get(eid)||0)<lev)st.set(eid,lev)}};
+  C.forEach(c=>{if(!c.q)return;const v=valQ(c.id),p=pendQ(c.id);mark(c.id,Math.min(1,(v+p)/c.q),1);if(PRINC.has(c.ti))mark(c.id,Math.min(1,v/c.q),2)});return st}
+function startViewer(){if(G.started)return;G.started=true;fetch('modelo.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>{M=m;prep();if(window.THREE&&THREE.OrbitControls)initViewer();else $('vMsg').textContent='No se pudo cargar el visor 3D.'}).catch(()=>$('vMsg').textContent='Modelo no disponible.')}
+function initViewer(){const cv=$('cv'),box=$('scene');let dirty=true;const rnd=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rnd.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.5,2000);sc.add(new THREE.HemisphereLight(0xffffff,0x666666,0.95));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(40,80,30);sc.add(dl);
+  const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;const mats={};const mat=(h,op)=>{const k=h+op;return mats[k]||(mats[k]=new THREE.MeshLambertMaterial({color:h,transparent:op<1,opacity:op,depthWrite:op>=.99}))};
+  const eg=new THREE.LineBasicMaterial({color:0x8a847a,transparent:true,opacity:.25}),es=new THREE.LineBasicMaterial({color:0x3a3637,transparent:true,opacity:.35}),ek=new THREE.LineBasicMaterial({color:0xC8262B});
+  const objs=[],bb=new THREE.Box3();M.els.forEach(([id,cat,tipo,niv,v,f])=>{const g=new THREE.BufferGeometry(),p=new Float32Array(v.length);for(let k=0;k<v.length;k+=3){p[k]=v[k]*M.u;p[k+1]=v[k+2]*M.u;p[k+2]=-v[k+1]*M.u}
+    g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(f);g.computeVertexNormals();const m=new THREE.Mesh(g,mat('#888',1));m.userData={id:String(id),a:M.attr[id]||['',niv,tipo]};const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),eg);m.add(e);m.userData.e=e;sc.add(m);objs.push(m);g.computeBoundingBox();bb.union(g.boundingBox)});
+  const c=bb.getCenter(new THREE.Vector3()),s=bb.getSize(new THREE.Vector3()),R0=Math.max(s.x,s.y,s.z);const home=()=>{cam.position.set(c.x-R0*.95,c.y+R0*.7,c.z+R0*1.05);ctl.target.copy(c);ctl.update();dirty=true};home();
+  const resize=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;rnd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true};resize();const ro=new ResizeObserver(resize);ro.observe(box);
+  $('vNiv').innerHTML='<option value="">Todos los niveles</option>'+LVL.map(l=>`<option value="${l}">Hasta ${LVN[l]}</option>`).join('');let niv='',pick=null;
+  function restyle(){const st=states(),lim=niv?LVL.indexOf(niv):99;let n=0,e2=0,e1=0;objs.forEach(o=>{const a=o.userData.a,k=st.get(o.userData.id)||0;n++;if(k===2)e2++;else if(k===1)e1++;o.userData.k=k;
+      if(LVL.indexOf(a[1])>lim||(k===0&&!ghost)){o.visible=false;return}o.visible=true;
+      if(k===2){o.material=mat('#9C968C',1);o.userData.e.material=es}else if(k===1){o.material=mat('#E3B04B',.75);o.userData.e.material=es}else{o.material=mat('#C9C3B8',.08);o.userData.e.material=eg}
+      if(pick===o){o.material=mat('#D1AE6C',1);o.userData.e.material=ek}});$('vCount').textContent=`${e2} elementos validados · ${e1} en proceso o por validar · ${n} en el modelo`;if(pick)info(pick);dirty=true}
+  function info(o){const a=o.userData.a,pr=M.prog[o.userData.id]||[];const cs=(a[7]||[]).map(i=>CBY.get(i)).filter(Boolean);const E=['Pendiente','En proceso o por validar','Validado'];
+    $('elInfo').className='';$('elInfo').innerHTML=`<div style="font-weight:700">${esc(a[2])}</div><div class="muted" style="font-size:12px">${esc(pr[1]||a[1])}</div><dl class="kv"><dt>Estado</dt><dd>${E[o.userData.k]}</dd><dt>Programa</dt><dd>${pr[3]?fd(pr[3])+' a '+fd(pr[4]):'—'}</dd>${a[3]?`<dt>Concreto</dt><dd>${nf(a[3])} m³</dd>`:''}${a[4]?`<dt>Cimbra</dt><dd>${nf(a[4])} m²</dd>`:''}${a[6]?`<dt>Acero</dt><dd>${nf(a[6],1)} kg</dd>`:''}</dl><div style="font-size:12px;border-top:1px solid var(--line);padding-top:6px">${cs.map(c=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(c.c)}</span><span>${pct(c.q?valQ(c.id)/c.q:0)}</span></div>`).join('')}</div>`}
+  $('vNiv').onchange=e=>{niv=e.target.value;restyle()};$('vHome').onclick=home;$('vGhost').onclick=()=>{ghost=!ghost;$('vGhost').textContent=ghost?'Ocultar lo pendiente':'Mostrar lo pendiente';restyle()};
+  const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+  cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(objs.filter(o=>o.visible),false);pick=h.length?h[0].object:null;if(!pick){$('elInfo').className='muted';$('elInfo').textContent='Sin selección.'}restyle()});
+  ctl.addEventListener('change',()=>dirty=true);(function loop(){requestAnimationFrame(loop);const ch=ctl.update();if(ch||dirty){dirty=false;rnd.render(sc,cam)}})();
+  $('vMsg').textContent='';G.restyle=restyle;G.resize=resize;restyle()}
+
+/* ---------- recorrido guiado ---------- */
+const WA='https://wa.me/522226184760?text='+encodeURIComponent(PRIV?'Hola, vi la demo de construcción virtual ALARIS y quiero agendar una explicación para mi obra.':'Hola, vi la demo del Sistema ALARIS para obra pública y quiero agendar una explicación.');
+$('waTop').href=WA;
+if(PRIV){$('estTxt').textContent='Estimaciones del constructor con generadores del modelo: control de obra revisa y firma, el gerente autoriza y el dueño registra el pago. Ejemplo con anticipo del 30 %.';document.querySelector('.tabs a[href="#bitacora"]').textContent='Bitácora y solicitudes'}
+const TOUR=[
+ ['tit','resumen','#kpis',PRIV?'Así ve su obra el dueño':'Así ve la obra el titular','Avance validado contra programado, desviación en pesos, estimaciones y observaciones, en una sola pantalla y al día.'],
+ ['tit','diferencias','#difBig','El modelo revisa el presupuesto antes de construir','Cada concepto se mide en el modelo. Aquí aparecieron millones en diferencias que en una obra normal se descubren tarde, o nunca.'],
+ ['con','avance','#cBody button[data-cap]',PRIV?'El residente del constructor captura avance':'El superintendente captura avance','Toque «Capturar» en un concepto y escriba una cantidad. El avance se mide por cantidad ejecutada, no por porcentaje.'],
+ ['sup','avance','#pendBox',PRIV?'Control de obra valida en campo':'La supervisión externa valida en campo','Valide, observe o rechace lo capturado. Solo lo validado cuenta para estimación.'],
+ ['con','estimaciones','#genEst','La estimación se arma sola','Con lo validado se genera la estimación con sus números generadores. Después cambie de rol para firmarla, autorizarla y pagarla.'],
+ ['tit','modelo','#scene','Lo validado se ve en el modelo','En sólido lo validado, en amarillo lo capturado y en transparencia lo pendiente. Gire el modelo y toque un elemento.'],
+ ['tit','resumen','#waTop','¿Lo quiere en sus obras?','Le explicamos en 20 minutos cómo se implementa en su caso. Escríbanos por WhatsApp al 222 618 4760 o a contacto@grupoalaris.mx.']];
+let ti=-1;function tourShow(i){ti=i;document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));if(i<0||i>=TOUR.length){$('tour').hidden=true;return}
+  const [r,v,sel,t,x]=TOUR[i];if(S.rol!==r){S.rol=r;save();renderAll()}if(location.hash!=='#'+v)location.hash=v;else route();
+  $('tN').textContent='Paso '+(i+1)+' de '+TOUR.length;$('tT').textContent=t;$('tX').textContent=x;$('tour').hidden=false;$('tPrev').disabled=i===0;$('tNext').textContent=i===TOUR.length-1?'Terminar':'Siguiente';
+  setTimeout(()=>{const e=document.querySelector(sel);if(e){e.classList.add('hl');e.scrollIntoView({block:'center',behavior:'smooth'})}},250)}
+$('tourGo').onclick=()=>tourShow(0);$('tNext').onclick=()=>tourShow(ti+1);$('tPrev').onclick=()=>tourShow(ti-1);$('tEnd').onclick=()=>tourShow(-1);
+
+/* ---------- arranque ---------- */
+const curvaRO=new ResizeObserver(()=>drawCurva());
+fetch('datos.json').then(r=>r.json()).then(d=>{D=d;C=d.C;CBY=new Map(C.map(c=>[c.id,c]));TOT=C.reduce((t,c)=>t+c.q*c.pu,0);load();renderAll();route();curvaRO.observe($('curva'))}).catch(()=>{$('hint').textContent='No se pudieron cargar los datos de la demo. Recarga la página.'});
+}
+</script>
+</body>
+</html>

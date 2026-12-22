@@ -29,6 +29,9 @@ Léelo completo antes de cualquier cambio. El diseño visual está en `DESIGN.md
 | `/privacidad/` | Aviso de privacidad (datos de descargas) | |
 | `/9y13/`, `/arboleda/`, `/depas/modelo/` | Páginas de proyecto con visor 3D (.glb) | |
 | `/sitio/…` | Tableros privados para clientes (DEPAS, UMMANA, revisión de proyecto) | Excluidos en `robots.txt` |
+| `/gobierno/` | Presentación del Sistema ALARIS para obra pública (para enviar a secretarías de obra) | Lleva GoatCounter; iframe a `/demo/` |
+| `/privada/` | Presentación de construcción virtual para obra privada (desarrolladores e inversionistas) | Lleva GoatCounter; iframe a `/demo/privada.html` |
+| `/demo/` | Tablero demo de libre acceso (`index.html` obra pública, `privada.html` obra privada) con recorrido guiado y visor 3D | Importes escalados: no son de ningún cliente |
 | `/panel/` | Panel de proyectos del Director: acceso único a tableros, modelos y carpetas | Ligas cifradas con contraseña (PBKDF2-SHA256 + AES-GCM, igual que `/socios/`); `noindex`. Al agregar un proyecto se regenera el cofre |
 
 Cada página es una carpeta con su `index.html`. Las ligas internas usan rutas relativas a la raíz (`/dro/`), terminadas en `/`.

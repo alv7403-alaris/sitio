@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /sitio/
+Disallow: /obra/
 # publicado 2026-11-09 (2)

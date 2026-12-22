@@ -149,7 +149,9 @@ const COFRE = {"salt": "Dyea/gZVU3nvU17Slklz2Q==", "iv": "2SAP4uhoGBxiStYG", "it
   }
   function pintar(){
     const g=$('generales');g.replaceChildren();
-    datos.generales.forEach(x=>{const a=liga(x.t,x.u,'gen');a.textContent='';a.append(el('strong',null,x.t),el('span',null,x.d));a.setAttribute('aria-label',x.t+'. '+x.d+' (se abre en otra pestaña)');g.append(a);});
+    /* Accesos sin datos sensibles (no van en el cofre: la página pide su propio inicio de sesión) */
+    const EXTRA=[{t:'Obra · vista del dueño',u:'/obra/',d:'Resumen de UMMANA para el cliente: avance, dinero de la semana y compras'}];
+    datos.generales.concat(EXTRA.filter(x=>!datos.generales.some(y=>y.u===x.u))).forEach(x=>{const a=liga(x.t,x.u,'gen');a.textContent='';a.append(el('strong',null,x.t),el('span',null,x.d));a.setAttribute('aria-label',x.t+'. '+x.d+' (se abre en otra pestaña)');g.append(a);});
     ['propio','consultoria'].forEach(l=>$('g-'+l).replaceChildren());
     datos.proyectos.forEach(p=>{
       const c=el('article',{class:'card','data-linea':p.l,'data-busca':(p.c+' '+p.n).toLowerCase()});
