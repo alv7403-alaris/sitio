@@ -7,8 +7,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#ffffff">
-<title>Salón de belleza, antes y después · Grupo Alaris</title>
-<meta name="description" content="Tres propuestas de interiorismo para un salón de belleza, con comparador de antes y después, paleta y materiales.">
+<title>Salón de belleza, Noche botánica · Grupo Alaris</title>
+<meta name="description" content="Propuesta Noche botánica para un salón de belleza: antes y después, recorrido en video, vistas del proyecto y materiales.">
 <link rel="icon" href="/marca/alaris-simbolo-oscuro.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/marca/alaris-simbolo-oscuro.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +36,16 @@ nav a:hover{background:#efeae8} nav a[aria-current]{background:var(--ink);color:
 a:focus-visible,button:focus-visible{outline:3px solid #7a5f2a;outline-offset:2px} .ba button:focus-visible{outline-color:#fff}
 section{padding-block:clamp(24px,2.4vw,34px) clamp(44px,6vw,84px);background:var(--bg);color:var(--fg)}
 .s1{--bg:#1d2024;--fg:#f1ece4;--m:#c3bcb1;--ac:#d3b27c}
-.s2{--bg:#5b3426;--fg:#fbf1ea;--m:#e6cfc1;--ac:#f0c48c}
-.s3{--bg:#e9e3e2;--fg:#28211d;--m:#5d524c;--ac:#8b4f3a}
+.s1+.s1{padding-top:0}
+.t{font-weight:300;font-size:clamp(32px,3.6vw,46px);margin-bottom:8px} .t+p{font-size:18px;color:var(--m);max-width:40em;margin-bottom:22px}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000} video:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.zona{margin:34px 0 14px} .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 16px} .gal.dos{grid-template-columns:1fr 1fr}
+.gal a{display:block;color:var(--fg);text-decoration:none;line-height:1.35} .gal img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-bottom:8px} .gal a:hover{color:var(--ac)} .gal a:focus-visible{outline-color:#fff}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:12px;border:0;background:#111316;color:#f1ece4} dialog::backdrop{background:#111316}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px} dialog img{width:100%;height:100%;object-fit:contain}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center} .ctl p{flex:1 1 260px;font-size:18px;line-height:1.35}
+.ctl button{min-height:44px;padding:0 18px;border:1px solid #d3b27c;border-radius:22px;background:none;color:#f1ece4;font:500 17px Jost,'Century Gothic',sans-serif;cursor:pointer} .ctl button:hover{background:#2b2f34} .ctl button:focus-visible{outline-color:#fff}
+.sm{display:none}
 section header{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;align-items:end;margin-bottom:22px}
 .op{color:var(--ac);font-weight:500;font-size:20px}
 h2{font-weight:300;font-size:clamp(40px,5.4vw,68px);line-height:1.05;letter-spacing:-.01em}
@@ -52,7 +60,7 @@ h2{font-weight:300;font-size:clamp(40px,5.4vw,68px);line-height:1.05;letter-spac
 .ba input:focus-visible~.bar rect{stroke:#fff;stroke-width:5}
 .ba button{position:absolute;bottom:16px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#1d2024e6;color:#fff;font:500 17px Jost,'Century Gothic',sans-serif;cursor:pointer}
 .l{left:16px} .r{right:16px}
-.pal{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;margin:32px 0 36px}
+.pal{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;margin:24px 0 36px}
 .pal i{display:block;height:64px;border-radius:32px;border:2px solid var(--ac);margin-bottom:8px}
 .pal b,.pal span{display:block;text-align:center;line-height:1.3} b{font-weight:500} .pal span,figcaption span{color:var(--m);font-size:16px}
 .mood{display:grid;grid-template-columns:1.7fr 5.5fr 6fr;gap:20px;height:520px}
@@ -65,7 +73,8 @@ figcaption{padding-top:8px;line-height:1.3;height:58px} figcaption b,figcaption 
 h3{font-weight:500;font-size:20px;margin-bottom:8px;color:var(--ac)}
 .end{--ac:var(--ink);background:#fff;color:var(--ink)}
 .end .in{display:grid;grid-template-columns:auto 1fr 1.35fr;gap:32px 64px;align-items:start}
-.end img{width:190px;height:auto} .end li{padding-bottom:6px} .end small{display:block;margin-top:14px;font-size:15px;color:var(--mut)} .end a{color:#8b4f3a}
+.fin{font-weight:500;font-size:20px;line-height:1.3;letter-spacing:0;margin-bottom:8px}
+.end img{width:190px;height:auto} .end li{padding-bottom:6px} .end a{color:#8b4f3a}
 @media(max-width:1000px){
 figcaption{height:78px} .slat,.mats{height:520px!important} .notes ul{columns:1}
 .mood{height:auto;grid-template-columns:1fr 3.4fr} .slat,.mats{height:480px} .pcs{grid-column:1/-1;height:400px}
@@ -74,6 +83,7 @@ figcaption{height:78px} .slat,.mats{height:520px!important} .notes ul{columns:1}
 @media(max-width:860px){
 html{scroll-padding-top:118px}
 .top .in{height:auto;flex-wrap:wrap;gap:4px 14px;padding-block:8px 6px} .top img{height:54px} h1{font-size:21px;flex:1}
+.gal{grid-template-columns:1fr 1fr}
 nav{width:100%;margin:0;order:3} nav a{flex:1;text-align:center;padding:9px 4px} .dl{padding:0 14px;font-size:16px}
 }
 @media(max-width:700px){
@@ -87,6 +97,8 @@ figure>div{flex:none;height:150px} .slat>div{height:180px} figcaption{height:aut
 .pcs{grid-template-columns:repeat(6,1fr)} .pcs figure{grid-column:span 3} .pcs figure>div{height:260px}
 .pcs figure:nth-child(2){order:-1;grid-column:1/-1} .pcs figure:nth-child(2)>div{height:340px}
 .notes ul{columns:1}
+.gal,.gal.dos{grid-template-columns:1fr}
+.lg{display:none} .sm{display:inline}
 }
 @media(max-width:360px){h1{font-size:17px} .top .in{column-gap:10px} .dl{padding:0 11px;gap:6px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -95,10 +107,10 @@ figure>div{flex:none;height:150px} .slat>div{height:180px} figcaption{height:aut
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="top"><div class="in"><img src="img/logo-alaris.webp" width="640" height="609" alt="Alaris"><h1>Salón de belleza</h1>
-<nav aria-label="Opciones"><a href="#opcion-1">Opción 1</a><a href="#opcion-2">Opción 2</a><a href="#opcion-3">Opción 3</a></nav>
-<a class="dl" href="mood-boards.pdf" download="Mood boards salon - opciones 1 a 3.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Descargar PDF</a></div></header>
+<nav aria-label="Secciones"><a href="#antes-despues"><span class="lg">Antes y después</span><span class="sm">Antes</span></a><a href="#video">Video</a><a href="#vistas">Vistas</a><a href="#materiales">Materiales</a></nav>
+<a class="dl" href="mood-boards.pdf" download="Salon de belleza - Noche botanica.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Descargar PDF</a></div></header>
 <main id="contenido" tabindex="-1">
-<section id="opcion-1" class="s1"><div class="in">
+<section id="antes-despues" class="s1"><div class="in">
 <header><div><p class="op">Opción 1</p><h2>Noche botánica</h2></div><p class="lead">Una envolvente oscura que baja el ruido visual y cede el protagonismo al oro, a la piel verde y a la luz de los espejos.</p></header>
 <div class="ba" style="--p:50%">
 <img src="img/despues-1.webp" width="1985" height="1139" alt="Render de la opción 1, Noche botánica" draggable="false">
@@ -107,52 +119,55 @@ figure>div{flex:none;height:150px} .slat>div{height:180px} figcaption{height:aut
 <div class="bar" aria-hidden="true"><svg viewBox="0 0 40 84"><rect x="2" y="2" width="36" height="80" rx="18"/><path d="M16 34l-7 8 7 8M24 34l7 8-7 8"/></svg></div>
 <button type="button" class="l" data-v="100">Antes</button><button type="button" class="r" data-v="0">Después</button>
 </div>
+</div></section>
+<section id="video" class="s1"><div class="in">
+<h2 class="t">Recorrido en video</h2><p id="video-desc">52 segundos, sin sonido. Pasa por la recepción, el pedicure, las estaciones de corte, la zona de lavado y el manicure, y cierra con la vista general.</p>
+<video controls playsinline preload="none" poster="img/r11.webp" width="1920" height="1080" aria-label="Recorrido por el salón" aria-describedby="video-desc"><source src="img/recorrido.mp4" type="video/mp4"><a href="img/recorrido.mp4">Ver el video</a></video>
+</div></section>
+<section id="vistas" class="s1"><div class="in">
+<h2 class="t">Vistas del proyecto</h2><p>Selecciona una imagen para verla en grande.</p>
+<h3 class="zona">Estaciones de corte</h3>
+<div class="gal">
+<a href="img/r01.webp"><img src="img/r01_s.webp" width="800" height="450" loading="lazy" alt="Vista general: dos filas de sillones verdes frente a espejos ovalados dorados con luz, columnas con lambrín de nogal y manicure al fondo">Vista general</a>
+<a href="img/r02.webp"><img src="img/r02_s.webp" width="800" height="450" loading="lazy" alt="Fila de espejos ovalados con luz y sillones verdes, con la zona de lavado y los libreros al fondo">Hacia la zona de lavado</a>
+<a href="img/r03.webp"><img src="img/r03_s.webp" width="800" height="450" loading="lazy" alt="Espejo ovalado dorado con luz en primer plano, sillones verdes y columnas con lambrín de nogal">Espejos con luz</a>
+<a href="img/r04.webp"><img src="img/r04_s.webp" width="800" height="450" loading="lazy" alt="Detalle del marco dorado y la luz de un espejo, con sillones y plantas detrás">Detalle del espejo</a>
+<a href="img/r13.webp"><img src="img/r13_s.webp" width="800" height="450" loading="lazy" alt="Estaciones con espejos con luz; al fondo, puerta de nogal y repisas con producto">Hacia el acceso interior</a>
+<a href="img/r11.webp"><img src="img/r11_s.webp" width="800" height="450" loading="lazy" alt="Estaciones a la izquierda y recepción de nogal al fondo, con follaje en primer plano">Estaciones y recepción</a>
+</div>
+<h3 class="zona">Zona de lavado</h3>
+<div class="gal">
+<a href="img/r06.webp"><img src="img/r06_s.webp" width="800" height="450" loading="lazy" alt="Tres sillones verdes con lavabo blanco sobre muro topo, ventana y cuadros botánicos">Lavabos de frente</a>
+<a href="img/r05.webp"><img src="img/r05_s.webp" width="800" height="450" loading="lazy" alt="Fila de sillones de lavado junto a la ventana, con la recepción al fondo">Fila de lavabos</a>
+<a href="img/r12.webp"><img src="img/r12_s.webp" width="800" height="450" loading="lazy" alt="Libreros de nogal con producto y cuadro abstracto, junto a la tarima de lavado">Libreros</a>
+</div>
+<h3 class="zona">Pedicure</h3>
+<div class="gal">
+<a href="img/r07.webp"><img src="img/r07_s.webp" width="800" height="450" loading="lazy" alt="Sillón verde con tina de pedicure, cuadro abstracto y espejo en el muro">Tinas de pedicure</a>
+<a href="img/r08.webp"><img src="img/r08_s.webp" width="800" height="450" loading="lazy" alt="Sillón verde con tina de pedicure junto a una puerta de nogal y plantas">Sillón de pedicure</a>
+<a href="img/r09.webp"><img src="img/r09_s.webp" width="800" height="450" loading="lazy" alt="Vista desde el pedicure hacia las estaciones de corte, con una silla ciruela a la izquierda">Del pedicure a las estaciones</a>
+</div>
+<h3 class="zona">Recepción y manicure</h3>
+<div class="gal dos">
+<a href="img/r10.webp"><img src="img/r10.webp" width="1920" height="1080" loading="lazy" alt="Mostrador de nogal con cubierta oscura, lámpara de aros dorados y librero iluminado">Recepción</a>
+<a href="img/r14.webp"><img src="img/r14.webp" width="1920" height="1080" loading="lazy" alt="Mesa blanca de manicure con sillas ciruela capitonadas, repisas de madera y columna con lambrín">Manicure</a>
+</div>
+</div></section>
+<section id="materiales" class="s1"><div class="in">
+<h2 class="t">Paleta y materiales</h2>
 <ul class="pal" aria-label="Paleta"><li><i style="background:#53565a"></i><b>Carbón</b><span>plafón</span></li><li><i style="background:#645951"></i><b>Topo</b><span>muros</span></li><li><i style="background:#715d47"></i><b>Nogal</b><span>columnas</span></li><li><i style="background:#424639"></i><b>Verde</b><span>tapicería</span></li><li><i style="background:#927851"></i><b>Oro</b><span>espejos</span></li><li><i style="background:#39252b"></i><b>Ciruela</b><span>textiles</span></li><li><i style="background:#c7bfb5"></i><b>Mármol</b><span>piso</span></li></ul>
 <div class="mood">
-<figure class="slat"><div><img width="368" height="906" src="img/1_lambrin.webp" alt="" loading="lazy"></div><figcaption><b>Lambrín en columnas</b><span>Madera café</span></figcaption></figure>
-<div class="mats"><div class="row"><figure style="flex-grow:400"><div><img width="900" height="471" src="img/1_piso.webp" alt="" loading="lazy"></div><figcaption><b>Piso veteado claro</b><span>Tipo mármol, con veta gris</span></figcaption></figure><figure style="flex-grow:270"><div><img width="302" height="162" src="img/1_piel2.webp" alt="" loading="lazy"></div><figcaption><b>Tapicería verde</b><span>Aspecto piel</span></figcaption></figure><figure style="flex-grow:238"><div><img width="324" height="124" src="img/1_muro.webp" alt="" loading="lazy"></div><figcaption><b>Muro topo</b><span>Tipo estuco</span></figcaption></figure></div><div class="row"><figure style="flex-grow:238"><div><img width="560" height="322" src="img/1_plafon.webp" alt="" loading="lazy"></div><figcaption><b>Plafón carbón</b><span>Plafón y trabes</span></figcaption></figure><figure style="flex-grow:250"><div><img width="356" height="204" src="img/1_toalla.webp" alt="" loading="lazy"></div><figcaption><b>Textil ciruela</b><span>Aspecto terciopelo</span></figcaption></figure><figure style="flex-grow:420"><div><img width="614" height="378" src="img/1_repisa.webp" alt="" loading="lazy"></div><figcaption><b>Repisas de madera</b><span>Con soporte metálico oscuro</span></figcaption></figure></div></div>
-<div class="pcs"><figure style="flex-grow:164"><div><img width="395" height="1200" src="img/1_espejo.webp" alt="" loading="lazy"></div><figcaption><b>Espejo con luz</b></figcaption></figure><figure style="flex-grow:254"><div><img width="452" height="572" src="img/1_silla.webp" alt="" loading="lazy"></div><figcaption><b>Sillón de base redonda</b></figcaption></figure><figure style="flex-grow:178"><div><img width="356" height="518" src="img/1_planta.webp" alt="" loading="lazy"></div><figcaption><b>Follaje en maceta oscura</b></figcaption></figure></div>
+<figure class="slat"><div><img width="335" height="815" src="img/m_lambrin.webp" alt="" loading="lazy"></div><figcaption><b>Lambrín en columnas</b><span>Nogal</span></figcaption></figure>
+<div class="mats"><div class="row"><figure style="flex-grow:400"><div><img width="720" height="370" src="img/m_piso.webp" alt="" loading="lazy"></div><figcaption><b>Piso veteado claro</b><span>Tipo mármol, con veta gris</span></figcaption></figure><figure style="flex-grow:270"><div><img width="410" height="210" src="img/m_piel2.webp" alt="" loading="lazy"></div><figcaption><b>Tapicería verde</b><span>Aspecto piel</span></figcaption></figure><figure style="flex-grow:238"><div><img width="460" height="240" src="img/m_muro.webp" alt="" loading="lazy"></div><figcaption><b>Muro topo</b><span>Color liso</span></figcaption></figure></div><div class="row"><figure style="flex-grow:238"><div><img width="600" height="345" src="img/m_plafon.webp" alt="" loading="lazy"></div><figcaption><b>Plafón carbón</b><span>Plafón y trabes</span></figcaption></figure><figure style="flex-grow:250"><div><img width="380" height="220" src="img/m_toalla.webp" alt="" loading="lazy"></div><figcaption><b>Textil ciruela</b><span>Aspecto terciopelo</span></figcaption></figure><figure style="flex-grow:420"><div><img width="620" height="500" src="img/m_repisa.webp" alt="" loading="lazy"></div><figcaption><b>Repisas de madera</b><span>Con soporte metálico oscuro</span></figcaption></figure></div></div>
+<div class="pcs"><figure style="flex-grow:164"><div><img width="590" height="1280" src="img/m_espejo.webp" alt="" loading="lazy"></div><figcaption><b>Espejo con luz</b></figcaption></figure><figure style="flex-grow:254"><div><img width="420" height="580" src="img/m_silla.webp" alt="" loading="lazy"></div><figcaption><b>Sillón de base redonda</b></figcaption></figure><figure style="flex-grow:178"><div><img width="580" height="1080" src="img/m_planta.webp" alt="" loading="lazy"></div><figcaption><b>Follaje en maceta oscura</b></figcaption></figure></div>
 </div>
-<div class="notes"><div><h3>Qué cambia</h3><ul><li>Plafón y trabes, de blanco a carbón</li><li>Muros blancos a acabado topo</li><li>Columnas forradas con lambrín café</li><li>Sillones de base redonda negra</li><li>Halo de luz en los espejos</li></ul></div><div><h3>Qué falta resolver</h3><p>El plafón oscuro refleja menos luz que el blanco: hay que reforzar la iluminación general.</p></div></div>
-</div></section>
-<section id="opcion-2" class="s2"><div class="in">
-<header><div><p class="op">Opción 2</p><h2>Terracota dorada</h2></div><p class="lead">Luz cálida de tarde sobre lambrín terracota. El muro ranurado gris equilibra el color y da fondo a los espejos encendidos.</p></header>
-<div class="ba" style="--p:50%">
-<img loading="lazy" src="img/despues-2.webp" width="1985" height="1139" alt="Render de la opción 2, Terracota dorada" draggable="false">
-<img loading="lazy" class="an" src="img/antes-2.webp" width="1985" height="1139" alt="El salón en su estado actual" draggable="false">
-<input type="range" id="barra-2" min="0" max="100" value="50" aria-label="Barra de antes y después, opción 2">
-<div class="bar" aria-hidden="true"><svg viewBox="0 0 40 84"><rect x="2" y="2" width="36" height="80" rx="18"/><path d="M16 34l-7 8 7 8M24 34l7 8-7 8"/></svg></div>
-<button type="button" class="l" data-v="100">Antes</button><button type="button" class="r" data-v="0">Después</button>
-</div>
-<ul class="pal" aria-label="Paleta"><li><i style="background:#8d5d46"></i><b>Terracota</b><span>columnas</span></li><li><i style="background:#5d4f46"></i><b>Gris</b><span>muros</span></li><li><i style="background:#917b6a"></i><b>Arena</b><span>plafón</span></li><li><i style="background:#47412e"></i><b>Verde</b><span>tapicería</span></li><li><i style="background:#987954"></i><b>Oro</b><span>espejos</span></li><li><i style="background:#927366"></i><b>Barro</b><span>macetas</span></li><li><i style="background:#c7b6af"></i><b>Mármol</b><span>piso</span></li></ul>
-<div class="mood">
-<figure class="slat"><div><img width="280" height="820" src="img/2_lambrin.webp" alt="" loading="lazy"></div><figcaption><b>Lambrín en columnas</b><span>Terracota</span></figcaption></figure>
-<div class="mats"><div class="row"><figure style="flex-grow:400"><div><img width="900" height="451" src="img/2_piso.webp" alt="" loading="lazy"></div><figcaption><b>Piso veteado claro</b><span>Tipo mármol, con veta gris</span></figcaption></figure><figure style="flex-grow:290"><div><img width="302" height="152" src="img/2_muro.webp" alt="" loading="lazy"></div><figcaption><b>Muro ranurado</b><span>Panel gris</span></figcaption></figure><figure style="flex-grow:218"><div><img width="312" height="98" src="img/2_piel.webp" alt="" loading="lazy"></div><figcaption><b>Piel verde</b><span>Tapicería</span></figcaption></figure></div><div class="row"><figure style="flex-grow:228"><div><img width="560" height="322" src="img/2_plafon.webp" alt="" loading="lazy"></div><figcaption><b>Plafón arena</b><span>Plafón y trabes</span></figcaption></figure><figure style="flex-grow:240"><div><img width="302" height="172" src="img/2_toalla.webp" alt="" loading="lazy"></div><figcaption><b>Textil blanco</b><span>Toallas de rizo</span></figcaption></figure><figure style="flex-grow:200"><div><img width="314" height="280" src="img/2_accs.webp" alt="" loading="lazy"></div><figcaption><b>Envases</b><span>Relieve rosado</span></figcaption></figure><figure style="flex-grow:216"><div><img width="388" height="302" src="img/2_mostrador.webp" alt="" loading="lazy"></div><figcaption><b>Frentes arena</b><span>Tina de pedicura</span></figcaption></figure></div></div>
-<div class="pcs"><figure style="flex-grow:164"><div><img width="386" height="1200" src="img/2_espejo.webp" alt="" loading="lazy"></div><figcaption><b>Espejo con luz</b></figcaption></figure><figure style="flex-grow:250"><div><img width="464" height="692" src="img/2_silla.webp" alt="" loading="lazy"></div><figcaption><b>Sillón de base redonda</b></figcaption></figure><figure style="flex-grow:182"><div><img width="220" height="400" src="img/2_planta.webp" alt="" loading="lazy"></div><figcaption><b>Pampas en maceta de barro</b></figcaption></figure></div>
-</div>
-<div class="notes"><div><h3>Qué cambia</h3><ul><li>Columnas forradas con lambrín terracota</li><li>Muros blancos a panel ranurado gris</li><li>Plafón y trabes, de blanco a arena</li><li>Sillones de base redonda negra</li><li>Halo de luz cálida en los espejos</li></ul></div><div><h3>Qué falta resolver</h3><p>El panel ranurado necesita un plan de limpieza en la zona de lavado.</p></div></div>
-</div></section>
-<section id="opcion-3" class="s3"><div class="in">
-<header><div><p class="op">Opción 3</p><h2>Arcilla y carbón</h2></div><p class="lead">El mayor contraste de las tres: muros carbón lisos, columnas arcilla intensa y piso claro. El arte abstracto une los dos tonos.</p></header>
-<div class="ba" style="--p:50%">
-<img loading="lazy" src="img/despues-3.webp" width="1985" height="1139" alt="Render de la opción 3, Arcilla y carbón" draggable="false">
-<img loading="lazy" class="an" src="img/antes-2.webp" width="1985" height="1139" alt="El salón en su estado actual" draggable="false">
-<input type="range" id="barra-3" min="0" max="100" value="50" aria-label="Barra de antes y después, opción 3">
-<div class="bar" aria-hidden="true"><svg viewBox="0 0 40 84"><rect x="2" y="2" width="36" height="80" rx="18"/><path d="M16 34l-7 8 7 8M24 34l7 8-7 8"/></svg></div>
-<button type="button" class="l" data-v="100">Antes</button><button type="button" class="r" data-v="0">Después</button>
-</div>
-<ul class="pal" aria-label="Paleta"><li><i style="background:#28211d"></i><b>Carbón</b><span>muros</span></li><li><i style="background:#945540"></i><b>Arcilla</b><span>columnas</span></li><li><i style="background:#97806e"></i><b>Arena</b><span>plafón</span></li><li><i style="background:#585246"></i><b>Verde</b><span>tapicería</span></li><li><i style="background:#907250"></i><b>Oro</b><span>espejos</span></li><li><i style="background:#af926f"></i><b>Trigo</b><span>frentes</span></li><li><i style="background:#d2c7c1"></i><b>Mármol</b><span>piso</span></li></ul>
-<div class="mood">
-<figure class="slat"><div><img width="292" height="820" src="img/3_lambrin.webp" alt="" loading="lazy"></div><figcaption><b>Lambrín en columnas</b><span>Arcilla rojiza</span></figcaption></figure>
-<div class="mats"><div class="row"><figure style="flex-grow:400"><div><img width="900" height="471" src="img/3_piso.webp" alt="" loading="lazy"></div><figcaption><b>Piso veteado claro</b><span>Tipo mármol, con veta gris</span></figcaption></figure><figure style="flex-grow:238"><div><img width="302" height="152" src="img/3_muro.webp" alt="" loading="lazy"></div><figcaption><b>Muro carbón</b><span>Acabado liso</span></figcaption></figure><figure style="flex-grow:270"><div><img width="324" height="166" src="img/3_piel2.webp" alt="" loading="lazy"></div><figcaption><b>Tapicería verde</b><span>Aspecto piel</span></figcaption></figure></div><div class="row"><figure style="flex-grow:238"><div><img width="560" height="322" src="img/3_plafon.webp" alt="" loading="lazy"></div><figcaption><b>Plafón arena</b><span>Plafón y trabes</span></figcaption></figure><figure style="flex-grow:230"><div><img width="238" height="196" src="img/3_toalla.webp" alt="" loading="lazy"></div><figcaption><b>Textil blanco</b><span>Toallas de rizo</span></figcaption></figure><figure style="flex-grow:440"><div><img width="612" height="318" src="img/3_repisa.webp" alt="" loading="lazy"></div><figcaption><b>Repisas de madera</b><span>Producto y toallas a la vista</span></figcaption></figure></div></div>
-<div class="pcs"><figure style="flex-grow:164"><div><img width="397" height="1200" src="img/3_espejo.webp" alt="" loading="lazy"></div><figcaption><b>Espejo de doble aro</b></figcaption></figure><figure style="flex-grow:250"><div><img width="474" height="582" src="img/3_silla.webp" alt="" loading="lazy"></div><figcaption><b>Sillón de base redonda</b></figcaption></figure><figure style="flex-grow:182"><div><img width="324" height="550" src="img/3_planta.webp" alt="" loading="lazy"></div><figcaption><b>Follaje en barro</b></figcaption></figure></div>
-</div>
-<div class="notes"><div><h3>Qué cambia</h3><ul><li>Columnas forradas con lambrín arcilla</li><li>Muros blancos a carbón</li><li>Plafón y trabes, de blanco a arena</li><li>Sillones de base redonda y espejos dobles</li><li>Barro, pampas y arte abstracto</li></ul></div><div><h3>Qué falta resolver</h3><p>El ambiente del render es de día: falta calcular el nivel de luz artificial.</p></div></div>
+<div class="notes"><div><h3>Qué cambia</h3><ul><li>Plafón y trabes, de blanco a carbón</li><li>Muros blancos a acabado topo</li><li>Columnas forradas con lambrín nogal</li><li>Libreros oscuros a nogal</li><li>Sillones de base redonda negra</li><li>Halo de luz en los espejos</li></ul></div><div><h3>Qué falta resolver</h3><ul style="columns:1"><li>El plafón oscuro refleja menos luz que el blanco: hay que reforzar la iluminación general</li><li>Alimentación eléctrica de los espejos con luz</li><li>Si se quedan las charolas de los espejos, que no aparecen en las vistas</li></ul></div></div>
 </div></section>
 <section class="end"><div class="in"><img src="img/logo-alaris.webp" width="640" height="609" alt="Alaris">
-<div><h3>Se conserva en las tres</h3><ul><li>Piso veteado claro</li><li>Formato de espejo ovalado dorado</li><li>Lámparas doradas del techo</li><li>Verde oscuro en la tapicería</li><li>Columnas, trabes y ventanas</li><li>Tarima de la zona de lavado</li></ul></div>
-<div><h3>Por definir en las tres</h3><ul><li>Si se quedan los libreros oscuros y las charolas de los espejos, que no aparecen en los renders</li><li>Alimentación eléctrica de los espejos con luz, en las opciones 1 y 2</li></ul><small>Las lámparas doradas se agregaron sobre la imagen del render, a partir de las fotos; su posición es aproximada. El antes es una foto real, ajustada en perspectiva para acercarla a la cámara del render. La coincidencia es aproximada. Los colores se tomaron de los renders y deben confirmarse con muestras físicas.</small></div>
+<div><h2 class="fin">Se conserva</h2><ul><li>Piso veteado claro</li><li>Formato de espejo ovalado dorado</li><li>Lámparas doradas del techo</li><li>Verde oscuro en la tapicería</li><li>Columnas, trabes y ventanas</li><li>Tarima de la zona de lavado</li></ul></div>
+<div><h2 class="fin">Sobre las imágenes</h2><ul><li>Plafón y muros van en color liso, sin el efecto nublado que se ve en las imágenes.</li><li>En el comparador, el antes es una foto real ajustada en perspectiva, y las lámparas del después se agregaron sobre la imagen. La coincidencia es aproximada.</li><li>Los tonos cambian con la luz de cada vista y deben confirmarse con muestras físicas.</li></ul></div>
 </div></section></main>
+<dialog aria-label="Vista en grande"><img src="img/r01_s.webp" alt=""><div class="ctl"><p aria-live="polite"></p><button type="button" data-d="-1">Anterior</button><button type="button" data-d="1">Siguiente</button><button type="button" data-d="0">Cerrar</button></div></dialog>
 <footer><div class="in">Grupo Alaris · <a href="tel:+522226184760">222 618 4760</a> · <a href="mailto:contacto@grupoalaris.mx">contacto@grupoalaris.mx</a> · Privada 63 D Oriente 1409 Int. 1A, Villa Universitaria, C.P. 72589, Puebla, Pue.</div></footer>
 <script>
 {
@@ -173,6 +188,18 @@ for(const box of document.querySelectorAll('.ba')){
   for(const b of box.querySelectorAll('button'))b.addEventListener('click',()=>set(box,+b.dataset.v));
   set(box,50);
 }
+const dlg=document.querySelector('dialog'),fotos=[...document.querySelectorAll('.gal a')];
+let act=0;
+const ver=k=>{
+  act=(k+fotos.length)%fotos.length;
+  const a=fotos[act],im=dlg.querySelector('img');
+  im.src=a.href; im.alt=a.querySelector('img').alt;
+  dlg.querySelector('p').textContent=a.textContent.trim()+' ('+(act+1)+' de '+fotos.length+')';
+};
+fotos.forEach((a,k)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();ver(k);dlg.showModal()}));
+for(const b of dlg.querySelectorAll('button'))b.addEventListener('click',()=>+b.dataset.d?ver(act+ +b.dataset.d):dlg.close());
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')ver(act+1);if(e.key==='ArrowLeft')ver(act-1)});
+dlg.addEventListener('close',()=>fotos[act].focus());
 const links=[...document.querySelectorAll('nav a')];
 const mark=()=>{
   let cur=0;
