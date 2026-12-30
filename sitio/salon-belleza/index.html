@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#ffffff">
 <title>Salón de belleza, Noche botánica · Grupo Alaris</title>
-<meta name="description" content="Propuesta Noche botánica para un salón de belleza: antes y después, recorrido en video, vistas del proyecto y materiales.">
+<meta name="description" content="Propuesta Noche botánica para un salón de belleza: antes y después, plafón e iluminación con su proceso, vistas y materiales.">
 <link rel="icon" href="/marca/alaris-simbolo-oscuro.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/marca/alaris-simbolo-oscuro.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +46,10 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px} dialog
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center} .ctl p{flex:1 1 260px;font-size:18px;line-height:1.35}
 .ctl button{min-height:44px;padding:0 18px;border:1px solid #d3b27c;border-radius:22px;background:none;color:#f1ece4;font:500 17px Jost,'Century Gothic',sans-serif;cursor:pointer} .ctl button:hover{background:#2b2f34} .ctl button:focus-visible{outline-color:#fff}
 .sm{display:none}
+.gal.det img{aspect-ratio:16/10} .nota{color:var(--m);max-width:44em;margin:18px 0 20px} #plafon .dl{white-space:normal}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 40px;margin-top:28px}
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 16px} .pasos img{width:100%;height:auto;margin-bottom:12px} .pasos p{font-size:16px;line-height:1.45}
+h4{margin:0 0 4px;font-weight:500;font-size:18px;line-height:1.3} .pasos .pend{margin-top:8px;color:var(--ac)}
 section header{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;align-items:end;margin-bottom:22px}
 .op{color:var(--ac);font-weight:500;font-size:20px}
 h2{font-weight:300;font-size:clamp(40px,5.4vw,68px);line-height:1.05;letter-spacing:-.01em}
@@ -78,12 +82,13 @@ h3{font-weight:500;font-size:20px;margin-bottom:8px;color:var(--ac)}
 @media(max-width:1000px){
 figcaption{height:78px} .slat,.mats{height:520px!important} .notes ul{columns:1}
 .mood{height:auto;grid-template-columns:1fr 3.4fr} .slat,.mats{height:480px} .pcs{grid-column:1/-1;height:400px}
+.pasos{grid-template-columns:1fr 1fr}
 .end .in{grid-template-columns:1fr 1fr} .end img{grid-column:1/-1}
 }
 @media(max-width:860px){
 html{scroll-padding-top:118px}
 .top .in{height:auto;flex-wrap:wrap;gap:4px 14px;padding-block:8px 6px} .top img{height:54px} h1{font-size:21px;flex:1}
-.gal{grid-template-columns:1fr 1fr}
+.gal,.pasos{grid-template-columns:1fr 1fr}
 nav{width:100%;margin:0;order:3} nav a{flex:1;text-align:center;padding:9px 4px} .dl{padding:0 14px;font-size:16px}
 }
 @media(max-width:700px){
@@ -97,75 +102,120 @@ figure>div{flex:none;height:150px} .slat>div{height:180px} figcaption{height:aut
 .pcs{grid-template-columns:repeat(6,1fr)} .pcs figure{grid-column:span 3} .pcs figure>div{height:260px}
 .pcs figure:nth-child(2){order:-1;grid-column:1/-1} .pcs figure:nth-child(2)>div{height:340px}
 .notes ul{columns:1}
-.gal,.gal.dos{grid-template-columns:1fr}
+.gal,.gal.dos,.pasos,.tres{grid-template-columns:1fr}
 .lg{display:none} .sm{display:inline}
 }
-@media(max-width:360px){h1{font-size:17px} .top .in{column-gap:10px} .dl{padding:0 11px;gap:6px;font-size:15px}}
+@media(max-width:420px){nav{gap:0} nav a{flex:1 1 auto;padding:9px 2px;font-size:16px}}
+@media(max-width:360px){nav a{font-size:15px} h1{font-size:17px} .top .in{column-gap:10px} .dl{padding:0 11px;gap:6px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="top"><div class="in"><img src="img/logo-alaris.webp" width="640" height="609" alt="Alaris"><h1>Salón de belleza</h1>
-<nav aria-label="Secciones"><a href="#antes-despues"><span class="lg">Antes y después</span><span class="sm">Antes</span></a><a href="#video">Video</a><a href="#vistas">Vistas</a><a href="#materiales">Materiales</a></nav>
+<nav aria-label="Secciones"><a href="#antes-despues"><span class="lg">Antes y después</span><span class="sm">Antes</span></a><a href="#plafon">Plafón</a><a href="#vistas">Vistas</a><a href="#video">Video</a><a href="#materiales">Materiales</a></nav>
 <a class="dl" href="mood-boards.pdf" download="Salon de belleza - Noche botanica.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Descargar PDF</a></div></header>
 <main id="contenido" tabindex="-1">
 <section id="antes-despues" class="s1"><div class="in">
 <header><div><p class="op">Opción 1</p><h2>Noche botánica</h2></div><p class="lead">Una envolvente oscura que baja el ruido visual y cede el protagonismo al oro, a la piel verde y a la luz de los espejos.</p></header>
 <div class="ba" style="--p:50%">
-<img src="img/despues-1.webp" width="1985" height="1139" alt="Render de la opción 1, Noche botánica" draggable="false">
-<img class="an" src="img/antes-1.webp" width="1985" height="1139" alt="El salón en su estado actual" draggable="false">
-<input type="range" id="barra-1" min="0" max="100" value="50" aria-label="Barra de antes y después, opción 1">
+<img src="img/despues-general.webp" width="1494" height="840" alt="Render del salón con el plafón nuevo, visto desde el pedicure hacia las estaciones de corte" draggable="false">
+<img class="an" src="img/antes-general.webp" width="1494" height="840" alt="El salón en su estado actual: muros y techo blancos, con las trabes a la vista" draggable="false">
+<input type="range" id="barra-1" min="0" max="100" value="50" aria-label="Barra de antes y después del salón">
 <div class="bar" aria-hidden="true"><svg viewBox="0 0 40 84"><rect x="2" y="2" width="36" height="80" rx="18"/><path d="M16 34l-7 8 7 8M24 34l7 8-7 8"/></svg></div>
 <button type="button" class="l" data-v="100">Antes</button><button type="button" class="r" data-v="0">Después</button>
 </div>
 </div></section>
-<section id="video" class="s1"><div class="in">
-<h2 class="t">Recorrido en video</h2><p id="video-desc">52 segundos, sin sonido. Pasa por la recepción, el pedicure, las estaciones de corte, la zona de lavado y el manicure, y cierra con la vista general.</p>
-<video controls playsinline preload="none" poster="img/r11.webp" width="1920" height="1080" aria-label="Recorrido por el salón" aria-describedby="video-desc"><source src="img/recorrido.mp4" type="video/mp4"><a href="img/recorrido.mp4">Ver el video</a></video>
+<section id="plafon" class="s1"><div class="in">
+<h2 class="t">Plafón e iluminación</h2><p>Las trabes se vuelven franjas de diseño con luz indirecta y el resto del techo se queda arriba. Mueve la barra para comparar la misma vista con las trabes expuestas y con el plafón.</p>
+<div class="ba" style="--p:50%">
+<img loading="lazy" src="img/d02.webp" width="1920" height="1080" alt="Vista general con el plafón nuevo: franjas con luz indirecta que ocultan las trabes y marcos de luz sobre las estaciones" draggable="false">
+<img loading="lazy" class="an" src="img/trabes.webp" width="1920" height="1080" alt="La misma vista sin plafón, con las trabes a la vista" draggable="false">
+<input type="range" id="barra-2" min="0" max="100" value="50" aria-label="Barra para comparar sin plafón y con plafón">
+<div class="bar" aria-hidden="true"><svg viewBox="0 0 40 84"><rect x="2" y="2" width="36" height="80" rx="18"/><path d="M16 34l-7 8 7 8M24 34l7 8-7 8"/></svg></div>
+<button type="button" class="l" data-v="100">Sin plafón</button><button type="button" class="r" data-v="0">Con plafón</button>
+</div>
+<div class="tres"><div><h3>Altura</h3><p>Sobre las sillas se conservan los 2.65 m libres de hoy. Solo baja a 2.33 m en franjas angostas, donde ya están las trabes, y a 2.23 m sobre la tarima de lavado.</p></div>
+<div><h3>Trabes</h3><p>Cada una queda dentro de una franja con luz indirecta. A la vista queda un canto de 12 cm y, arriba, el costado de la trabe en dorado mate.</p></div>
+<div><h3>Luz de trabajo</h3><p>En promedio, 761 lx en las sillas, 786 en manicure y 590 en pedicure, contra una meta de 500. Es un cálculo de anteproyecto: se repite con las lámparas que se compren.</p></div></div>
+<h3 class="zona">Proceso constructivo</h3>
+<ol class="pasos">
+<li><img src="img/paso-1_s.webp" srcset="img/paso-1_s.webp 800w, img/paso-1.webp 1600w" sizes="(max-width:700px) 92vw, (max-width:1000px) 46vw, 300px" width="800" height="450" loading="lazy" alt="Losa y trabe de concreto con los trazos de la franja marcados"><h4>1. Medir y trazar</h4><p>Verificar en obra el lecho bajo, el ancho y el largo de cada trabe, y el tipo de losa. Retirar los focos actuales. Trazar en la losa los bordes de la franja, las canaletas y los colgantes.</p><p class="pend"><b>Pendiente de obra:</b> La trabe entre pedicure y estaciones está supuesta de 30 × 30 cm. No cortar material hasta medirla.</p></li>
+<li><img src="img/paso-2_s.webp" srcset="img/paso-2_s.webp 800w, img/paso-2.webp 1600w" sizes="(max-width:700px) 92vw, (max-width:1000px) 46vw, 300px" width="800" height="450" loading="lazy" alt="La misma trabe con los costados en dorado mate y la losa en carbón"><h4>2. Pintar lo que queda arriba</h4><p>Costados de las trabes en dorado mate y losa en carbón mate, antes de colgar nada, mientras el acceso está libre. Al final solo se retoca.</p></li>
+<li><img src="img/paso-3_s.webp" srcset="img/paso-3_s.webp 800w, img/paso-3.webp 1600w" sizes="(max-width:700px) 92vw, (max-width:1000px) 46vw, 300px" width="800" height="450" loading="lazy" alt="Colgantes de alambre y canaletas de carga a los lados de la trabe"><h4>3. Colgantes y canaletas</h4><p>Alambre galvanizado cal. 12 a cada 1.22 m como máximo y canaleta de carga cal. 22 a cada lado de la trabe, a nivel. Todo se cuelga de la losa; la trabe no se perfora.</p><p class="pend"><b>Pendiente de obra:</b> El anclaje se define con el tipo de losa y la revisión del DRO.</p></li>
+<li><img src="img/paso-4_s.webp" srcset="img/paso-4_s.webp 800w, img/paso-4.webp 1600w" sizes="(max-width:700px) 92vw, (max-width:1000px) 46vw, 300px" width="800" height="450" loading="lazy" alt="Canales listón cruzados bajo la trabe y refuerzos del canto"><h4>4. Canal listón y canto</h4><p>Canal listón cal. 26 a cada 61 cm como máximo, amarrado con alambre cal. 16. Refuerzos verticales y ángulo para formar el canto de 12 cm; conviene probarlo antes en una muestra.</p><p class="pend"><b>Pendiente de obra:</b> En pedicure solo hay 2 cm bajo la trabe, según el modelo. Ahí el listón corre a lo largo, a cada lado.</p></li>
+<li><img src="img/paso-5_s.webp" srcset="img/paso-5_s.webp 800w, img/paso-5.webp 1600w" sizes="(max-width:700px) 92vw, (max-width:1000px) 46vw, 300px" width="800" height="450" loading="lazy" alt="Tubería y cajas eléctricas fijas a la losa, sobre el armazón"><h4>5. Instalación eléctrica</h4><p>Tubería y cajas fijas a la losa, nunca a la retícula del plafón. Cuatro circuitos: trabajo, paso y recepción, acento y ambiente. Se revisa y se prueba antes de cerrar.</p><p class="pend"><b>Pendiente de obra:</b> El diseño eléctrico lo revisa y firma el responsable de la instalación.</p></li>
+<li><img src="img/paso-6_s.webp" srcset="img/paso-6_s.webp 800w, img/paso-6.webp 1600w" sizes="(max-width:700px) 92vw, (max-width:1000px) 46vw, 300px" width="800" height="450" loading="lazy" alt="Placas de tablaroca atornilladas, con dos huecos para lámparas"><h4>6. Tablaroca</h4><p>Placa de 1/2" con tornillo S de 1" a cada 20 cm. Esquinero abajo y reborde J arriba del canto. Los huecos de los empotrados van a un lado de la trabe, con el diámetro de la lámpara comprada.</p></li>
+<li><img src="img/paso-7_s.webp" srcset="img/paso-7_s.webp 800w, img/paso-7.webp 1600w" sizes="(max-width:700px) 92vw, (max-width:1000px) 46vw, 300px" width="800" height="450" loading="lazy" alt="Juntas, tornillos y esquineros cubiertos con pasta"><h4>7. Juntas y pasta</h4><p>Cinta y pasta en juntas, y pasta en tornillos y esquineros. Se lija hasta dejar la superficie lisa, con los tiempos de secado del fabricante.</p></li>
+<li><img src="img/paso-8_s.webp" srcset="img/paso-8_s.webp 800w, img/paso-8.webp 1600w" sizes="(max-width:700px) 92vw, (max-width:1000px) 46vw, 300px" width="800" height="450" loading="lazy" alt="Franja terminada en carbón mate, con empotrados, luz indirecta y perfil lineal encendidos"><h4>8. Pintura, luminarias y pruebas</h4><p>Carbón mate en placa y canto. Se montan perfiles lineales, empotrados y tira LED en el cajillo. Se prueban circuitos y atenuadores, y se miden los luxes con luxómetro.</p></li>
+</ol>
+<h3 class="zona">Detalles constructivos</h3>
+<div class="gal det">
+<a href="img/detalle-1.webp"><img src="img/detalle-1_s.webp" width="800" height="500" loading="lazy" alt="Corte con notas: la trabe queda dentro de una franja de tablaroca de 0.90 m con canto de 12 cm y 20 cm libres arriba">Corte de la franja</a>
+<a href="img/detalle-2.webp"><img src="img/detalle-2_s.webp" width="800" height="500" loading="lazy" alt="Acercamiento con notas al canto de tablaroca, la tira LED, la canaleta y el canal listón">Canto y luz indirecta</a>
+<a href="img/detalle-3.webp"><img src="img/detalle-3_s.webp" width="800" height="500" loading="lazy" alt="Franja vista desde abajo en tres etapas: estructura, tablaroca y acabado">Armado visto desde abajo</a>
+</div>
+<p class="nota">Las medidas vienen del modelo. Antes de construir hay que verificar en obra el nivel y el ancho de cada trabe, y el tipo de losa.</p>
+<a class="dl" href="propuesta-plafon.pdf" download="Propuesta de plafon e iluminacion.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Descargar propuesta de plafón</a>
 </div></section>
 <section id="vistas" class="s1"><div class="in">
-<h2 class="t">Vistas del proyecto</h2><p>Selecciona una imagen para verla en grande.</p>
+<h2 class="t">Vistas del proyecto</h2><p>Con el plafón nuevo. Selecciona una imagen para verla en grande.</p>
 <h3 class="zona">Estaciones de corte</h3>
 <div class="gal">
-<a href="img/r01.webp"><img src="img/r01_s.webp" width="800" height="450" loading="lazy" alt="Vista general: dos filas de sillones verdes frente a espejos ovalados dorados con luz, columnas con lambrín de nogal y manicure al fondo">Vista general</a>
-<a href="img/r02.webp"><img src="img/r02_s.webp" width="800" height="450" loading="lazy" alt="Fila de espejos ovalados con luz y sillones verdes, con la zona de lavado y los libreros al fondo">Hacia la zona de lavado</a>
-<a href="img/r03.webp"><img src="img/r03_s.webp" width="800" height="450" loading="lazy" alt="Espejo ovalado dorado con luz en primer plano, sillones verdes y columnas con lambrín de nogal">Espejos con luz</a>
-<a href="img/r04.webp"><img src="img/r04_s.webp" width="800" height="450" loading="lazy" alt="Detalle del marco dorado y la luz de un espejo, con sillones y plantas detrás">Detalle del espejo</a>
-<a href="img/r13.webp"><img src="img/r13_s.webp" width="800" height="450" loading="lazy" alt="Estaciones con espejos con luz; al fondo, puerta de nogal y repisas con producto">Hacia el acceso interior</a>
-<a href="img/r11.webp"><img src="img/r11_s.webp" width="800" height="450" loading="lazy" alt="Estaciones a la izquierda y recepción de nogal al fondo, con follaje en primer plano">Estaciones y recepción</a>
+<a href="img/d02.webp"><img src="img/d02_s.webp" width="800" height="450" loading="lazy" alt="Dos filas de sillones verdes frente a espejos ovalados con luz, bajo marcos de luz lineal y franjas de plafón">Vista general</a>
+<a href="img/d03.webp"><img src="img/d03_s.webp" width="800" height="450" loading="lazy" alt="Fila de espejos ovalados con luz y sillones verdes, con la zona de lavado y los libreros al fondo">Hacia la zona de lavado</a>
+<a href="img/d04.webp"><img src="img/d04_s.webp" width="800" height="450" loading="lazy" alt="Espejo ovalado dorado con luz en primer plano, sillones verdes y franja de plafón con costado dorado">Espejos con luz</a>
+<a href="img/d05.webp"><img src="img/d05_s.webp" width="800" height="450" loading="lazy" alt="Detalle del marco dorado y la luz de un espejo, con sillones y plantas detrás">Detalle del espejo</a>
+<a href="img/d14.webp"><img src="img/d14_s.webp" width="800" height="450" loading="lazy" alt="Estaciones con espejos con luz; al fondo, puerta de nogal y repisas con producto">Hacia el acceso interior</a>
+<a href="img/d12.webp"><img src="img/d12_s.webp" width="800" height="450" loading="lazy" alt="Estaciones a la izquierda y recepción de nogal al fondo, con follaje en primer plano">Estaciones y recepción</a>
+</div>
+<h3 class="zona">Plafón de día</h3>
+<div class="gal">
+<a href="img/d16.webp"><img src="img/d16_s.webp" width="800" height="450" loading="lazy" alt="Marcos de luz lineal en la losa sobre las estaciones, con franjas de plafón a los lados">Plafón sobre estaciones</a>
+<a href="img/d17.webp"><img src="img/d17_s.webp" width="800" height="450" loading="lazy" alt="Franja de plafón carbón con luz indirecta y costado de la trabe en dorado mate">Franja que oculta la trabe</a>
+<a href="img/d01.webp"><img src="img/d01_s.webp" width="800" height="450" loading="lazy" alt="Vista desde el pedicure hacia las estaciones, con el plafón completo">Del pedicure a las estaciones</a>
 </div>
 <h3 class="zona">Zona de lavado</h3>
 <div class="gal">
-<a href="img/r06.webp"><img src="img/r06_s.webp" width="800" height="450" loading="lazy" alt="Tres sillones verdes con lavabo blanco sobre muro topo, ventana y cuadros botánicos">Lavabos de frente</a>
-<a href="img/r05.webp"><img src="img/r05_s.webp" width="800" height="450" loading="lazy" alt="Fila de sillones de lavado junto a la ventana, con la recepción al fondo">Fila de lavabos</a>
-<a href="img/r12.webp"><img src="img/r12_s.webp" width="800" height="450" loading="lazy" alt="Libreros de nogal con producto y cuadro abstracto, junto a la tarima de lavado">Libreros</a>
+<a href="img/d07.webp"><img src="img/d07_s.webp" width="800" height="450" loading="lazy" alt="Tres sillones verdes con lavabo blanco sobre muro topo, ventana y cuadros botánicos">Lavabos de frente</a>
+<a href="img/d06.webp"><img src="img/d06_s.webp" width="800" height="450" loading="lazy" alt="Fila de sillones de lavado junto a la ventana, con la recepción al fondo">Fila de lavabos</a>
+<a href="img/d13.webp"><img src="img/d13_s.webp" width="800" height="450" loading="lazy" alt="Libreros de nogal con producto y cuadro abstracto, junto a la tarima de lavado">Libreros</a>
 </div>
-<h3 class="zona">Pedicure</h3>
+<h3 class="zona">Pedicure, manicure y recepción</h3>
 <div class="gal">
-<a href="img/r07.webp"><img src="img/r07_s.webp" width="800" height="450" loading="lazy" alt="Sillón verde con tina de pedicure, cuadro abstracto y espejo en el muro">Tinas de pedicure</a>
-<a href="img/r08.webp"><img src="img/r08_s.webp" width="800" height="450" loading="lazy" alt="Sillón verde con tina de pedicure junto a una puerta de nogal y plantas">Sillón de pedicure</a>
-<a href="img/r09.webp"><img src="img/r09_s.webp" width="800" height="450" loading="lazy" alt="Vista desde el pedicure hacia las estaciones de corte, con una silla ciruela a la izquierda">Del pedicure a las estaciones</a>
+<a href="img/d08.webp"><img src="img/d08_s.webp" width="800" height="450" loading="lazy" alt="Sillón verde con tina de pedicure, cuadro abstracto y espejo en el muro">Tinas de pedicure</a>
+<a href="img/d09.webp"><img src="img/d09_s.webp" width="800" height="450" loading="lazy" alt="Sillón verde con tina de pedicure junto a una puerta de nogal y plantas">Sillón de pedicure</a>
+<a href="img/d10.webp"><img src="img/d10_s.webp" width="800" height="450" loading="lazy" alt="Mesa blanca de manicure con sillas ciruela capitonadas, repisas de madera y columna con lambrín">Manicure</a>
+<a href="img/d11.webp"><img src="img/d11_s.webp" width="800" height="450" loading="lazy" alt="Mostrador de nogal con cubierta oscura, lámpara de aros dorados y librero">Recepción</a>
+<a href="img/d15.webp"><img src="img/d15_s.webp" width="800" height="450" loading="lazy" alt="Vista superior del salón: estaciones al centro, lavado a un lado, pedicure arriba y recepción abajo">Distribución desde arriba</a>
 </div>
-<h3 class="zona">Recepción y manicure</h3>
-<div class="gal dos">
-<a href="img/r10.webp"><img src="img/r10.webp" width="1920" height="1080" loading="lazy" alt="Mostrador de nogal con cubierta oscura, lámpara de aros dorados y librero iluminado">Recepción</a>
-<a href="img/r14.webp"><img src="img/r14.webp" width="1920" height="1080" loading="lazy" alt="Mesa blanca de manicure con sillas ciruela capitonadas, repisas de madera y columna con lambrín">Manicure</a>
+<h3 class="zona">De noche, solo con luz artificial</h3>
+<div class="gal">
+<a href="img/n02.webp"><img src="img/n02_s.webp" width="800" height="450" loading="lazy" alt="Vista general de noche, iluminada por los marcos lineales y las franjas con luz indirecta">Vista general de noche</a>
+<a href="img/n04.webp"><img src="img/n04_s.webp" width="800" height="450" loading="lazy" alt="Espejos ovalados con luz y ventanas oscuras">Espejos de noche</a>
+<a href="img/n16.webp"><img src="img/n16_s.webp" width="800" height="450" loading="lazy" alt="Estaciones de noche bajo los marcos de luz lineal">Estaciones de noche</a>
+<a href="img/n17.webp"><img src="img/n17_s.webp" width="800" height="450" loading="lazy" alt="Franja con luz indirecta que oculta la trabe, de noche">Franja de plafón de noche</a>
+<a href="img/n18.webp"><img src="img/n18_s.webp" width="800" height="450" loading="lazy" alt="Pedicure de noche con marco de luz en el techo">Pedicure de noche</a>
+<a href="img/n19.webp"><img src="img/n19_s.webp" width="800" height="450" loading="lazy" alt="Fila de lavabos de noche con luz lineal en el techo">Lavado de noche</a>
 </div>
+</div></section>
+<section id="video" class="s1"><div class="in">
+<h2 class="t">Recorrido en video</h2><p id="video-desc">52 segundos, sin sonido. Pasa por la recepción, el pedicure, las estaciones de corte, la zona de lavado y el manicure, y cierra con la vista general. Se hizo antes de la propuesta de plafón: todavía muestra las trabes y las lámparas doradas sobre las estaciones, que ya no van.</p>
+<video controls playsinline preload="none" poster="img/r11.webp" width="1920" height="1080" aria-label="Recorrido por el salón" aria-describedby="video-desc"><source src="img/recorrido.mp4" type="video/mp4"><a href="img/recorrido.mp4">Ver el video</a></video>
 </div></section>
 <section id="materiales" class="s1"><div class="in">
 <h2 class="t">Paleta y materiales</h2>
-<ul class="pal" aria-label="Paleta"><li><i style="background:#53565a"></i><b>Carbón</b><span>plafón</span></li><li><i style="background:#645951"></i><b>Topo</b><span>muros</span></li><li><i style="background:#715d47"></i><b>Nogal</b><span>columnas</span></li><li><i style="background:#424639"></i><b>Verde</b><span>tapicería</span></li><li><i style="background:#927851"></i><b>Oro</b><span>espejos</span></li><li><i style="background:#39252b"></i><b>Ciruela</b><span>textiles</span></li><li><i style="background:#c7bfb5"></i><b>Mármol</b><span>piso</span></li></ul>
+<ul class="pal" aria-label="Paleta"><li><i style="background:#53565a"></i><b>Carbón</b><span>plafón y losa</span></li><li><i style="background:#645951"></i><b>Topo</b><span>muros</span></li><li><i style="background:#715d47"></i><b>Nogal</b><span>columnas</span></li><li><i style="background:#424639"></i><b>Verde</b><span>tapicería</span></li><li><i style="background:#927851"></i><b>Oro</b><span>espejos</span></li><li><i style="background:#39252b"></i><b>Ciruela</b><span>textiles</span></li><li><i style="background:#c7bfb5"></i><b>Mármol</b><span>piso</span></li></ul>
 <div class="mood">
-<figure class="slat"><div><img width="335" height="815" src="img/m_lambrin.webp" alt="" loading="lazy"></div><figcaption><b>Lambrín en columnas</b><span>Nogal</span></figcaption></figure>
-<div class="mats"><div class="row"><figure style="flex-grow:400"><div><img width="720" height="370" src="img/m_piso.webp" alt="" loading="lazy"></div><figcaption><b>Piso veteado claro</b><span>Tipo mármol, con veta gris</span></figcaption></figure><figure style="flex-grow:270"><div><img width="410" height="210" src="img/m_piel2.webp" alt="" loading="lazy"></div><figcaption><b>Tapicería verde</b><span>Aspecto piel</span></figcaption></figure><figure style="flex-grow:238"><div><img width="460" height="240" src="img/m_muro.webp" alt="" loading="lazy"></div><figcaption><b>Muro topo</b><span>Color liso</span></figcaption></figure></div><div class="row"><figure style="flex-grow:238"><div><img width="600" height="345" src="img/m_plafon.webp" alt="" loading="lazy"></div><figcaption><b>Plafón carbón</b><span>Plafón y trabes</span></figcaption></figure><figure style="flex-grow:250"><div><img width="380" height="220" src="img/m_toalla.webp" alt="" loading="lazy"></div><figcaption><b>Textil ciruela</b><span>Aspecto terciopelo</span></figcaption></figure><figure style="flex-grow:420"><div><img width="620" height="500" src="img/m_repisa.webp" alt="" loading="lazy"></div><figcaption><b>Repisas de madera</b><span>Con soporte metálico oscuro</span></figcaption></figure></div></div>
-<div class="pcs"><figure style="flex-grow:164"><div><img width="590" height="1280" src="img/m_espejo.webp" alt="" loading="lazy"></div><figcaption><b>Espejo con luz</b></figcaption></figure><figure style="flex-grow:254"><div><img width="420" height="580" src="img/m_silla.webp" alt="" loading="lazy"></div><figcaption><b>Sillón de base redonda</b></figcaption></figure><figure style="flex-grow:178"><div><img width="580" height="1080" src="img/m_planta.webp" alt="" loading="lazy"></div><figcaption><b>Follaje en maceta oscura</b></figcaption></figure></div>
+<figure class="slat"><div><img width="319" height="776" src="img/v2_lambrin.webp" alt="" loading="lazy"></div><figcaption><b>Lambrín en columnas</b><span>Nogal</span></figcaption></figure>
+<div class="mats"><div class="row"><figure style="flex-grow:400"><div><img width="686" height="353" src="img/v2_piso.webp" alt="" loading="lazy"></div><figcaption><b>Piso veteado claro</b><span>Tipo mármol, con veta gris</span></figcaption></figure><figure style="flex-grow:270"><div><img width="391" height="200" src="img/v2_piel2.webp" alt="" loading="lazy"></div><figcaption><b>Tapicería verde</b><span>Aspecto piel</span></figcaption></figure><figure style="flex-grow:238"><div><img width="438" height="229" src="img/v2_muro.webp" alt="" loading="lazy"></div><figcaption><b>Muro topo</b><span>Color liso</span></figcaption></figure></div><div class="row"><figure style="flex-grow:238"><div><img width="715" height="391" src="img/v2_plafon.webp" alt="" loading="lazy"></div><figcaption><b>Plafón carbón</b><span>Losa y franjas</span></figcaption></figure><figure style="flex-grow:250"><div><img width="361" height="210" src="img/v2_toalla.webp" alt="" loading="lazy"></div><figcaption><b>Textil ciruela</b><span>Aspecto terciopelo</span></figcaption></figure><figure style="flex-grow:420"><div><img width="590" height="476" src="img/v2_repisa.webp" alt="" loading="lazy"></div><figcaption><b>Repisas de madera</b><span>Con soporte metálico oscuro</span></figcaption></figure></div></div>
+<div class="pcs"><figure style="flex-grow:164"><div><img width="562" height="1219" src="img/v2_espejo.webp" alt="" loading="lazy"></div><figcaption><b>Espejo con luz</b></figcaption></figure><figure style="flex-grow:254"><div><img width="400" height="552" src="img/v2_silla.webp" alt="" loading="lazy"></div><figcaption><b>Sillón de base redonda</b></figcaption></figure><figure style="flex-grow:178"><div><img width="552" height="1029" src="img/v2_planta.webp" alt="" loading="lazy"></div><figcaption><b>Follaje en maceta oscura</b></figcaption></figure></div>
 </div>
-<div class="notes"><div><h3>Qué cambia</h3><ul><li>Plafón y trabes, de blanco a carbón</li><li>Muros blancos a acabado topo</li><li>Columnas forradas con lambrín nogal</li><li>Libreros oscuros a nogal</li><li>Sillones de base redonda negra</li><li>Halo de luz en los espejos</li></ul></div><div><h3>Qué falta resolver</h3><ul style="columns:1"><li>El plafón oscuro refleja menos luz que el blanco: hay que reforzar la iluminación general</li><li>Alimentación eléctrica de los espejos con luz</li><li>Si se quedan las charolas de los espejos, que no aparecen en las vistas</li></ul></div></div>
+<div class="notes"><div><h3>Qué cambia</h3><ul><li>Techo, de blanco a carbón</li><li>Trabes ocultas en franjas con luz indirecta</li><li>Luz lineal en lugar de las lámparas doradas de las estaciones</li><li>Muros blancos a acabado topo</li><li>Columnas forradas con lambrín nogal</li><li>Libreros oscuros a nogal</li><li>Sillones de base redonda negra</li><li>Halo de luz en los espejos</li></ul></div><div><h3>Qué falta resolver</h3><ul style="columns:1"><li>Medir en obra la trabe entre pedicure y estaciones, el nivel de las demás y el tipo de losa</li><li>Alimentación eléctrica de los espejos con luz</li><li>Si se quedan las charolas de los espejos, que no aparecen en las vistas</li></ul></div></div>
 </div></section>
 <section class="end"><div class="in"><img src="img/logo-alaris.webp" width="640" height="609" alt="Alaris">
-<div><h2 class="fin">Se conserva</h2><ul><li>Piso veteado claro</li><li>Formato de espejo ovalado dorado</li><li>Lámparas doradas del techo</li><li>Verde oscuro en la tapicería</li><li>Columnas, trabes y ventanas</li><li>Tarima de la zona de lavado</li></ul></div>
-<div><h2 class="fin">Sobre las imágenes</h2><ul><li>Plafón y muros van en color liso, sin el efecto nublado que se ve en las imágenes.</li><li>En el comparador, el antes es una foto real ajustada en perspectiva, y las lámparas del después se agregaron sobre la imagen. La coincidencia es aproximada.</li><li>Los tonos cambian con la luz de cada vista y deben confirmarse con muestras físicas.</li></ul></div>
+<div><h2 class="fin">Se conserva</h2><ul><li>Piso veteado claro</li><li>Formato de espejo ovalado dorado</li><li>Altura libre de 2.65 m sobre las sillas</li><li>Verde oscuro en la tapicería</li><li>Columnas, trabes y ventanas</li><li>Tarima de la zona de lavado</li></ul></div>
+<div><h2 class="fin">Sobre las imágenes</h2><ul><li>En el primer comparador, el antes es una foto real y el después un render desde casi el mismo punto. La coincidencia es aproximada.</li><li>El video muestra plafón y muros con un efecto nublado; van en color liso, como en las vistas.</li><li>Los tonos cambian con la luz de cada vista y deben confirmarse con muestras físicas.</li></ul></div>
 </div></section></main>
 <dialog aria-label="Vista en grande"><img src="img/r01_s.webp" alt=""><div class="ctl"><p aria-live="polite"></p><button type="button" data-d="-1">Anterior</button><button type="button" data-d="1">Siguiente</button><button type="button" data-d="0">Cerrar</button></div></dialog>
 <footer><div class="in">Grupo Alaris · <a href="tel:+522226184760">222 618 4760</a> · <a href="mailto:contacto@grupoalaris.mx">contacto@grupoalaris.mx</a> · Privada 63 D Oriente 1409 Int. 1A, Villa Universitaria, C.P. 72589, Puebla, Pue.</div></footer>
@@ -175,7 +225,7 @@ const set=(box,v)=>{
   v=Math.max(0,Math.min(100,v));
   const i=box.querySelector('input');
   i.value=v; box.style.setProperty('--p',v+'%');
-  i.setAttribute('aria-valuetext',Math.round(v)+' % antes, '+Math.round(100-v)+' % después');
+  i.setAttribute('aria-valuetext',Math.round(v)+' % '+box.querySelector('.l').textContent.toLowerCase()+', '+Math.round(100-v)+' % '+box.querySelector('.r').textContent.toLowerCase());
 };
 for(const box of document.querySelectorAll('.ba')){
   box.addEventListener('mousedown',e=>{if(!e.target.closest('button'))e.preventDefault()});
