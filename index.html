@@ -50,6 +50,17 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
 
+/* franja de aviso, arriba del menú */
+.franja{display:flex;align-items:stretch;background:#D1AE6C;color:#201E1F}
+.franja[hidden]{display:none}
+.franja a{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px;min-height:48px;padding:8px 0 8px 48px;text-align:center;text-decoration:none;font-size:16px;line-height:1.35}
+.franja a b{font-weight:600}
+.franja a u{font-weight:600;text-underline-offset:3px}
+.franja button{flex:none;width:48px;min-height:48px;background:none;border:0;color:inherit;cursor:pointer;display:grid;place-items:center}
+.franja :focus-visible{outline-color:#201E1F;outline-offset:-4px}
+@media (min-width:1000px){.franja:not([hidden])~.hero{min-height:calc(100svh - 116px)}}
+@media (max-width:599px){.franja a{display:block;padding-left:24px;text-align:left;font-size:15px}.franja a u{white-space:nowrap}}
+
 /* nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
@@ -366,6 +377,26 @@ footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- FRANJA DE AVISO: aquí se cambian el texto, el precio y la liga.
+     Para quitarla, borre desde esta línea hasta "FIN DE LA FRANJA".
+     El precio debe ser igual al de /generadores/ y al de Hotmart. -->
+<aside class="franja" id="franja" aria-label="Aviso de producto">
+  <a href="/generadores/"><span><b>Nuevo:</b> Kit Generadores de obra en Excel, $299&nbsp;MXN</span> <u>Ver el kit</u></a>
+  <button type="button" aria-label="Cerrar aviso"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</aside>
+<script>
+/* Si la persona cierra la franja, no reaparece hasta su siguiente visita. */
+(function(){
+  var f=document.getElementById("franja"), K="franja-cerrada";
+  try{ if(sessionStorage.getItem(K)) f.hidden=true; }catch(e){}
+  f.querySelector("button").addEventListener("click",function(){
+    f.hidden=true; try{ sessionStorage.setItem(K,"1"); }catch(e){}
+    var m=document.querySelector(".nav .brand"); if(m) m.focus({preventScroll:true});
+  });
+})();
+</script>
+<!-- FIN DE LA FRANJA -->
 
 <nav class="nav" aria-label="Principal">
   <div class="wrap">
