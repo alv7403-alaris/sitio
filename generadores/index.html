@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* ============================================================
+   DATOS DE VENTA: es lo único que se cambia en esta página.
+   enlace   Enlace de pago de Hotmart, entre comillas.
+            Mientras esté vacío, la página dice "Muy pronto a la
+            venta" y no muestra botón de compra.
+   precio   Solo el número, sin signo ni comas.
+   etiqueta Texto sobre el precio. Déjelo vacío ("") para quitarlo.
+   El precio debe ser igual al que está en Hotmart.
+   ============================================================ */
+var VENTA = {
+  enlace: "https://pay.hotmart.com/C109333664K?off=lqsk7bsw",
+  precio: 299,
+  etiqueta: "Precio de lanzamiento"
+};
+</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://grupoalaris.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://grupoalaris.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kit Generadores de obra en Excel · Alaris Obra</title>
+<meta name="description" content="Captura cada medición una vez y el libro de Excel arma la estimación, el saldo por ejecutar, el presupuesto y la lista de materiales.">
+<link rel="canonical" href="https://grupoalaris.mx/generadores/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Grupo Alaris">
+<meta property="og:title" content="Kit Generadores de obra en Excel · Alaris Obra">
+<meta property="og:description" content="Mides una vez. La estimación, el saldo y los materiales salen solos.">
+<meta property="og:url" content="https://grupoalaris.mx/generadores/">
+<meta property="og:image" content="https://grupoalaris.mx/generadores/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kit Generadores de Alaris Obra: mides una vez y la estimación sale sola">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#201E1F;--panel:#2A2728;--line:#3D393A;--ink:#EDEAE4;--muted:#A8A29A;--accent:#D1AE6C;--red-text:#FF5A5F;--red-fill:#C8252B;--rojo:#EC3237;--oro:#D1AE6C;--negro:#201E1F;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#EDEAE4;--panel:#E2DED6;--line:#CFC9BF;--ink:#201E1F;--muted:#5B5652;--accent:#7A5F2A;--red-text:#B8161C;color-scheme:light}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--oro);color:var(--negro);padding:10px 16px;font-weight:600;text-decoration:none;border-radius:4px}
+.skip:focus{top:12px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+@media (min-width:600px){.wrap{width:min(1200px,100% - 48px)}}
+@media (min-width:900px){.wrap{width:min(1200px,100% - 64px)}}
+/* barra */
+.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:0 16px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:800;font-variation-settings:"wdth" 125;font-size:1.125rem;letter-spacing:.5px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand span{color:var(--rojo)}
+.nav ul{display:flex;flex-wrap:wrap;list-style:none;gap:4px 20px;font-size:.9375rem}
+.nav ul a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.nav ul a:hover{color:var(--ink)}
+/* portada */
+.hero{padding:48px 0;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;gap:48px}
+.hero .wrap>*{min-width:0}
+@media (min-width:900px){.hero{padding:64px 0}.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}}
+.producto{font-weight:600;color:var(--accent);margin-bottom:16px}
+h1{font-weight:800;font-variation-settings:"wdth" 110;font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.lead{margin-top:24px;max-width:58ch;color:var(--muted);font-size:1.125rem}
+.compra{margin-top:32px}
+.precio{font-family:Archivo,sans-serif;font-weight:800;font-size:2.25rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.precio small{font:500 1rem "IBM Plex Sans",sans-serif;color:var(--muted)}
+.etiqueta{color:var(--accent);font-weight:600;margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:4px;font-weight:600;text-decoration:none;font-size:1rem;margin-top:16px;transition:opacity .15s}
+.btn.primary{background:var(--oro);color:var(--negro)}
+.btn.ghost{border:1px solid var(--accent);color:var(--accent)}
+.btn:hover{opacity:.88}
+.nota{margin-top:12px;color:var(--muted);font-size:.875rem;max-width:52ch}
+/* recorrido de una medición */
+.ruta{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.ruta .cap{padding:20px 24px;background:#FFF2CC;color:#201E1F}
+.ruta .cap h2,.ruta h3{font:600 1rem/1.4 "IBM Plex Sans",sans-serif}
+.ruta table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.875rem}
+.ruta th{font-weight:500;text-align:right;padding:4px 0 4px 8px}
+.ruta td{font-family:"IBM Plex Mono",monospace;text-align:right;padding:6px 0 6px 8px;border-top:1px solid #CDBF92;font-variant-numeric:tabular-nums}
+.ruta th:first-child,.ruta td:first-child{text-align:left;padding-left:0;font-family:inherit}
+.ruta tfoot td{font-weight:500;border-top:2px solid #201E1F}
+.sale{list-style:none}
+.sale li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;padding:14px 24px;border-top:1px solid var(--line)}
+.sale b{font:500 1.125rem "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.sale span{color:var(--muted);font-size:.875rem;flex-basis:100%}
+.solo{padding:16px 24px 10px;font-weight:600;color:var(--accent)}
+/* secciones */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){section{padding:96px 0}}
+section h2{font-weight:800;font-variation-settings:"wdth" 108;font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.15;max-width:24ch;text-wrap:balance}
+.sub{margin-top:16px;color:var(--muted);max-width:64ch}
+.avisos{display:grid;gap:32px;margin-top:32px}
+@media (min-width:900px){.avisos{grid-template-columns:1fr 1fr;gap:64px}}
+.fila{border-radius:4px;padding:12px 16px;color:#201E1F;font-weight:600}
+.fila.r{background:#F4B6B6}.fila.n{background:#F8CBAD}
+.avisos p+p{margin-top:12px;color:var(--muted);max-width:60ch}
+.hojas{display:grid;gap:64px;margin-top:48px}
+figure a{display:block;border-radius:4px}
+figure img{display:block;width:100%;height:auto;background:#fff;border:8px solid #fff;border-radius:4px}
+figcaption{margin-bottom:16px;max-width:64ch;color:var(--muted)}
+figcaption h3{color:var(--ink);font-size:1.375rem;font-weight:800;line-height:1.2;margin-bottom:6px}
+.zoom{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem}
+.doble{display:grid;gap:48px}
+@media (min-width:900px){.doble{grid-template-columns:1fr 1fr;gap:64px}}
+.lista{list-style:none;margin-top:24px}
+.lista li{padding:12px 0;border-top:1px solid var(--line)}
+.lista li:last-child{border-bottom:1px solid var(--line)}
+dl dt{font-weight:600;margin-top:24px}
+dl dd{color:var(--muted);max-width:60ch}
+.faq{margin-top:32px;max-width:780px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;min-height:44px;font-weight:600}
+details p{padding:0 0 18px;color:var(--muted);max-width:64ch}
+footer{padding:32px 0 48px;font-size:.875rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
+footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px}
+</style>
+<script>
+/* Medición GoatCounter (sin cookies). Solo cuenta en grupoalaris.mx. */
+(function(){
+  var CODIGO = "grupoalaris";
+  var h = location.hostname;
+  if (h !== "grupoalaris.mx" && h !== "www.grupoalaris.mx") return;
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + CODIGO + ".goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="nav">
+  <nav class="wrap" aria-label="Principal">
+    <a class="brand" href="/">GRUPO ALARIS<span aria-hidden="true">.</span></a>
+    <ul>
+      <li><a href="#hojas">El libro</a></li>
+      <li><a href="#incluye">Qué incluye</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#comprar">Precio</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenido">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="producto">Alaris Obra · Kit Generadores y Estimaciones</p>
+      <h1>Mides una vez. La estimación, el saldo y los materiales salen solos.</h1>
+      <p class="lead">Un libro de Excel donde capturas cada medición por eje o ubicación. De esa captura salen la estimación, lo que falta por ejecutar y la lista de compra, sin copiar números de un archivo a otro.</p>
+      <div class="compra" data-compra>
+        <p class="etiqueta" data-etiqueta hidden></p>
+        <p class="precio" data-precio></p>
+        <a class="btn primary" data-comprar hidden>Comprar en Hotmart</a>
+        <a class="btn ghost" data-avisar href="mailto:contacto@grupoalaris.mx?subject=Av%C3%ADsenme%20del%20Kit%20Generadores">Avísenme cuando salga</a>
+        <p class="nota" data-nota>Muy pronto a la venta. Escríbenos y te avisamos por correo.</p>
+      </div>
+    </div>
+
+    <div class="ruta">
+      <div class="cap">
+        <h2>Lo que capturas: el muro del eje A</h2>
+        <table>
+          <thead><tr><th scope="col">Ubicación</th><th scope="col">Largo</th><th scope="col">Alto</th><th scope="col">Pzas</th><th scope="col">m²</th></tr></thead>
+          <tbody>
+            <tr><td>Muro 1-4</td><td>10.00</td><td>2.60</td><td></td><td>26.00</td></tr>
+            <tr><td>Vano V-1</td><td>-1.50</td><td>1.20</td><td>2</td><td>-3.60</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="4">Muro de block 12 × 20 × 40</td><td>22.40</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="solo">Lo que sale solo</p>
+      <ul class="sale">
+        <li>Importe de la estimación <b>$8,848.00</b><span>22.40 m² × $395.00 de tu catálogo</span></li>
+        <li>Saldo por ejecutar <b>187.60 m²</b><span>De 210.00 m² contratados</span></li>
+        <li>Block por comprar <b>274 piezas</b><span>Con desperdicio incluido</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section aria-labelledby="t-avisos">
+  <div class="wrap">
+    <h2 id="t-avisos">Te avisa antes de que firmes un error</h2>
+    <p class="sub">Dos descuidos comunes al armar una estimación se marcan solos, con la fila completa en color.</p>
+    <div class="avisos">
+      <div>
+        <p class="fila r">Fila roja: la clave no existe</p>
+        <p>Mediste con una clave que no está en el catálogo contratado. La ves en los generadores, antes de que ese volumen se quede fuera del cobro.</p>
+      </div>
+      <div>
+        <p class="fila n">Fila naranja: volumen excedente</p>
+        <p>Lo acumulado ya rebasó lo contratado. La ves en la estimación, a tiempo para pedir que te autoricen el volumen adicional por separado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hojas" aria-labelledby="t-hojas">
+  <div class="wrap">
+    <h2 id="t-hojas">Así se ve el libro</h2>
+    <p class="sub">Son las hojas del ejemplo resuelto que recibes con el kit: una casa ficticia, con precios de ejemplo. Solo capturas en las celdas amarillas.</p>
+    <div class="hojas">
+      <figure>
+        <figcaption><h3>Generadores</h3>Eliges la clave de una lista y capturas largo, ancho, alto y piezas. Los vanos se descuentan en su propia fila. Si la cantidad viene de otra fuente, como la tabla de acero, la escribes directa.</figcaption>
+        <img src="img/generadores.webp" width="1900" height="436" loading="lazy" alt="Hoja de generadores con 12 mediciones de la casa de ejemplo: clave, concepto, unidad, eje o ubicación, dimensiones, piezas y cantidad calculada.">
+        <a class="zoom" href="img/generadores.webp">Ver la hoja de generadores en grande</a>
+      </figure>
+      <figure>
+        <figcaption><h3>Estimación</h3>Suma por clave, acumulado, por ejecutar e importe del periodo. Al final calcula amortización de anticipo, IVA, fondo de garantía y total a pagar, con espacio para firmas.</figcaption>
+        <img src="img/estimacion.webp" width="1901" height="516" loading="lazy" alt="Hoja de resumen de estimación con columnas de contratado, estimado anterior, este periodo, acumulado, por ejecutar, precio unitario e importe de 12 conceptos.">
+        <a class="zoom" href="img/estimacion.webp">Ver la hoja de estimación en grande</a>
+      </figure>
+      <figure>
+        <figcaption><h3>Materiales</h3>Convierte tus cantidades en bultos, viajes, piezas y varillas, con desperdicio y redondeadas a como se compran.</figcaption>
+        <img src="img/materiales.webp" width="1780" height="632" loading="lazy" alt="Lista de compra de materiales: 159 bultos de cemento, 14.2 metros cúbicos de arena, 12.9 de grava, 274 piezas de block de 12 y 292 de block de 15, entre otros.">
+        <a class="zoom" href="img/materiales.webp">Ver la lista de materiales en grande</a>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="incluye" aria-labelledby="t-incluye">
+  <div class="wrap doble">
+    <div>
+      <h2 id="t-incluye">Qué recibes</h2>
+      <ul class="lista">
+        <li>Libro de Excel en blanco, listo para tu obra</li>
+        <li>Libro con el ejemplo resuelto</li>
+        <li>Instructivo en PDF, paso a paso</li>
+        <li>Presupuesto con formato para enviar en PDF a tu cliente</li>
+        <li>Cálculo de materiales de concreto, muros, aplanados, acero, pisos y pintura</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Antes de comprar</h2>
+      <dl>
+        <dt>Para quién es</dt>
+        <dd>Residentes de obra, contratistas, supervisores, arquitectos e ingenieros que cobran o revisan estimaciones.</dd>
+        <dt>Qué necesitas</dt>
+        <dd>Excel 2016 o posterior en computadora. No usa macros.</dd>
+        <dt>Capacidad</dt>
+        <dd>150 conceptos y 300 mediciones por libro.</dd>
+        <dt>Licencia</dt>
+        <dd>Un usuario, en todas sus obras. No se permite revender ni compartir el archivo.</dd>
+        <dt>Quién lo hizo</dt>
+        <dd>Grupo Alaris, bajo la dirección del Arq. Alfonso Leal Vargas, Director Responsable de Obra en Puebla.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" aria-labelledby="t-preg">
+  <div class="wrap">
+    <h2 id="t-preg">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Trae precios unitarios?</summary><p>Solo precios de ejemplo. Usa los de tu contrato.</p></details>
+      <details><summary>¿Sirve para obra pública?</summary><p>Sirve para calcular. Incluye fondo de garantía y otra retención en porcentaje; revisa el formato que pida tu dependencia.</p></details>
+      <details><summary>¿Cómo hago la estimación 2, 3 y las que siguen?</summary><p>Guardas una copia del libro, pasas el acumulado a la columna Estimado anterior y capturas las mediciones del nuevo periodo. El instructivo trae el orden exacto.</p></details>
+      <details><summary>¿Las dosificaciones sirven para cualquier obra?</summary><p>Son valores de referencia y se pueden cambiar. En concreto estructural mandan el proyecto y el laboratorio.</p></details>
+      <details><summary>¿Puedo cambiar las fórmulas?</summary><p>No, están protegidas. Capturas en las celdas amarillas.</p></details>
+      <details><summary>¿Cómo lo pago y cómo lo recibo?</summary><p>El pago se hace en Hotmart, una plataforma de productos digitales. Ahí mismo descargas los archivos cuando se aprueba tu pago.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="comprar" aria-labelledby="t-comprar">
+  <div class="wrap">
+    <h2 id="t-comprar">Arma tu próxima estimación con una sola captura</h2>
+    <div class="compra" data-compra>
+      <p class="etiqueta" data-etiqueta hidden></p>
+      <p class="precio" data-precio></p>
+      <a class="btn primary" data-comprar hidden>Comprar en Hotmart</a>
+      <a class="btn ghost" data-avisar href="mailto:contacto@grupoalaris.mx?subject=Av%C3%ADsenme%20del%20Kit%20Generadores">Avísenme cuando salga</a>
+      <p class="nota" data-nota>Muy pronto a la venta. Escríbenos y te avisamos por correo.</p>
+    </div>
+    <p class="nota">¿Dudas antes de comprar? Escribe a <a href="mailto:contacto@grupoalaris.mx">contacto@grupoalaris.mx</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Grupo Alaris</span>
+    <a href="mailto:contacto@grupoalaris.mx">contacto@grupoalaris.mx</a>
+    <a href="tel:+522226184760">222 618 4760</a>
+    <a href="/recursos/">Recursos gratuitos</a>
+    <a href="/privacidad/">Aviso de privacidad</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function todos(s, f){ document.querySelectorAll(s).forEach(f); }
+  // Solo acepta enlaces de Hotmart: uno incompleto o equivocado no llega a mostrarse.
+  var enlace = String(VENTA.enlace || "").trim();
+  var valido = /^https:\/\/([a-z0-9-]+\.)?hotmart\.com\/\S+$/i.test(enlace);
+  var precio = Number(VENTA.precio);
+
+  if (precio > 0) todos("[data-precio]", function(p){
+    p.textContent = "$" + precio.toLocaleString("es-MX") + " MXN ";
+    var s = document.createElement("small"); s.textContent = "pago único, IVA incluido"; p.appendChild(s);
+  });
+  if (VENTA.etiqueta) todos("[data-etiqueta]", function(e){ e.textContent = VENTA.etiqueta; e.hidden = false; });
+
+  if (!valido) return;
+  todos("[data-avisar]", function(a){ a.hidden = true; });
+  todos("[data-nota]", function(n){ n.textContent = "Pagas en Hotmart con tarjeta, OXXO, SPEI, Mercado Pago o PayPal, y descargas los archivos ahí mismo. Garantía de 7 días."; });
+  todos("[data-comprar]", function(a){
+    a.href = enlace; a.hidden = false;
+    a.addEventListener("click", function(){
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "comprar-kit-generadores", title: "Clic en comprar: Kit Generadores", event: true }); } catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

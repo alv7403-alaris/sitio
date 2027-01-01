@@ -26,6 +26,7 @@ Léelo completo antes de cualquier cambio. El diseño visual está en `DESIGN.md
 | `/socios/` | Alianzas (PICAGED, LBI Group, ITASA) | BEKOSA ya no forma parte: no volver a agregarla |
 | `/dro/` | Cuaderno del DRO (beta) + `kit-normativa.zip` | Lleva GoatCounter; ver sección 6 |
 | `/recursos/` | Recursos para el público de redes (arquitectos, estudiantes, aspirantes a DRO): checklists PDF en `/recursos/descargas/`, notas de normativa con fuente, liga a la carpeta NORMAS de Drive, redes | Descargas piden nombre, correo y perfil (constante `FORM` = Google Form); las notas con `data-fecha` futura se ocultan hasta ese día |
+| `/generadores/` | Página de venta del Kit Generadores (Alaris Obra); el pago se hace en Hotmart | Precio, etiqueta y enlace de pago se cambian solo en el bloque `VENTA`, al inicio del archivo. Sin enlace no aparece el botón de compra. Lleva GoatCounter (evento `comprar-kit-generadores`) |
 | `/privacidad/` | Aviso de privacidad (datos de descargas) | |
 | `/9y13/`, `/arboleda/`, `/depas/modelo/` | Páginas de proyecto con visor 3D (.glb) | |
 | `/sitio/…` | Tableros privados para clientes (DEPAS, UMMANA, revisión de proyecto) | Excluidos en `robots.txt` |
