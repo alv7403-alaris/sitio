@@ -14,7 +14,7 @@
    El precio debe ser igual al que está en Hotmart.
    ============================================================ */
 var VENTA = {
-  enlace: "",
+  enlace: "https://pay.hotmart.com/C109333664K?off=lqsk7bsw",
   precio: 299,
   etiqueta: "Precio de lanzamiento"
 };
@@ -309,13 +309,13 @@ footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:44
 
   if (precio > 0) todos("[data-precio]", function(p){
     p.textContent = "$" + precio.toLocaleString("es-MX") + " MXN ";
-    var s = document.createElement("small"); s.textContent = "pago único"; p.appendChild(s);
+    var s = document.createElement("small"); s.textContent = "pago único, IVA incluido"; p.appendChild(s);
   });
   if (VENTA.etiqueta) todos("[data-etiqueta]", function(e){ e.textContent = VENTA.etiqueta; e.hidden = false; });
 
   if (!valido) return;
   todos("[data-avisar]", function(a){ a.hidden = true; });
-  todos("[data-nota]", function(n){ n.textContent = "Pagas en Hotmart y descargas los archivos ahí mismo. Garantía de 7 días."; });
+  todos("[data-nota]", function(n){ n.textContent = "Pagas en Hotmart con tarjeta, OXXO, SPEI, Mercado Pago o PayPal, y descargas los archivos ahí mismo. Garantía de 7 días."; });
   todos("[data-comprar]", function(a){
     a.href = enlace; a.hidden = false;
     a.addEventListener("click", function(){
